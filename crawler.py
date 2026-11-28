@@ -5,6 +5,7 @@
   2. 新掃入商品排在清單最前方，更新時間後方附加新掃入數量
   3. 取消原價欄位，每筆標示 [新上架] 或 [已降價]
   4. 推播時直接附上商品圖片與賣場連結至 Telegram，標題附上網頁圖鑑連結
+  5. 已推播過的新上架／降價不再重複推播，僅推播最新狀態變化
 """
 import html
 import json
@@ -411,7 +412,7 @@ def _status_tag(item):
     return "新上架"
 
 
-def send_tg_notification(new_items, drop_items, new_count=0, updated_str="", test_mode=False):
+def send_tg_notification(notify_items, new_count=0, updated_str="", test_mode=False):
     bot_token = os.environ.get("TG_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TG_CHAT_ID", "").strip()
     if not bot_token or not chat_id:
@@ -438,9 +439,9 @@ def send_tg_notification(new_items, drop_items, new_count=0, updated_str="", tes
             traceback.print_exc()
             return False
 
-    target_items = new_items[:MAX_NOTIFY_ITEMS] + drop_items[:MAX_NOTIFY_ITEMS]
+    target_items = notify_items[:MAX_NOTIFY_ITEMS]
     if not target_items:
-        print("[TG] 本次無新掃入或降價包款，無需推播。")
+        print("[TG] 本次無新的新上架或已降價包款，無需推播。")
         return True
 
     summary_header = "✨ <b>【2nd STREET 即時更新】</b>"
@@ -518,8 +519,7 @@ def merge_with_previous(current, prev):
 
     freshly_scanned = []
     existing_updated = []
-    notify_new = []
-    notify_drop = []
+    notify_queue = []
 
     for pid, it in current.items():
         old = prev.get(pid)
@@ -530,9 +530,9 @@ def merge_with_previous(current, prev):
 
         if old is None:
             it["first_seen"] = now if has_prev else "1970-01-01T00:00:00+00:00"
-            it["is_new"] = (has_prev or "new" in it["tags"]) and not is_sale_cat
-            it["price_history"] = [{"t": now, "p": it["price"]}]
             it["price_dropped"] = is_sale_cat or has_orig_drop
+            it["is_new"] = (has_prev or "new" in it["tags"]) and not it["price_dropped"]
+            it["price_history"] = [{"t": now, "p": it["price"]}]
             it["is_fresh_scan"] = True
 
             it["brand"] = brand_of(it["name"])
@@ -540,13 +540,13 @@ def merge_with_previous(current, prev):
             it["image"] = it["img"]
             it["is_price_drop"] = it["price_dropped"]
 
+            status_key = "drop" if it["price_dropped"] else "new"
+            it["notified_state"] = {"status": status_key, "price": it["price"]}
+
             freshly_scanned.append(it)
 
             if has_prev or NOTIFY_ON_FIRST_RUN:
-                if it["is_new"]:
-                    notify_new.append(it)
-                elif it["price_dropped"]:
-                    notify_drop.append(it)
+                notify_queue.append(it)
         else:
             it["first_seen"] = old["first_seen"]
             hist = old.get("price_history", [])
@@ -565,16 +565,38 @@ def merge_with_previous(current, prev):
             it["image"] = it["img"]
             it["is_price_drop"] = it["price_dropped"]
 
-            existing_updated.append(it)
+            prev_notified = old.get("notified_state") or {}
+            prev_status = prev_notified.get("status")
+            prev_price = prev_notified.get("price")
 
-            if is_hist_drop and (has_prev or NOTIFY_ON_FIRST_RUN):
-                notify_drop.append(it)
+            should_notify = False
+            if has_prev or NOTIFY_ON_FIRST_RUN:
+                if it["price_dropped"]:
+                    # 首次變成已降價，或降價後再次降價才推播
+                    if prev_status != "drop" or (prev_price is not None and it["price"] < prev_price):
+                        should_notify = True
+                elif it["is_new"]:
+                    # 尚未推播過新上架才推播
+                    if prev_status not in ("new", "drop"):
+                        should_notify = True
+
+            if should_notify:
+                status_key = "drop" if it["price_dropped"] else "new"
+                it["notified_state"] = {"status": status_key, "price": it["price"]}
+                notify_queue.append(it)
+            else:
+                it["notified_state"] = prev_notified if prev_notified else {
+                    "status": "drop" if it["price_dropped"] else ("new" if it["is_new"] else "seen"),
+                    "price": it["price"],
+                }
+
+            existing_updated.append(it)
 
     ordered_result = freshly_scanned + existing_updated
     new_count = len(freshly_scanned) if has_prev else 0
     updated_summary = f"{now}（新掃入 +{new_count}）"
 
-    return ordered_result, now, updated_summary, new_count, notify_new, notify_drop
+    return ordered_result, now, updated_summary, new_count, notify_queue
 
 
 def save_results(items, now, updated_summary, new_count):
@@ -595,7 +617,7 @@ def main():
     args = set(sys.argv[1:])
 
     if "--test-tg" in args:
-        send_tg_notification([], [], new_count=0, updated_str="測試時間", test_mode=True)
+        send_tg_notification([], new_count=0, updated_str="測試時間", test_mode=True)
         return
 
     debug = "--debug" in args
@@ -606,13 +628,13 @@ def main():
         sys.exit("一筆都沒抓到。")
 
     prev = load_previous_items()
-    items, now, updated_summary, new_count, notify_new, notify_drop = merge_with_previous(current, prev)
+    items, now, updated_summary, new_count, notify_queue = merge_with_previous(current, prev)
     save_results(items, now, updated_summary, new_count)
 
-    if force_notify and not notify_new and not notify_drop:
-        send_tg_notification(items[:3], [], new_count=new_count, updated_str=updated_summary, test_mode=False)
+    if force_notify and not notify_queue:
+        send_tg_notification(items[:3], new_count=new_count, updated_str=updated_summary, test_mode=False)
     else:
-        send_tg_notification(notify_new, notify_drop, new_count=new_count, updated_str=updated_summary, test_mode=False)
+        send_tg_notification(notify_queue, new_count=new_count, updated_str=updated_summary, test_mode=False)
 
 
 if __name__ == "__main__":
