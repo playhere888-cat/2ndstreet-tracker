@@ -1,7 +1,7 @@
 {
- "updated": "2026-11-29T08:47:09+00:00",
+ "updated": "2026-11-29T09:49:29+00:00",
  "new_count": 0,
- "updated_summary": "2026-11-29T08:47:09+00:00（新掃入 +0）",
+ "updated_summary": "2026-11-29T09:49:29+00:00（新掃入 +0）",
  "items": [
   {
    "sold": false,
@@ -4004,37 +4004,6 @@
   },
   {
    "sold": false,
-   "id": "12336598",
-   "name": "【逢甲福星店】LOEWE/側背包///2347421918650",
-   "price": 30000,
-   "orig_price": null,
-   "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336598",
-   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336598/0/639311965457500000?v=1",
-   "category": "new",
-   "tags": [
-    "new"
-   ],
-   "first_seen": "1970-01-01T00:00:00+00:00",
-   "price_history": [
-    {
-     "t": "2026-11-27T14:07:18+00:00",
-     "p": 30000
-    }
-   ],
-   "price_dropped": false,
-   "is_new": true,
-   "is_fresh_scan": false,
-   "brand": "LOEWE",
-   "title": "【逢甲福星店】LOEWE/側背包///2347421918650",
-   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336598/0/639311965457500000?v=1",
-   "is_price_drop": false,
-   "notified_state": {
-    "status": "new",
-    "price": 30000
-   }
-  },
-  {
-   "sold": false,
    "id": "12336595",
    "name": "【台中中友百貨店】CHANEL/側背包//",
    "price": 80000,
@@ -6170,37 +6139,6 @@
    "notified_state": {
     "status": "drop",
     "price": 40500
-   }
-  },
-  {
-   "sold": false,
-   "id": "12020595",
-   "name": "【汐止遠雄店】HERMES/手拿包//",
-   "price": 18700,
-   "orig_price": null,
-   "url": "https://store.2ndstreet.com.tw/SalePage/Index/12020595",
-   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12020595/0/639281466831630000?v=1",
-   "category": "sale",
-   "tags": [
-    "sale"
-   ],
-   "first_seen": "1970-01-01T00:00:00+00:00",
-   "price_history": [
-    {
-     "t": "2026-11-27T14:07:18+00:00",
-     "p": 18700
-    }
-   ],
-   "price_dropped": true,
-   "is_new": false,
-   "is_fresh_scan": false,
-   "brand": "HERMES",
-   "title": "【汐止遠雄店】HERMES/手拿包//",
-   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12020595/0/639281466831630000?v=1",
-   "is_price_drop": true,
-   "notified_state": {
-    "status": "drop",
-    "price": 18700
    }
   },
   {
@@ -9735,192 +9673,6 @@
    "notified_state": {
     "status": "drop",
     "price": 7200
-   }
-  },
-  {
-   "sold": false,
-   "id": "11877443",
-   "name": "【南港店】Chloe/側背包//04135765-9",
-   "price": 5500,
-   "orig_price": null,
-   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11877443",
-   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11877443/0/639298183494070000?v=1",
-   "category": "sale",
-   "tags": [
-    "sale"
-   ],
-   "first_seen": "2026-11-29T07:06:58+00:00",
-   "price_history": [
-    {
-     "t": "2026-11-29T07:06:58+00:00",
-     "p": 5500
-    }
-   ],
-   "price_dropped": true,
-   "is_new": false,
-   "is_fresh_scan": false,
-   "brand": "CHLOE",
-   "title": "【南港店】Chloe/側背包//04135765-9",
-   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11877443/0/639298183494070000?v=1",
-   "is_price_drop": true,
-   "notified_state": {
-    "status": "drop",
-    "price": 5500
-   }
-  },
-  {
-   "sold": false,
-   "id": "11877435",
-   "name": "【南港店】GUCCI/側背包//443497 520981",
-   "price": 30000,
-   "orig_price": null,
-   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11877435",
-   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11877435/0/639298183518900000?v=1",
-   "category": "sale",
-   "tags": [
-    "sale"
-   ],
-   "first_seen": "2026-11-29T07:06:58+00:00",
-   "price_history": [
-    {
-     "t": "2026-11-29T07:06:58+00:00",
-     "p": 30000
-    }
-   ],
-   "price_dropped": true,
-   "is_new": false,
-   "is_fresh_scan": false,
-   "brand": "GUCCI",
-   "title": "【南港店】GUCCI/側背包//443497 520981",
-   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11877435/0/639298183518900000?v=1",
-   "is_price_drop": true,
-   "notified_state": {
-    "status": "drop",
-    "price": 30000
-   }
-  },
-  {
-   "sold": false,
-   "id": "11876966",
-   "name": "【誠品生活板橋店】GUCCI/腰包//b035739143",
-   "price": 14500,
-   "orig_price": null,
-   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11876966",
-   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876966/0/639294477395930000?v=1",
-   "category": "sale",
-   "tags": [
-    "sale"
-   ],
-   "first_seen": "2026-11-29T07:06:58+00:00",
-   "price_history": [
-    {
-     "t": "2026-11-29T07:06:58+00:00",
-     "p": 14500
-    }
-   ],
-   "price_dropped": true,
-   "is_new": false,
-   "is_fresh_scan": false,
-   "brand": "GUCCI",
-   "title": "【誠品生活板橋店】GUCCI/腰包//b035739143",
-   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876966/0/639294477395930000?v=1",
-   "is_price_drop": true,
-   "notified_state": {
-    "status": "drop",
-    "price": 14500
-   }
-  },
-  {
-   "sold": false,
-   "id": "11876816",
-   "name": "【美麗華店】PRADA/包//7/G",
-   "price": 10000,
-   "orig_price": null,
-   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11876816",
-   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876816/0/639298184346000000?v=1",
-   "category": "sale",
-   "tags": [
-    "sale"
-   ],
-   "first_seen": "2026-11-29T07:06:58+00:00",
-   "price_history": [
-    {
-     "t": "2026-11-29T07:06:58+00:00",
-     "p": 10000
-    }
-   ],
-   "price_dropped": true,
-   "is_new": false,
-   "is_fresh_scan": false,
-   "brand": "PRADA",
-   "title": "【美麗華店】PRADA/包//7/G",
-   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876816/0/639298184346000000?v=1",
-   "is_price_drop": true,
-   "notified_state": {
-    "status": "drop",
-    "price": 10000
-   }
-  },
-  {
-   "sold": false,
-   "id": "11876367",
-   "name": "【基隆店】LOUIS VUITTON/手提包//m40145",
-   "price": 16000,
-   "orig_price": null,
-   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11876367",
-   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876367/0/639281473871270000?v=1",
-   "category": "sale",
-   "tags": [
-    "sale"
-   ],
-   "first_seen": "2026-11-29T07:06:58+00:00",
-   "price_history": [
-    {
-     "t": "2026-11-29T07:06:58+00:00",
-     "p": 16000
-    }
-   ],
-   "price_dropped": true,
-   "is_new": false,
-   "is_fresh_scan": false,
-   "brand": "LOUIS VUITTON",
-   "title": "【基隆店】LOUIS VUITTON/手提包//m40145",
-   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876367/0/639281473871270000?v=1",
-   "is_price_drop": true,
-   "notified_state": {
-    "status": "drop",
-    "price": 16000
-   }
-  },
-  {
-   "sold": false,
-   "id": "11876336",
-   "name": "【基隆店】LOUIS VUITTON/手提包//",
-   "price": 20000,
-   "orig_price": null,
-   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11876336",
-   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876336/0/639281473869800000?v=1",
-   "category": "sale",
-   "tags": [
-    "sale"
-   ],
-   "first_seen": "2026-11-29T07:06:58+00:00",
-   "price_history": [
-    {
-     "t": "2026-11-29T07:06:58+00:00",
-     "p": 20000
-    }
-   ],
-   "price_dropped": true,
-   "is_new": false,
-   "is_fresh_scan": false,
-   "brand": "LOUIS VUITTON",
-   "title": "【基隆店】LOUIS VUITTON/手提包//",
-   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876336/0/639281473869800000?v=1",
-   "is_price_drop": true,
-   "notified_state": {
-    "status": "drop",
-    "price": 20000
    }
   }
  ]
