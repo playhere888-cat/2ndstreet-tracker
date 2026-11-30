@@ -121,7 +121,8 @@
       padding: 0 16px;
     }
 
-    .grid {
+    /* 多圖瀏覽 */
+    .multi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 14px;
@@ -245,7 +246,7 @@
       white-space: nowrap;
     }
 
-    /* 逐一瀏覽模式 */
+    /* 單一瀏覽 */
     .single-wrap {
       max-width: 480px;
       margin: 0 auto;
@@ -316,9 +317,9 @@
       </div>
 
       <div class="controls">
-        <div class="tab-group" id="viewTabs">
-          <button class="tab-btn active" data-view="grid">全頁瀏覽</button>
-          <button class="tab-btn" data-view="single">逐一瀏覽</button>
+        <div class="tab-group" id="layoutTabs">
+          <button class="tab-btn active" data-layout="multi">多圖瀏覽</button>
+          <button class="tab-btn" data-layout="single">單一瀏覽</button>
         </div>
 
         <div class="tab-group" id="sourceTabs">
@@ -343,14 +344,14 @@
   </header>
 
   <main>
-    <div class="grid" id="grid"></div>
+    <div class="multi-grid" id="multiGrid"></div>
     <div class="single-wrap" id="singleView" style="display: none;"></div>
     <div class="empty" id="emptyState" style="display: none;">沒有符合條件的包款</div>
   </main>
 
   <script>
     let allItems = [];
-    let currentView = "grid";
+    let currentLayout = "multi";
     let currentSource = "all";
     let currentStatus = "all";
     let currentBrand = "";
@@ -450,16 +451,16 @@
     }
 
     function render() {
-      const grid = document.getElementById("grid");
+      const multiGrid = document.getElementById("multiGrid");
       const singleView = document.getElementById("singleView");
       const empty = document.getElementById("emptyState");
 
       const filtered = getFilteredItems();
 
       if (!filtered.length) {
-        grid.style.display = "none";
+        multiGrid.style.display = "none";
         singleView.style.display = "none";
-        grid.innerHTML = "";
+        multiGrid.innerHTML = "";
         singleView.innerHTML = "";
         empty.style.display = "block";
         return;
@@ -467,9 +468,9 @@
 
       empty.style.display = "none";
 
-      if (currentView === "single") {
-        grid.style.display = "none";
-        grid.innerHTML = "";
+      if (currentLayout === "single") {
+        multiGrid.style.display = "none";
+        multiGrid.innerHTML = "";
         singleView.style.display = "flex";
 
         if (singleIndex >= filtered.length) singleIndex = 0;
@@ -503,8 +504,8 @@
       } else {
         singleView.style.display = "none";
         singleView.innerHTML = "";
-        grid.style.display = "grid";
-        grid.innerHTML = filtered.map((item) => buildCardHtml(item, false)).join("");
+        multiGrid.style.display = "grid";
+        multiGrid.innerHTML = filtered.map((item) => buildCardHtml(item, false)).join("");
       }
     }
 
@@ -529,12 +530,12 @@
       }
     }
 
-    document.getElementById("viewTabs").addEventListener("click", (e) => {
+    document.getElementById("layoutTabs").addEventListener("click", (e) => {
       const btn = e.target.closest(".tab-btn");
       if (!btn) return;
-      document.querySelectorAll("#viewTabs .tab-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll("#layoutTabs .tab-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-      currentView = btn.dataset.view;
+      currentLayout = btn.dataset.layout;
       singleIndex = 0;
       render();
     });
