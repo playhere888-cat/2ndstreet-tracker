@@ -30,7 +30,7 @@
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
+      padding: 12px 14px;
     }
 
     .header-inner {
@@ -56,7 +56,7 @@
     }
 
     .meta {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
@@ -77,9 +77,9 @@
       border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
-      padding: 6px 12px;
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       cursor: pointer;
     }
 
@@ -96,25 +96,33 @@
       color: var(--text);
       padding: 6px 10px;
       border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
     }
 
     .search-input {
-      min-width: 180px;
+      min-width: 160px;
       flex: 1;
-      max-width: 280px;
     }
 
     main {
       max-width: 1200px;
-      margin: 18px auto 40px;
-      padding: 0 16px;
+      margin: 14px auto 40px;
+      padding: 0 10px;
     }
 
+    /* 手機上固定雙排（2欄） */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    /* 電腦螢幕大於 768px 時改為 4 欄 */
+    @media (min-width: 768px) {
+      .grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
     }
 
     .card {
@@ -142,18 +150,18 @@
 
     .badges {
       position: absolute;
-      top: 8px;
-      left: 8px;
+      top: 6px;
+      left: 6px;
       display: flex;
       gap: 4px;
       flex-wrap: wrap;
     }
 
     .badge {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 3px 7px;
-      border-radius: 6px;
+      padding: 2px 6px;
+      border-radius: 5px;
     }
 
     .badge-eco { background: #fef3c7; color: #92400e; }
@@ -162,24 +170,24 @@
     .badge-drop { background: #fee2e2; color: #991b1b; }
 
     .body {
-      padding: 10px 12px 12px;
+      padding: 8px 10px 10px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
       flex: 1;
     }
 
     .brand {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
       color: var(--muted);
     }
 
     .name {
-      font-size: 0.9rem;
-      line-height: 1.38;
+      font-size: 0.85rem;
+      line-height: 1.35;
       display: -webkit-box;
-      -webkit-line-clamp: 3;
+      -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
       flex: 1;
@@ -187,15 +195,14 @@
 
     .footer {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      flex-direction: column;
       padding-top: 6px;
       border-top: 1px solid #f1f5f9;
-      gap: 8px;
+      gap: 4px;
     }
 
     .price {
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: 800;
     }
 
@@ -203,11 +210,11 @@
       text-decoration: none;
       background: var(--accent);
       color: #fff;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 7px;
-      white-space: nowrap;
+      padding: 5px 8px;
+      border-radius: 6px;
+      text-align: center;
     }
 
     .empty {
@@ -306,7 +313,7 @@
               <div class="name">${name}</div>
               <div class="footer">
                 <span class="price">${price}</span>
-                <a class="link-btn" href="${esc(item.url || "#")}" target="_blank" rel="noopener noreferrer">前往賣場</a>
+                <a class="link-btn" href="${esc(item.url || "#")}" target="_blank" rel="noopener noreferrer">查看商品 →</a>
               </div>
             </div>
           </article>
