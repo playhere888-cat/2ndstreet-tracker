@@ -276,6 +276,27 @@
     const isNew = (item) => !isDrop(item) && Boolean(item.is_new || item.tags?.includes("new"));
     const getPrice = (item) => Number(item.price || 0);
 
+    function formatTaipei24h(rawTime) {
+      if (!rawTime) return "";
+      const s = String(rawTime).trim();
+      const d = new Date(s);
+      if (!isNaN(d.getTime())) {
+        const parts = new Intl.DateTimeFormat("zh-TW", {
+          timeZone: "Asia/Taipei",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false,
+        }).formatToParts(d);
+        const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+        return `${map.year}-${map.month}-${map.day} ${map.hour}:${map.minute}:${map.second}`;
+      }
+      return s.replace("T", " ").replace(/\+.*$/, "");
+    }
+
     function render() {
       const grid = document.getElementById("grid");
       const empty = document.getElementById("emptyState");
@@ -340,7 +361,12 @@
 
         const ecoCount = allItems.filter((i) => getSource(i) === "eco").length;
         const secondCount = allItems.length - ecoCount;
-        const summary = data.updated_summary || data.updated || "";
+
+        const rawSummary = data.updated_summary || data.updated || "";
+        const summary = rawSummary.replace(
+          /^(\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:[+-]\d{2}:\d{2}|Z)?)/,
+          (m) => formatTaipei24h(m)
+        );
 
         let peakText = "";
         if (data.hourly_stats && Array.isArray(data.hourly_stats.peak_hours) && data.hourly_stats.peak_hours.length > 0) {
