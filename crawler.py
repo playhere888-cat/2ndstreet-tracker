@@ -1,11 +1,12 @@
 """
-2nd STREET 台灣 包包 新上架 / 降價 爬蟲
+2nd STREET 台灣 + Eco Ring 台灣 包包 新上架 / 降價 多站點爬蟲
 功能：
-  1. 僅抓取指定 18 個精品品牌與包款，排除錢包、鞋類等非包款
-  2. 新掃入商品排在清單最前方，更新時間後方附加新掃入數量
-  3. 取消原價欄位，每筆標示 [新上架] 或 [已降價]
-  4. 推播時直接附上商品圖片與賣場連結至 Telegram，標題附上網頁圖鑑連結
-  5. 已推播過的新上架／降價不再重複推播，僅推播最新狀態變化
+  1. 支援多站點抓取（2nd STREET + Eco Ring catalogue），統一篩選指定 18 個精品品牌與包款
+  2. 商品 ID 加上來源前綴（2nd_ / eco_），避免跨站點撞號或誤判
+  3. 新掃入商品置頂，更新時間後方附加新掃入數量
+  4. 取消原價欄位，每筆標示 [新上架] 或 [已降價] 與來源網站
+  5. 推播時直接附上商品圖片與賣場連結至 Telegram，標題附上網頁圖鑑連結
+  6. 已推播過的新上架／降價不再重複推播，僅推播最新狀態變化
 """
 import html
 import json
@@ -24,7 +25,13 @@ from playwright.sync_api import sync_playwright
 
 # ==================== 1. 設定區 ====================
 BASE = "https://store.2ndstreet.com.tw"
+ECORING_BASE = "https://shop.eco-ring.com.tw"
+ECORING_CATALOG_URL = "https://shop.eco-ring.com.tw/catalogue"
 CATALOG_URL = "https://playhere888-cat.github.io/2ndstreet-tracker/"
+
+ENABLE_2NDSTREET = True
+ENABLE_ECORING = True
+ECORING_MAX_PAGES = 2
 
 CATEGORY_URLS = {
     "new":  "https://store.2ndstreet.com.tw/v2/official/SalePageCategory/442464",
@@ -37,8 +44,8 @@ SEL_ITEM = "a[href*='/SalePage/']"
 ID_REGEX = r"/SalePage/(?:Index/)?(\d+)"
 
 BAG_ONLY = True
-BAG_WORDS = ("包", "袋")
-NOT_BAG_WORDS = ("錢包", "皮夾", "長夾", "短夾", "零錢", "卡夾", "卡包", "名片", "鑰匙", "包鞋", "包頭")
+BAG_WORDS = ("包", "袋", "BAG", "TOTE", "POUCH", "BACKPACK", "CROSSBODY", "SHOULDER")
+NOT_BAG_WORDS = ("錢包", "皮夾", "長夾", "短夾", "零錢", "卡夾", "卡包", "名片", "鑰匙", "包鞋", "包頭", "WALLET", "CARD")
 
 TARGET_BRANDS_RAW = [
     "Christian Dior", "BOTTEGA VENETA", "FENDI", "Salvatore Ferragamo",
@@ -54,7 +61,7 @@ DATA_FILE = Path("results.json")
 NEW_DAYS = 3
 MIN_KEEP_RATIO = 0.05
 MAX_NOTIFY_ITEMS = 5
-NOTIFY_ON_FIRST_RUN = False  # 首次尚無歷史紀錄時是否推播；False 避免首次建檔整批洗版
+NOTIFY_ON_FIRST_RUN = False
 # ==================================================
 
 
@@ -74,26 +81,33 @@ def category_of(name):
 
 
 def brand_of(name):
-    head = (name or "").split("//")[0]
+    raw = str(name or "").strip()
+    head = raw.split("//")[0]
     parts = [p.strip() for p in head.split("/") if p.strip()]
-    if len(parts) < 2:
-        return "其他"
-    brand = re.sub(r"^【[^】]*】\s*", "", parts[0])
-    brand = normalize_brand_name(brand)
-    return brand or "其他"
+    candidate = re.sub(r"^【[^】]*】\s*", "", parts[0]) if parts else raw
+    upper_cand = normalize_brand_name(candidate)
+
+    for b in TARGET_BRANDS:
+        if b == upper_cand or re.search(rf"\b{re.escape(b)}\b", normalize_brand_name(raw)):
+            return b
+    return upper_cand or "其他"
 
 
 def is_target_brand(name):
     if not TARGET_BRANDS:
         return True
-    return brand_of(name) in TARGET_BRANDS
+    upper_name = normalize_brand_name(name)
+    if brand_of(name) in TARGET_BRANDS:
+        return True
+    return any(re.search(rf"\b{re.escape(b)}\b", upper_name) for b in TARGET_BRANDS)
 
 
 def is_bag(name):
-    cat = category_of(name)
-    if any(w in cat for w in NOT_BAG_WORDS):
+    cat = normalize_brand_name(category_of(name))
+    full_upper = normalize_brand_name(name)
+    if any(normalize_brand_name(w) in cat or normalize_brand_name(w) in full_upper for w in NOT_BAG_WORDS):
         return False
-    return any(w in cat for w in BAG_WORDS)
+    return any(normalize_brand_name(w) in cat or normalize_brand_name(w) in full_upper for w in BAG_WORDS)
 
 
 def clean_url(url):
@@ -154,6 +168,60 @@ JS_CARDS = r"""
 }
 """
 
+JS_ECORING_CARDS = r"""
+() => {
+  const out = [];
+  const anchors = Array.from(document.querySelectorAll("a[href]")).filter((a) => {
+    const href = a.getAttribute("href") || "";
+    if (!href || href.startsWith("#") || href.startsWith("javascript:") || href.startsWith("mailto:")) return false;
+    if (/\/catalogue\/?(\?.*)?$/i.test(href) || /login|register|cart|account|faq|about|contact|privacy|terms/i.test(href)) {
+      return false;
+    }
+    return true;
+  });
+
+  const seenHref = new Set();
+  for (const a of anchors) {
+    const href = a.getAttribute("href") || "";
+    if (seenHref.has(href)) continue;
+
+    let card = a;
+    for (let i = 0; i < 6 && card; i++) {
+      const txt = card.innerText || "";
+      const hasImg = card.querySelector("img");
+      const hasPrice = /\$|NT|TWD|[\d,]{3,}/i.test(txt);
+      if (hasImg && hasPrice && txt.length < 700) break;
+      card = card.parentElement;
+    }
+    if (!card) continue;
+
+    const txt = (card.innerText || "").trim();
+    if (!txt || txt.length > 700 || !/\$|NT|TWD|[\d,]{3,}/i.test(txt)) continue;
+
+    const imgs = Array.from(card.querySelectorAll("img")).filter(
+      (i) => !/logo|icon|badge|banner/i.test((i.src || "") + (i.alt || "") + (i.className || ""))
+    );
+    const img = imgs[0] || card.querySelector("img");
+    if (!img) continue;
+
+    const strikeTexts = Array.from(card.querySelectorAll("del, s, strike, [class*='line-through' i], [style*='line-through' i]"))
+      .map((el) => (el.innerText || "").trim())
+      .filter(Boolean);
+
+    seenHref.add(href);
+    out.push({
+      sold: false,
+      href,
+      text: txt,
+      strikeText: strikeTexts.join(" "),
+      img: img ? (img.currentSrc || img.src || img.getAttribute("data-src") || "") : "",
+      alt: img ? (img.alt || "") : "",
+    });
+  }
+  return out;
+}
+"""
+
 
 def _extract_prices_from_json(obj, found):
     if isinstance(obj, dict):
@@ -209,7 +277,7 @@ def _extract_num_list(text, is_us, has_decimal):
 
 def parse_card(raw):
     text = raw["text"]
-    if len(text) > 500:
+    if len(text) > 700:
         return None
 
     is_us = bool(re.search(r"\bUS\$|\bUSD\b", text, flags=re.I))
@@ -241,7 +309,39 @@ def parse_card(raw):
     return {"name": name or raw.get("alt", ""), "price": price, "orig_price": orig}
 
 
-def extract_items(page, category, api_price_map=None):
+def _filter_and_add_items(target_items, raw_list, source, category):
+    got = []
+    for it in raw_list:
+        if not it.get("id"):
+            continue
+        prefixed_id = f"{source[:3]}_{it['id']}"
+        got.append({**it, "id": prefixed_id, "source": source, "category": category})
+
+    total = len(got)
+    if BAG_ONLY:
+        got = [i for i in got if is_bag(i["name"])]
+    if TARGET_BRANDS:
+        got = [i for i in got if is_target_brand(i["name"])]
+
+    sold_n = sum(1 for i in got if i["sold"])
+    if not (got and sold_n / len(got) > 0.6):
+        got = [i for i in got if not i["sold"]]
+
+    print(f"[{source}/{category}] 原始 {total} 件 -> 篩選後 {len(got)} 件")
+    for it in got:
+        if it["id"] in target_items:
+            target_items[it["id"]]["tags"].add(category)
+            if it["orig_price"]:
+                target_items[it["id"]].update(price=it["price"], orig_price=it["orig_price"])
+            if it.get("img") and not target_items[it["id"]].get("img"):
+                target_items[it["id"]]["img"] = it["img"]
+        else:
+            it["tags"] = {category}
+            target_items[it["id"]] = it
+    return got
+
+
+def extract_2ndstreet_items(page, category, api_price_map=None):
     out = {}
     api_price_map = api_price_map or {}
     for raw in page.evaluate(JS_CARDS, SEL_ITEM):
@@ -274,9 +374,51 @@ def extract_items(page, category, api_price_map=None):
             "orig_price": orig_price,
             "url": url_clean,
             "img": img_clean,
-            "category": category,
         }
     return list(out.values())
+
+
+def extract_ecoring_items(page):
+    out = {}
+    for raw in page.evaluate(JS_ECORING_CARDS):
+        info = parse_card(raw)
+        if not info or not info.get("name") or not info.get("price"):
+            continue
+
+        url_clean = clean_url(urljoin(ECORING_BASE, raw["href"]))
+        img_clean = clean_url(urljoin(ECORING_BASE, raw["img"])) if raw["img"] else ""
+
+        id_match = re.search(r"(\d{4,})", url_clean)
+        pid = id_match.group(1) if id_match else str(abs(hash(url_clean)) % 10**9)
+
+        out[pid] = {
+            "sold": bool(raw.get("sold")) or bool(SOLD_RE.search(raw["text"])),
+            "id": pid,
+            "name": info["name"],
+            "price": info["price"],
+            "orig_price": info["orig_price"],
+            "url": url_clean,
+            "img": img_clean,
+        }
+    return list(out.values())
+
+
+def _scroll_simple(page):
+    last, still = -1, 0
+    start = time.time()
+    for _ in range(30):
+        if time.time() - start > 90:
+            break
+        page.mouse.wheel(0, 4000)
+        time.sleep(0.8)
+        n = page.locator("a[href]").count()
+        if n == last:
+            still += 1
+            if still >= 3:
+                break
+        else:
+            still = 0
+        last = n
 
 
 def crawl(debug=False):
@@ -304,41 +446,36 @@ def crawl(debug=False):
 
         page.on("response", _on_response)
 
-        for cat, url in CATEGORY_URLS.items():
-            url = clean_url(url)
-            for pg in range(1, MAX_PAGES + 1):
-                sep = "&" if "?" in url else "?"
-                page.goto(f"{url}{sep}{PAGE_PARAM}={pg}", wait_until="networkidle", timeout=60000)
-                scroll_to_bottom(page)
-                got = extract_items(page, cat, api_price_map=api_price_map)
-                total = len(got)
+        # 1. 2nd STREET
+        if ENABLE_2NDSTREET:
+            for cat, url in CATEGORY_URLS.items():
+                url = clean_url(url)
+                for pg in range(1, MAX_PAGES + 1):
+                    sep = "&" if "?" in url else "?"
+                    page.goto(f"{url}{sep}{PAGE_PARAM}={pg}", wait_until="networkidle", timeout=60000)
+                    scroll_to_bottom(page)
+                    raw_2nd = extract_2ndstreet_items(page, cat, api_price_map=api_price_map)
+                    got = _filter_and_add_items(items, raw_2nd, source="2ndstreet", category=cat)
+                    if not got:
+                        break
+                    time.sleep(1.2)
 
-                if BAG_ONLY:
-                    got = [i for i in got if is_bag(i["name"])]
+        # 2. Eco Ring
+        if ENABLE_ECORING:
+            try:
+                for pg in range(1, ECORING_MAX_PAGES + 1):
+                    sep = "&" if "?" in ECORING_CATALOG_URL else "?"
+                    target_url = ECORING_CATALOG_URL if pg == 1 else f"{ECORING_CATALOG_URL}{sep}page={pg}"
+                    page.goto(target_url, wait_until="networkidle", timeout=60000)
+                    _scroll_simple(page)
+                    raw_eco = extract_ecoring_items(page)
+                    got = _filter_and_add_items(items, raw_eco, source="ecoring", category="catalogue")
+                    if not got and pg > 1:
+                        break
+                    time.sleep(1.2)
+            except Exception as e:
+                print(f"[ecoring] 抓取過程發生錯誤（不影響 2nd STREET 結果）: {e}")
 
-                if TARGET_BRANDS:
-                    got = [i for i in got if is_target_brand(i["name"])]
-
-                sold_n = sum(1 for i in got if i["sold"])
-                if not (got and sold_n / len(got) > 0.6):
-                    got = [i for i in got if not i["sold"]]
-
-                fresh = [i for i in got if i["id"] not in items or cat not in items[i["id"]]["tags"]]
-                print(f"[{cat}] page {pg}: 原始 {total} 件 -> 篩選後 {len(got)} 件")
-                if not got or not fresh:
-                    break
-
-                for it in got:
-                    if it["id"] in items:
-                        items[it["id"]]["tags"].add(cat)
-                        if it["orig_price"]:
-                            items[it["id"]].update(price=it["price"], orig_price=it["orig_price"])
-                        if it.get("img") and not items[it["id"]].get("img"):
-                            items[it["id"]]["img"] = it["img"]
-                    else:
-                        it["tags"] = {cat}
-                        items[it["id"]] = it
-                time.sleep(1.2)
         browser.close()
     return items
 
@@ -412,6 +549,13 @@ def _status_tag(item):
     return "新上架"
 
 
+def _source_label(item):
+    src = str(item.get("source") or "").lower()
+    if src == "ecoring":
+        return "ECO RING"
+    return "2ND STREET"
+
+
 def send_tg_notification(notify_items, new_count=0, updated_str="", test_mode=False):
     bot_token = os.environ.get("TG_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TG_CHAT_ID", "").strip()
@@ -420,7 +564,7 @@ def send_tg_notification(notify_items, new_count=0, updated_str="", test_mode=Fa
         return False
 
     if test_mode:
-        test_header = "🧪 <b>【2nd STREET 機器人串接測試】</b>"
+        test_header = "🧪 <b>【精品包機器人串接測試】</b>"
         if CATALOG_URL:
             test_header += f"\n🌐 <a href='{html.escape(CATALOG_URL.strip())}'>開啟網頁圖鑑</a>"
         try:
@@ -428,7 +572,7 @@ def send_tg_notification(notify_items, new_count=0, updated_str="", test_mode=Fa
                 bot_token,
                 chat_id,
                 f"{test_header}\n"
-                "• [新上架] <b>LOUIS VUITTON</b> - NT$18,000\n"
+                "• [2ND STREET｜新上架] <b>LOUIS VUITTON</b> - NT$18,000\n"
                 "  <a href='https://store.2ndstreet.com.tw'>前往賣場</a>",
                 disable_preview=True,
             )
@@ -444,7 +588,7 @@ def send_tg_notification(notify_items, new_count=0, updated_str="", test_mode=Fa
         print("[TG] 本次無新的新上架或已降價包款，無需推播。")
         return True
 
-    summary_header = "✨ <b>【2nd STREET 即時更新】</b>"
+    summary_header = "✨ <b>【精品包即時更新】</b>"
     if updated_str:
         summary_header += f"\n🕒 {html.escape(updated_str)}"
     elif new_count:
@@ -466,9 +610,10 @@ def send_tg_notification(notify_items, new_count=0, updated_str="", test_mode=Fa
         img_url = str(item.get("image") or item.get("img") or "").strip()
         p = int(item.get("price") or 0)
         tag = html.escape(_status_tag(item))
+        src_tag = html.escape(_source_label(item))
 
         caption = (
-            f"[{tag}] <b>{b}</b> - NT${p:,}\n"
+            f"[{src_tag}｜{tag}] <b>{b}</b> - NT${p:,}\n"
             f"{n}\n"
             f"<a href='{u}'>前往賣場</a>"
         )
@@ -524,6 +669,7 @@ def merge_with_previous(current, prev):
     for pid, it in current.items():
         old = prev.get(pid)
         it["tags"] = sorted(it["tags"])
+        it["source"] = it.get("source") or "2ndstreet"
 
         is_sale_cat = "sale" in it["tags"]
         has_orig_drop = bool(it["orig_price"] and it["orig_price"] > it["price"])
@@ -572,11 +718,9 @@ def merge_with_previous(current, prev):
             should_notify = False
             if has_prev or NOTIFY_ON_FIRST_RUN:
                 if it["price_dropped"]:
-                    # 首次變成已降價，或降價後再次降價才推播
                     if prev_status != "drop" or (prev_price is not None and it["price"] < prev_price):
                         should_notify = True
                 elif it["is_new"]:
-                    # 尚未推播過新上架才推播
                     if prev_status not in ("new", "drop"):
                         should_notify = True
 
