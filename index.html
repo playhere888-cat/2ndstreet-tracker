@@ -238,9 +238,9 @@
         </div>
 
         <div class="tab-group" data-filter="status">
-          <button class="tab-btn active" data-value="all">全部狀態</button>
-          <button class="tab-btn" data-value="new">新上架</button>
-          <button class="tab-btn" data-value="drop">已降價</button>
+          <button class="tab-btn active" data-value="all" id="btnStatusAll">全部狀態</button>
+          <button class="tab-btn" data-value="new" id="btnStatusNew">新上架</button>
+          <button class="tab-btn" data-value="drop" id="btnStatusDrop">已降價</button>
         </div>
 
         <select class="select-control" id="brandFilter">
@@ -248,7 +248,7 @@
         </select>
 
         <select class="select-control" id="sortFilter">
-          <option value="default">金額排序：預設順序</option>
+          <option value="default">時間排序：最新上架優先</option>
           <option value="price_asc">金額由低到高</option>
           <option value="price_desc">金額由高到低</option>
         </select>
@@ -276,6 +276,13 @@
     const isNew = (item) => !isDrop(item) && Boolean(item.is_new || item.tags?.includes("new"));
     const getPrice = (item) => Number(item.price || 0);
 
+    function getTimeStamp(item) {
+      if (!item.first_seen) return 0;
+      const t = String(item.first_seen).trim();
+      const dt = new Date(t);
+      return isNaN(dt.getTime()) ? 0 : dt.getTime();
+    }
+
     function formatTaipei24h(rawTime) {
       if (!rawTime) return "";
       const s = String(rawTime).trim();
@@ -297,10 +304,24 @@
       return s.replace("T", " ").replace(/\+.*$/, "");
     }
 
+    function updateStatusCounts() {
+      // 依據當前選取的來源統計數量
+      const sourceFiltered = allItems.filter((i) => state.source === "all" || getSource(i) === state.source);
+      const totalCount = sourceFiltered.length;
+      const newCount = sourceFiltered.filter((i) => isNew(i)).length;
+      const dropCount = sourceFiltered.filter((i) => isDrop(i)).length;
+
+      document.getElementById("btnStatusAll").textContent = `全部狀態 (${totalCount})`;
+      document.getElementById("btnStatusNew").textContent = `新上架 (${newCount})`;
+      document.getElementById("btnStatusDrop").textContent = `已降價 (${dropCount})`;
+    }
+
     function render() {
       const grid = document.getElementById("grid");
       const empty = document.getElementById("emptyState");
       const q = state.query.toLowerCase();
+
+      updateStatusCounts();
 
       const list = allItems.filter((item) => {
         if (state.source !== "all" && getSource(item) !== state.source) return false;
@@ -311,7 +332,10 @@
         return true;
       });
 
-      if (state.sort === "price_asc") {
+      // 排序邏輯：預設順序改為按 first_seen 時間「新 -> 舊」
+      if (state.sort === "default") {
+        list.sort((a, b) => getTimeStamp(b) - getTimeStamp(a));
+      } else if (state.sort === "price_asc") {
         list.sort((a, b) => getPrice(a) - getPrice(b));
       } else if (state.sort === "price_desc") {
         list.sort((a, b) => getPrice(b) - getPrice(a));
