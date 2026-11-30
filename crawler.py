@@ -2,7 +2,7 @@
 2nd STREET 台灣 + Eco Ring 台灣 包包 新上架 / 降價 多站點爬蟲
 功能：
   1. 支援多站點抓取（2nd STREET + Eco Ring bargain-sale 主連結），篩選指定 18 個精品品牌與包款
-  2. 超過 MAX_PRICE（預設 100,000 元）的商品不掃、不存、不推播
+  2. 金額需介於 MIN_PRICE（預設 300 元，避免型號數字誤判）與 MAX_PRICE（預設 100,000 元）之間
   3. 商品 ID 加上來源前綴（2nd_ / eco_），避免跨站點撞號或誤判
   4. results.json 統一收錄於同一個圖鑑資料來源，並帶出 source / source_label 方便前端多一個「ECO」分類選項
   5. 2nd STREET 與 Eco Ring 分別以清楚的來源標題推播（2nd STREET / ECO），並附上同一個網頁圖鑑連結
@@ -42,6 +42,7 @@ MAX_PAGES = 1
 SEL_ITEM = "a[href*='/SalePage/']"
 ID_REGEX = r"/SalePage/(?:Index/)?(\d+)"
 
+MIN_PRICE = 300     # 低於此金額（< 300）視為型號/編號/折扣數字誤判，不掃入
 MAX_PRICE = 100000  # 超過此金額（> 100,000）不掃入
 
 BAG_ONLY = True
@@ -123,7 +124,7 @@ def is_within_price_limit(item):
         price = int(item.get("price") or 0)
     except (ValueError, TypeError):
         return False
-    return 0 < price <= MAX_PRICE
+    return MIN_PRICE <= price <= MAX_PRICE
 
 
 def clean_url(url):
@@ -255,7 +256,7 @@ def _extract_prices_from_json(obj, found):
         if pid is not None and raw_price is not None:
             try:
                 p_val = float(str(raw_price).replace(",", ""))
-                if p_val >= 100 and "." not in str(raw_price):
+                if p_val >= MIN_PRICE and "." not in str(raw_price):
                     p_int = int(round(p_val))
                     o_int = None
                     if raw_orig is not None:
@@ -274,20 +275,42 @@ def _extract_prices_from_json(obj, found):
 
 
 def _extract_num_list(text, is_us, has_decimal):
-    raw_matches = re.findall(r"(?:US\$|NT\$|\$|TWD|USD)?\s*([\d,]+(?:\.\d+)?)", text or "")
+    raw_text = text or ""
+    # 1. 優先抓明確帶有幣別符號的數字
+    curr_matches = re.findall(
+        r"(?:US\$|NT\$|TWD|USD|JPY|¥|\$)\s*([\d,]+(?:\.\d+)?)",
+        raw_text,
+        flags=re.I,
+    )
     vals = []
-    for m in raw_matches:
+    for m in curr_matches:
         try:
             v = float(m.replace(",", ""))
             if v > 0:
                 vals.append(v)
         except ValueError:
             continue
+
+    # 2. 若沒有帶幣別符號，則只抓有千分位逗號的數字，避免抓到型號數字
+    if not vals:
+        comma_matches = re.findall(r"\b(\d{1,3}(?:,\d{3})+(?:\.\d+)?)\b", raw_text)
+        for m in comma_matches:
+            try:
+                v = float(m.replace(",", ""))
+                if v > 0:
+                    vals.append(v)
+            except ValueError:
+                continue
+
     if not vals:
         return []
+
     if is_us or has_decimal:
-        return [round(v * USD_TO_TWD) for v in vals]
-    return [round(v) for v in vals if v >= 10]
+        converted = [round(v * USD_TO_TWD) for v in vals]
+    else:
+        converted = [round(v) for v in vals]
+
+    return [x for x in converted if x >= MIN_PRICE]
 
 
 def parse_card(raw):
@@ -302,9 +325,11 @@ def parse_card(raw):
     if not amounts:
         for l in text.splitlines():
             l = l.strip()
-            if re.fullmatch(r"[\d,]{3,}", l):
+            if re.fullmatch(r"\d{1,3}(?:,\d{3})+", l):
                 val = int(l.replace(",", ""))
-                amounts.append(round(val * USD_TO_TWD) if is_us else val)
+                conv = round(val * USD_TO_TWD) if is_us else val
+                if conv >= MIN_PRICE:
+                    amounts.append(conv)
 
     if not amounts:
         return None
@@ -367,7 +392,7 @@ def _filter_and_add_items(target_items, raw_list, source, category):
     if not (got and sold_n / len(got) > 0.6):
         got = [i for i in got if not i["sold"]]
 
-    print(f"[{src_key}/{category}] 原始 {total} 件 -> 篩選後（含 <=NT${MAX_PRICE:,}） {len(got)} 件")
+    print(f"[{src_key}/{category}] 原始 {total} 件 -> 篩選後（NT${MIN_PRICE:,}~NT${MAX_PRICE:,}） {len(got)} 件")
     for it in got:
         if it["id"] in target_items:
             target_items[it["id"]]["tags"].add(category)
@@ -392,8 +417,8 @@ def extract_2ndstreet_items(page, category, api_price_map=None):
         info = parse_card(raw)
 
         api_info = api_price_map.get(pid)
-        if api_info and api_info.get("price"):
-            price = api_info["price"]
+        if api_info and api_info.get("price") and int(api_info["price"]) >= MIN_PRICE:
+            price = int(api_info["price"])
             orig_price = api_info.get("orig_price")
             name = info.get("name") if info and info.get("name") else (raw.get("alt") or "")
         else:
@@ -403,7 +428,7 @@ def extract_2ndstreet_items(page, category, api_price_map=None):
             orig_price = info.get("orig_price")
             name = info.get("name") or ""
 
-        if not name or not price:
+        if not name or not price or int(price) < MIN_PRICE:
             continue
 
         img_clean = clean_url(urljoin(BASE, raw.get("img") or "")) if raw.get("img") else ""
@@ -413,7 +438,7 @@ def extract_2ndstreet_items(page, category, api_price_map=None):
             "sold": bool(raw.get("sold")) or bool(SOLD_RE.search(raw.get("text") or "")),
             "id": pid,
             "name": name,
-            "price": price,
+            "price": int(price),
             "orig_price": orig_price,
             "url": url_clean,
             "img": img_clean,
@@ -434,7 +459,7 @@ def extract_ecoring_items(page):
 
         name = str(info.get("name") or raw.get("alt") or "").strip()
         price = info.get("price")
-        if not name or not price:
+        if not name or not price or int(price) < MIN_PRICE:
             continue
 
         url_clean = clean_url(urljoin(ECORING_BASE, href)) if href else ECORING_CATALOG_URL
@@ -447,7 +472,7 @@ def extract_ecoring_items(page):
             "sold": bool(raw.get("sold")) or bool(SOLD_RE.search(raw.get("text") or "")),
             "id": pid,
             "name": name,
-            "price": price,
+            "price": int(price),
             "orig_price": info.get("orig_price"),
             "url": url_clean,
             "img": img_clean,
