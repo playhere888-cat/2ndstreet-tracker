@@ -1,12 +1,5 @@
 """
 2nd STREET 台灣 + Eco Ring 台灣 包包 新上架 / 降價 多站點爬蟲
-功能：
-  1. 支援多站點抓取（2nd STREET + Eco Ring bargain-sale 主連結），篩選指定 18 個精品品牌與包款
-  2. 金額需介於 MIN_PRICE（預設 300 元，避免型號數字誤判）與 MAX_PRICE（預設 100,000 元）之間
-  3. 商品 ID 加上來源前綴（2nd_ / eco_），避免跨站點撞號或誤判
-  4. results.json 統一收錄於同一個圖鑑資料來源，並帶出 source / source_label 方便前端多一個「ECO」分類選項
-  5. 2nd STREET 與 Eco Ring 分別以清楚的來源標題推播（2nd STREET / ECO），並附上同一個網頁圖鑑連結
-  6. 已推播過的新上架／降價不再重複推播，並在每次掃描後特別回傳「上新去重紀錄」
 """
 import html
 import json
@@ -42,17 +35,18 @@ MAX_PAGES = 1
 SEL_ITEM = "a[href*='/SalePage/']"
 ID_REGEX = r"/SalePage/(?:Index/)?(\d+)"
 
-MIN_PRICE = 300     # 低於此金額（< 300）視為型號/編號/折扣數字誤判，不掃入
-MAX_PRICE = 100000  # 超過此金額（> 100,000）不掃入
+MIN_PRICE = 300     # 排除型號/編號/折扣數字誤判
+MAX_PRICE = 100000  # 超過此金額不掃入
 
 BAG_ONLY = True
 BAG_WORDS = (
     "包", "袋", "BAG", "TOTE", "POUCH", "BACKPACK", "CROSSBODY", "SHOULDER",
-    "HAND", "CLUTCH", "BOSTON", "HOBO", "BUCKET", "MINI", "VANITY"
+    "HAND", "CLUTCH", "BOSTON", "HOBO", "BUCKET", "MINI", "VANITY", "斜背包", "手提包", "側背包"
 )
 NOT_BAG_WORDS = (
     "錢包", "皮夾", "長夾", "短夾", "零錢", "卡夾", "卡包", "名片", "鑰匙", "包鞋", "包頭",
-    "WALLET", "CARD HOLDER", "KEY"
+    "吊飾", "掛飾", "絲巾", "圍巾", "帽子", "太陽眼鏡", "墨鏡", "腰帶", "皮帶", "飾品", "耳環", "項鍊", "戒指",
+    "WALLET", "CARD HOLDER", "KEY", "SCARF", "HAT", "CAP", "SUNGLASSES", "BELT", "CHARM"
 )
 
 TARGET_BRANDS_RAW = [
@@ -68,18 +62,17 @@ USD_TO_TWD = 32.5
 DATA_FILE = Path("results.json")
 NEW_DAYS = 3
 MIN_KEEP_RATIO = 0.05
-MAX_NOTIFY_ITEMS = 5
-MAX_DEDUP_LOG_ITEMS = 10
+MAX_NOTIFY_ITEMS = 8
 NOTIFY_ON_FIRST_RUN = False
 # ==================================================
 
 
-def normalize_brand_name(raw):
+def normalize_text(raw):
     return re.sub(r"\s+", " ", str(raw or "")).strip().upper()
 
 
 TARGET_BRANDS = {
-    normalize_brand_name(b) for b in (TARGET_BRANDS_RAW or []) if normalize_brand_name(b)
+    normalize_text(b) for b in (TARGET_BRANDS_RAW or []) if normalize_text(b)
 }
 
 
@@ -94,11 +87,11 @@ def brand_of(name):
     head = raw.split("//")[0]
     parts = [p.strip() for p in head.split("/") if p.strip()]
     candidate = re.sub(r"^【[^】]*】\s*", "", parts[0]) if parts else raw
-    upper_raw = normalize_brand_name(raw)
-    upper_cand = normalize_brand_name(candidate)
+    upper_raw = normalize_text(raw)
+    upper_cand = normalize_text(candidate)
 
-    for b in TARGET_BRANDS:
-        if b == upper_cand or b in upper_raw:
+    for b in sorted(TARGET_BRANDS, key=len, reverse=True):
+        if b == upper_cand or re.search(rf"(?<![A-Z0-9]){re.escape(b)}(?![A-Z0-9])", upper_raw):
             return b
     return upper_cand or "其他"
 
@@ -106,18 +99,21 @@ def brand_of(name):
 def is_target_brand(name):
     if not TARGET_BRANDS:
         return True
-    upper_name = normalize_brand_name(name)
+    upper_name = normalize_text(name)
     if brand_of(name) in TARGET_BRANDS:
         return True
-    return any(b in upper_name for b in TARGET_BRANDS)
+    return any(
+        re.search(rf"(?<![A-Z0-9]){re.escape(b)}(?![A-Z0-9])", upper_name)
+        for b in TARGET_BRANDS
+    )
 
 
 def is_bag(name):
-    cat = normalize_brand_name(category_of(name))
-    full_upper = normalize_brand_name(name)
-    if any(normalize_brand_name(w) in cat or normalize_brand_name(w) in full_upper for w in NOT_BAG_WORDS):
+    cat = normalize_text(category_of(name))
+    full_upper = normalize_text(name)
+    if any(normalize_text(w) in cat or normalize_text(w) in full_upper for w in NOT_BAG_WORDS):
         return False
-    return any(normalize_brand_name(w) in cat or normalize_brand_name(w) in full_upper for w in BAG_WORDS)
+    return any(normalize_text(w) in cat or normalize_text(w) in full_upper for w in BAG_WORDS)
 
 
 def is_within_price_limit(item):
@@ -617,7 +613,12 @@ def _status_tag(item):
 
 
 def _send_single_source_group(bot_token, chat_id, source_key, source_items, new_count=0, updated_str=""):
-    target_items = source_items[:MAX_NOTIFY_ITEMS]
+    # 新上架優先排在前面
+    prioritized = sorted(
+        source_items,
+        key=lambda x: (0 if _status_tag(x) == "新上架" else 1),
+    )
+    target_items = prioritized[:MAX_NOTIFY_ITEMS]
     if not target_items:
         return True
 
@@ -673,32 +674,25 @@ def _send_single_source_group(bot_token, chat_id, source_key, source_items, new_
     return sent_ok
 
 
-def send_dedup_report(bot_token, chat_id, new_scanned_items, newly_notified_items, deduped_new_items, updated_str=""):
+def send_dedup_report(bot_token, chat_id, new_scanned_items, newly_notified_items, updated_str=""):
     if not new_scanned_items:
         return True
 
     notified_ids = {i.get("id") for i in newly_notified_items}
-    actual_sent_new = [i for i in new_scanned_items if i.get("id") in notified_ids]
-    actual_skipped_new = [i for i in new_scanned_items if i.get("id") not in notified_ids]
 
-    lines = [
-        "📋 <b>【上新去重紀錄】</b>",
-        f"• 本次掃描新上架：{len(new_scanned_items)} 件",
-        f"• 首次推播新上架：{len(actual_sent_new)} 件",
-        f"• 已推播過去重略過：{len(actual_skipped_new)} 件",
-    ]
+    lines = ["📋 <b>【上新去重紀錄】</b>"]
     if updated_str:
-        lines.insert(1, f"🕒 {html.escape(updated_str)}")
+        lines.append(f"🕒 {html.escape(updated_str)}")
 
-    if actual_skipped_new:
-        lines.append("\n<b>已去重略過清單：</b>")
-        for it in actual_skipped_new[:MAX_DEDUP_LOG_ITEMS]:
-            src = html.escape(_source_label(it))
-            b = html.escape(str(it.get("brand") or brand_of(it.get("name", ""))))
-            p = int(it.get("price") or 0)
-            lines.append(f"• [{src}] {b} - NT${p:,}")
-        if len(actual_skipped_new) > MAX_DEDUP_LOG_ITEMS:
-            lines.append(f"• ...還有 {len(actual_skipped_new) - MAX_DEDUP_LOG_ITEMS} 件已去重")
+    for src_key, src_title in (("2ndstreet", "2ND STREET"), ("eco", "ECO")):
+        src_new = [i for i in new_scanned_items if _normalize_source_key(i.get("source")) == src_key]
+        if not src_new:
+            continue
+        sent_n = sum(1 for i in src_new if i.get("id") in notified_ids)
+        skip_n = len(src_new) - sent_n
+        lines.append(
+            f"\n<b>{src_title}</b>：掃描 {len(src_new)} 件｜首推 {sent_n} 件｜已去重 {skip_n} 件"
+        )
 
     if CATALOG_URL:
         lines.append(f"\n🌐 <a href='{html.escape(CATALOG_URL.strip())}'>開啟網頁圖鑑</a>")
@@ -718,7 +712,6 @@ def send_tg_notification(
     updated_str="",
     test_mode=False,
     new_scanned_items=None,
-    deduped_new_items=None,
 ):
     bot_token = os.environ.get("TG_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TG_CHAT_ID", "").strip()
@@ -753,6 +746,12 @@ def send_tg_notification(
             return False
 
     filtered_notify = [i for i in notify_items if is_within_price_limit(i)]
+    # 新上架優先推播
+    filtered_notify = sorted(
+        filtered_notify,
+        key=lambda x: (0 if _status_tag(x) == "新上架" else 1),
+    )
+
     ok_2nd = True
     ok_eco = True
 
@@ -777,7 +776,6 @@ def send_tg_notification(
         chat_id,
         new_scanned_items=new_scanned_items or [],
         newly_notified_items=filtered_notify,
-        deduped_new_items=deduped_new_items or [],
         updated_str=updated_str,
     )
 
@@ -815,11 +813,12 @@ def merge_with_previous(current, prev):
     now_dt = datetime.now(timezone.utc).replace(microsecond=0)
     now = now_dt.isoformat()
 
-    freshly_scanned = []
+    fresh_new_items = []
+    fresh_other_items = []
     existing_updated = []
-    notify_queue = []
+    notify_new_queue = []
+    notify_drop_queue = []
     new_scanned_items = []
-    deduped_new_items = []
 
     for pid, it in current.items():
         old = prev.get(pid)
@@ -828,13 +827,15 @@ def merge_with_previous(current, prev):
         it["source"] = src_key
         it["source_label"] = "ECO" if src_key == "eco" else "2ND STREET"
 
+        has_new_tag = "new" in it["tags"]
         is_sale_cat = "sale" in it["tags"] or "bargain-sale" in it["tags"]
         has_orig_drop = bool(it["orig_price"] and it["orig_price"] > it["price"])
 
         if old is None:
             it["first_seen"] = now if has_prev else "1970-01-01T00:00:00+00:00"
-            it["price_dropped"] = is_sale_cat or has_orig_drop
-            it["is_new"] = (has_prev or "new" in it["tags"]) and not it["price_dropped"]
+            # 若明確在 new 分頁且未降價，優先視為新上架
+            it["price_dropped"] = (is_sale_cat or has_orig_drop) and not has_new_tag
+            it["is_new"] = has_new_tag or (has_prev and not it["price_dropped"])
             it["price_history"] = [{"t": now, "p": it["price"]}]
             it["is_fresh_scan"] = True
 
@@ -846,15 +847,17 @@ def merge_with_previous(current, prev):
             status_key = "drop" if it["price_dropped"] else "new"
             it["notified_state"] = {"status": status_key, "price": it["price"]}
 
-            freshly_scanned.append(it)
-
             if it["is_new"]:
+                fresh_new_items.append(it)
                 new_scanned_items.append(it)
+            else:
+                fresh_other_items.append(it)
 
             if has_prev or NOTIFY_ON_FIRST_RUN:
-                notify_queue.append(it)
-            elif it["is_new"]:
-                deduped_new_items.append(it)
+                if it["is_new"]:
+                    notify_new_queue.append(it)
+                else:
+                    notify_drop_queue.append(it)
         else:
             it["first_seen"] = old["first_seen"]
             hist = old.get("price_history", [])
@@ -865,7 +868,7 @@ def merge_with_previous(current, prev):
             is_hist_drop = it["price"] < old["price"]
 
             it["price_dropped"] = is_sale_cat or has_orig_drop or is_hist_drop
-            it["is_new"] = (age.days < NEW_DAYS or "new" in it["tags"]) and not it["price_dropped"]
+            it["is_new"] = (age.days < NEW_DAYS or has_new_tag) and not it["price_dropped"]
             it["is_fresh_scan"] = False
 
             it["brand"] = brand_of(it["name"])
@@ -879,32 +882,35 @@ def merge_with_previous(current, prev):
 
             should_notify = False
             if has_prev or NOTIFY_ON_FIRST_RUN:
-                if it["price_dropped"]:
-                    if prev_status != "drop" or (prev_price is not None and it["price"] < prev_price):
-                        should_notify = True
-                elif it["is_new"]:
-                    if prev_status not in ("new", "drop"):
-                        should_notify = True
+                if it["is_new"] and prev_status not in ("new", "drop"):
+                    should_notify = True
+                elif it["price_dropped"] and (
+                    prev_status != "drop" or (prev_price is not None and it["price"] < prev_price)
+                ):
+                    should_notify = True
 
             if it["is_new"]:
                 new_scanned_items.append(it)
 
             if should_notify:
-                status_key = "drop" if it["price_dropped"] else "new"
+                status_key = "new" if it["is_new"] else "drop"
                 it["notified_state"] = {"status": status_key, "price": it["price"]}
-                notify_queue.append(it)
-            else:
                 if it["is_new"]:
-                    deduped_new_items.append(it)
+                    notify_new_queue.append(it)
+                else:
+                    notify_drop_queue.append(it)
+            else:
                 it["notified_state"] = prev_notified if prev_notified else {
-                    "status": "drop" if it["price_dropped"] else ("new" if it["is_new"] else "seen"),
+                    "status": "new" if it["is_new"] else ("drop" if it["price_dropped"] else "seen"),
                     "price": it["price"],
                 }
 
             existing_updated.append(it)
 
-    ordered_result = freshly_scanned + existing_updated
-    new_count = len(freshly_scanned) if has_prev else 0
+    # 新上架置頂，其次其他新掃入，再其次既有商品
+    ordered_result = fresh_new_items + fresh_other_items + existing_updated
+    notify_queue = notify_new_queue + notify_drop_queue
+    new_count = len(fresh_new_items) + len(fresh_other_items) if has_prev else 0
     updated_summary = f"{now}（新掃入 +{new_count}）"
 
     return (
@@ -914,7 +920,6 @@ def merge_with_previous(current, prev):
         new_count,
         notify_queue,
         new_scanned_items,
-        deduped_new_items,
     )
 
 
@@ -955,7 +960,6 @@ def main():
         new_count,
         notify_queue,
         new_scanned_items,
-        deduped_new_items,
     ) = merge_with_previous(current, prev)
     save_results(items, now, updated_summary, new_count)
 
@@ -966,7 +970,6 @@ def main():
             updated_str=updated_summary,
             test_mode=False,
             new_scanned_items=new_scanned_items,
-            deduped_new_items=deduped_new_items,
         )
     else:
         send_tg_notification(
@@ -975,7 +978,6 @@ def main():
             updated_str=updated_summary,
             test_mode=False,
             new_scanned_items=new_scanned_items,
-            deduped_new_items=deduped_new_items,
         )
 
 
