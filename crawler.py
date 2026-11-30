@@ -9,6 +9,10 @@
   6. 已推播過的新上架／降價不再重複推播，並在每次掃描後特別回傳「上新去重紀錄」
   7. 支援歷史上架時間（first_seen）24 小時熱點統計（--analyze 與自動寫入 results.json）
   8. 全面採用台灣在地 24 小時制時間格式（YYYY-MM-DD HH:mm:ss）
+  9. 新上架只看 first_seen（NEW_DAYS 天內），不再受官方分類頁影響
+ 10. 降價 = 官網劃線原價 / 低於歷史最高價；降價標籤持續保留
+ 11. 掃不到的商品進 archive 保留 ARCHIVE_DAYS 天，避免漏掃後被誤判為新上架或重複推播
+ 12. 環境變數 SILENT_RUN=1 時只更新資料、不推播
 """
 import html
 import json
@@ -75,6 +79,10 @@ NEW_DAYS = 3
 MIN_KEEP_RATIO = 0.05
 MAX_NOTIFY_ITEMS = 8
 NOTIFY_ON_FIRST_RUN = False
+
+ARCHIVE_DAYS = 14                 # 掃不到的商品保留幾天（防重複判成新上架／重複推播）
+SALE_CAT_COUNTS_AS_DROP = False   # True = 只要出現在特價分類就算降價（舊行為）
+_ARCHIVE_OUT = {}                 # merge 後寫入 results.json 的 archive
 # ==================================================
 
 
@@ -819,6 +827,7 @@ def send_tg_notification(
 
 
 def load_previous_items():
+    """讀取舊資料（含 archive：先前掃不到但仍保留紀錄的商品）"""
     if not DATA_FILE.exists():
         return {}
     try:
@@ -827,7 +836,13 @@ def load_previous_items():
         print(f"[DB] 讀取舊 results.json 失敗，改以空基準處理: {e}")
         return {}
 
-    rows = data.get("items", []) if isinstance(data, dict) else (data if isinstance(data, list) else [])
+    if isinstance(data, dict):
+        rows = list(data.get("items", [])) + list(data.get("archive", []))
+    elif isinstance(data, list):
+        rows = data
+    else:
+        rows = []
+
     prev = {
         i["id"]: i for i in rows
         if isinstance(i, dict) and {"id", "first_seen", "price"} <= set(i)
@@ -841,6 +856,8 @@ def load_previous_items():
 
 
 def merge_with_previous(current, prev):
+    global _ARCHIVE_OUT
+
     current = {k: v for k, v in current.items() if is_within_price_limit(v)}
     if prev and len(current) < len(prev) * MIN_KEEP_RATIO:
         sys.exit("異常：本次抓取筆數過少，中止覆蓋資料。")
@@ -863,20 +880,22 @@ def merge_with_previous(current, prev):
         it["source"] = src_key
         it["source_label"] = "ECO" if src_key == "eco" else "2ND STREET"
 
-        has_new_tag = "new" in it["tags"]
+        # 分類只當參考標籤，不直接決定「新上架」
         is_sale_cat = "sale" in it["tags"] or "bargain-sale" in it["tags"]
-        has_orig_drop = bool(it["orig_price"] and it["orig_price"] > it["price"])
+        has_orig_drop = bool(it.get("orig_price") and it["orig_price"] > it["price"])
 
+        it["brand"] = brand_of(it["name"])
+        it["title"] = it["name"]
+        it["image"] = it["img"]
+        it["last_seen"] = now
+
+        # ---------- 第一次看到這個商品 ----------
         if old is None:
             it["first_seen"] = now if has_prev else "1970-01-01 00:00:00"
-            it["price_dropped"] = (is_sale_cat or has_orig_drop) and not has_new_tag
-            it["is_new"] = has_new_tag or (has_prev and not it["price_dropped"])
+            it["price_dropped"] = has_orig_drop or (SALE_CAT_COUNTS_AS_DROP and is_sale_cat)
+            it["is_new"] = has_prev and not it["price_dropped"]
             it["price_history"] = [{"t": now, "p": it["price"]}]
             it["is_fresh_scan"] = True
-
-            it["brand"] = brand_of(it["name"])
-            it["title"] = it["name"]
-            it["image"] = it["img"]
             it["is_price_drop"] = it["price_dropped"]
 
             status_key = "drop" if it["price_dropped"] else "new"
@@ -893,61 +912,76 @@ def merge_with_previous(current, prev):
                     notify_new_queue.append(it)
                 else:
                     notify_drop_queue.append(it)
-        else:
-            norm_first_seen = format_taipei_str(old["first_seen"])
-            it["first_seen"] = norm_first_seen
+            continue
 
-            hist = []
-            for h in old.get("price_history", []):
-                if isinstance(h, dict):
-                    hist.append({**h, "t": format_taipei_str(h.get("t"))})
-            if not hist or hist[-1]["p"] != it["price"]:
-                hist.append({"t": now, "p": it["price"]})
-            it["price_history"] = hist
+        # ---------- 已經看過的商品 ----------
+        it["first_seen"] = format_taipei_str(old["first_seen"])
 
-            fs_dt = parse_to_taipei_dt(norm_first_seen) or now_dt
-            age = now_dt - fs_dt
-            is_hist_drop = it["price"] < old["price"]
+        hist = []
+        for h in old.get("price_history", []):
+            if isinstance(h, dict):
+                hist.append({**h, "t": format_taipei_str(h.get("t"))})
+        if not hist or hist[-1]["p"] != it["price"]:
+            hist.append({"t": now, "p": it["price"]})
+        it["price_history"] = hist
 
-            it["price_dropped"] = is_sale_cat or has_orig_drop or is_hist_drop
-            it["is_new"] = (age.days < NEW_DAYS or has_new_tag) and not it["price_dropped"]
-            it["is_fresh_scan"] = False
+        fs_dt = parse_to_taipei_dt(it["first_seen"]) or now_dt
+        age = now_dt - fs_dt
 
-            it["brand"] = brand_of(it["name"])
-            it["title"] = it["name"]
-            it["image"] = it["img"]
-            it["is_price_drop"] = it["price_dropped"]
+        # 低於歷史最高價 = 降價（降價後標籤會一直保留，不會下次掃描就消失）
+        hist_max = max((h.get("p") or 0) for h in hist) if hist else it["price"]
+        is_hist_drop = it["price"] < hist_max
 
-            prev_notified = old.get("notified_state") or {}
-            prev_status = prev_notified.get("status")
-            prev_price = prev_notified.get("price")
+        it["price_dropped"] = (
+            has_orig_drop or is_hist_drop or (SALE_CAT_COUNTS_AS_DROP and is_sale_cat)
+        )
+        # 新上架只看 first_seen，不看分類
+        it["is_new"] = age.days < NEW_DAYS and not it["price_dropped"]
+        it["is_fresh_scan"] = False
+        it["is_price_drop"] = it["price_dropped"]
 
-            should_notify = False
-            if has_prev or NOTIFY_ON_FIRST_RUN:
-                if it["is_new"] and prev_status not in ("new", "drop"):
-                    should_notify = True
-                elif it["price_dropped"] and (
-                    prev_status != "drop" or (prev_price is not None and it["price"] < prev_price)
-                ):
-                    should_notify = True
+        prev_notified = old.get("notified_state") or {}
+        prev_status = prev_notified.get("status")
+        prev_price = prev_notified.get("price")
 
+        should_notify = False
+        # 沒有舊的推播狀態 = 舊版資料，只補狀態、不推播，避免部署後狂推
+        if (has_prev or NOTIFY_ON_FIRST_RUN) and prev_notified:
+            if it["is_new"] and prev_status not in ("new", "drop"):
+                should_notify = True
+            elif it["price_dropped"] and (
+                prev_status != "drop"
+                or (prev_price is not None and it["price"] < prev_price)
+            ):
+                should_notify = True
+
+        if it["is_new"]:
+            new_scanned_items.append(it)
+
+        if should_notify:
+            status_key = "new" if it["is_new"] else "drop"
+            it["notified_state"] = {"status": status_key, "price": it["price"]}
             if it["is_new"]:
-                new_scanned_items.append(it)
-
-            if should_notify:
-                status_key = "new" if it["is_new"] else "drop"
-                it["notified_state"] = {"status": status_key, "price": it["price"]}
-                if it["is_new"]:
-                    notify_new_queue.append(it)
-                else:
-                    notify_drop_queue.append(it)
+                notify_new_queue.append(it)
             else:
-                it["notified_state"] = prev_notified if prev_notified else {
-                    "status": "new" if it["is_new"] else ("drop" if it["price_dropped"] else "seen"),
-                    "price": it["price"],
-                }
+                notify_drop_queue.append(it)
+        else:
+            it["notified_state"] = prev_notified if prev_notified else {
+                "status": "new" if it["is_new"] else ("drop" if it["price_dropped"] else "seen"),
+                "price": it["price"],
+            }
 
-            existing_updated.append(it)
+        existing_updated.append(it)
+
+    # ---------- 本次沒掃到的舊商品：放進 archive，不顯示、但保留紀錄 ----------
+    _ARCHIVE_OUT = {}
+    for pid, old in prev.items():
+        if pid in current:
+            continue
+        old.setdefault("last_seen", now)
+        last_dt = parse_to_taipei_dt(old["last_seen"]) or now_dt
+        if (now_dt - last_dt).days <= ARCHIVE_DAYS:
+            _ARCHIVE_OUT[pid] = old
 
     ordered_result = fresh_new_items + fresh_other_items + existing_updated
     notify_queue = notify_new_queue + notify_drop_queue
@@ -1000,6 +1034,7 @@ def save_results(items, now, updated_summary, new_count):
         "sources": ["2ndstreet", "eco"],
         "hourly_stats": hourly_stats,
         "items": items,
+        "archive": list(_ARCHIVE_OUT.values()),
     }
     DATA_FILE.write_text(
         json.dumps(payload, ensure_ascii=False, indent=1),
@@ -1007,7 +1042,8 @@ def save_results(items, now, updated_summary, new_count):
     )
     print(
         f"[DB] 已寫入 {DATA_FILE}：更新時間 {updated_summary}，"
-        f"共 {len(items)} 筆商品（分析 {hourly_stats['total_analyzed']} 筆時間資料）。"
+        f"共 {len(items)} 筆商品（分析 {hourly_stats['total_analyzed']} 筆時間資料），"
+        f"archive {len(_ARCHIVE_OUT)} 筆。"
     )
 
 
@@ -1049,6 +1085,11 @@ def main():
         new_scanned_items,
     ) = merge_with_previous(current, prev)
     save_results(items, now, updated_summary, new_count)
+
+    # 靜音開關：只更新資料、不推播（第一次部署新邏輯時建議開）
+    if os.environ.get("SILENT_RUN") == "1":
+        print("[TG] SILENT_RUN=1，跳過推播。")
+        return
 
     if force_notify and not notify_queue:
         send_tg_notification(
