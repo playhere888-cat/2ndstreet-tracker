@@ -1,8 +1,2322 @@
 {
- "updated": "2026-11-30T03:29:13+00:00",
- "new_count": 0,
- "updated_summary": "2026-11-30T03:29:13+00:00（新掃入 +0）",
+ "updated": "2026-11-30T03:51:49+00:00",
+ "new_count": 70,
+ "updated_summary": "2026-11-30T03:51:49+00:00（新掃入 +70）",
+ "sources": [
+  "2ndstreet",
+  "eco"
+ ],
  "items": [
+  {
+   "sold": false,
+   "id": "2nd_11893945",
+   "name": "【高雄大立店】GUCCI/後背包//",
+   "price": 10800,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11893945",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11893945/0/639298086656070000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 10800
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "GUCCI",
+   "title": "【高雄大立店】GUCCI/後背包//",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11893945/0/639298086656070000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 10800
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11893923",
+   "name": "【基隆店】CHANEL/手拿包//A2505426",
+   "price": 20000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11893923",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11893923/0/639306544605970000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 20000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "CHANEL",
+   "title": "【基隆店】CHANEL/手拿包//A2505426",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11893923/0/639306544605970000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 20000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11893919",
+   "name": "【微風南山店】CELINE/側背包//",
+   "price": 12000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11893919",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11893919/0/639281474288000000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 12000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "CELINE",
+   "title": "【微風南山店】CELINE/側背包//",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11893919/0/639281474288000000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 12000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11893787",
+   "name": "【南港店】LOUIS VUITTON/側背包//M5249A",
+   "price": 6400,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11893787",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11893787/0/639281472799700000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 6400
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "LOUIS VUITTON",
+   "title": "【南港店】LOUIS VUITTON/側背包//M5249A",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11893787/0/639281472799700000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 6400
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11893755",
+   "name": "【台北車站館前店】Chloe/手提包//",
+   "price": 9600,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11893755",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11893755/0/639281503537130000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 9600
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "CHLOE",
+   "title": "【台北車站館前店】Chloe/手提包//",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11893755/0/639281503537130000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 9600
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11893715",
+   "name": "【台中廣三SOGO店】SAINT LAURENT/側背包//675626",
+   "price": 28000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11893715",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11893715/0/639294477545170000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 28000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "SAINT LAURENT",
+   "title": "【台中廣三SOGO店】SAINT LAURENT/側背包//675626",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11893715/0/639294477545170000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 28000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11893712",
+   "name": "【高雄大遠百店】Christian Dior/手提包//RU0929",
+   "price": 6800,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11893712",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11893712/0/639281476051970000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 6800
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "CHRISTIAN DIOR",
+   "title": "【高雄大遠百店】Christian Dior/手提包//RU0929",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11893712/0/639281476051970000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 6800
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11893653",
+   "name": "【台中廣三SOGO店】BURBERRY/側背包//8109122",
+   "price": 16000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11893653",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11893653/0/639292962466430000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 16000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "BURBERRY",
+   "title": "【台中廣三SOGO店】BURBERRY/側背包//8109122",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11893653/0/639292962466430000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 16000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11893512",
+   "name": "【忠孝復興店】LOUIS VUITTON/手提包//",
+   "price": 5600,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11893512",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11893512/0/639281474498000000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 5600
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "LOUIS VUITTON",
+   "title": "【忠孝復興店】LOUIS VUITTON/手提包//",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11893512/0/639281474498000000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 5600
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11893489",
+   "name": "【台南中正店】Chloe/後背包//03-17-75-65",
+   "price": 5400,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11893489",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11893489/0/639281491640700000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 5400
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "CHLOE",
+   "title": "【台南中正店】Chloe/後背包//03-17-75-65",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11893489/0/639281491640700000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 5400
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11893415",
+   "name": "【台中廣三SOGO店】BURBERRY/側背包//",
+   "price": 4800,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11893415",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11893415/0/639292962466430000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 4800
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "BURBERRY",
+   "title": "【台中廣三SOGO店】BURBERRY/側背包//",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11893415/0/639292962466430000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 4800
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11889285",
+   "name": "【逢甲福星店】LOEWE/托特包//",
+   "price": 7600,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11889285",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11889285/0/639289387020470000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 7600
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "LOEWE",
+   "title": "【逢甲福星店】LOEWE/托特包//",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11889285/0/639289387020470000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 7600
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11888702",
+   "name": "【台南中正店】BURBERRY/側背包//",
+   "price": 9600,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11888702",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11888702/0/639313449219030000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 9600
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "BURBERRY",
+   "title": "【台南中正店】BURBERRY/側背包//",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11888702/0/639313449219030000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 9600
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11885085",
+   "name": "【微風南京店】HERMES/手提包//",
+   "price": 65000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11885085",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11885085/0/639295328925530000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 65000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "HERMES",
+   "title": "【微風南京店】HERMES/手提包//",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11885085/0/639295328925530000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 65000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11885056",
+   "name": "【台中廣三SOGO店】MIU MIU/小袋子//5ND001",
+   "price": 6800,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11885056",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11885056/0/639281473301600000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 6800
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "MIU MIU",
+   "title": "【台中廣三SOGO店】MIU MIU/小袋子//5ND001",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11885056/0/639281473301600000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 6800
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11885024",
+   "name": "【台中廣三SOGO店】Christian Dior/托特包//5O-MA-0214",
+   "price": 40000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11885024",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11885024/0/639281473189130000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 40000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "CHRISTIAN DIOR",
+   "title": "【台中廣三SOGO店】Christian Dior/托特包//5O-MA-0214",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11885024/0/639281473189130000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 40000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11884841",
+   "name": "【微風南山店】LOEWE/側背包//A896N09X01",
+   "price": 36000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11884841",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11884841/0/639305705434870000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 36000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "LOEWE",
+   "title": "【微風南山店】LOEWE/側背包//A896N09X01",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11884841/0/639305705434870000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 36000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11884836",
+   "name": "【南港店】LOUIS VUITTON/托特包//M40145",
+   "price": 16000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11884836",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11884836/0/639298183559030000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 16000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "LOUIS VUITTON",
+   "title": "【南港店】LOUIS VUITTON/托特包//M40145",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11884836/0/639298183559030000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 16000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11882104",
+   "name": "【美麗華店】Salvatore Ferragamo/公事包//FB247204",
+   "price": 6800,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11882104",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11882104/0/639281475547530000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 6800
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "SALVATORE FERRAGAMO",
+   "title": "【美麗華店】Salvatore Ferragamo/公事包//FB247204",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11882104/0/639281475547530000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 6800
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11882036",
+   "name": "【忠孝敦南店】PRADA/手提包//",
+   "price": 8000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11882036",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11882036/0/639281474648070000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 8000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "PRADA",
+   "title": "【忠孝敦南店】PRADA/手提包//",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11882036/0/639281474648070000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 8000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11882006",
+   "name": "【高雄大遠百店】CHANEL/手提包//6950795",
+   "price": 24800,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11882006",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11882006/0/639281476049100000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 24800
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "CHANEL",
+   "title": "【高雄大遠百店】CHANEL/手提包//6950795",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11882006/0/639281476049100000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 24800
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11882004",
+   "name": "【台南中正店】FENDI/側背包//8BM310-SFR-199-12085",
+   "price": 25200,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11882004",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11882004/0/639313423693530000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 25200
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "FENDI",
+   "title": "【台南中正店】FENDI/側背包//8BM310-SFR-199-12085",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11882004/0/639313423693530000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 25200
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11881796",
+   "name": "【台北西門漢中店】FENDI/側背包//7VA537",
+   "price": 12000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11881796",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11881796/0/639281473419430000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 12000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "FENDI",
+   "title": "【台北西門漢中店】FENDI/側背包//7VA537",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11881796/0/639281473419430000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 12000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11881784",
+   "name": "【高雄大立店】Salvatore Ferragamo/側背包//FB-24 5019",
+   "price": 7200,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11881784",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11881784/0/639298086668300000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 7200
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "SALVATORE FERRAGAMO",
+   "title": "【高雄大立店】Salvatore Ferragamo/側背包//FB-24 5019",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11881784/0/639298086668300000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 7200
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11877443",
+   "name": "【南港店】Chloe/側背包//04135765-9",
+   "price": 5500,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11877443",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11877443/0/639298183494070000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 5500
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "CHLOE",
+   "title": "【南港店】Chloe/側背包//04135765-9",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11877443/0/639298183494070000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 5500
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11877435",
+   "name": "【南港店】GUCCI/側背包//443497 520981",
+   "price": 30000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11877435",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11877435/0/639298183518900000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 30000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "GUCCI",
+   "title": "【南港店】GUCCI/側背包//443497 520981",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11877435/0/639298183518900000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 30000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11876966",
+   "name": "【誠品生活板橋店】GUCCI/腰包//b035739143",
+   "price": 14500,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11876966",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876966/0/639294477395930000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 14500
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "GUCCI",
+   "title": "【誠品生活板橋店】GUCCI/腰包//b035739143",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876966/0/639294477395930000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 14500
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11876816",
+   "name": "【美麗華店】PRADA/包//7/G",
+   "price": 10000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11876816",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876816/0/639298184346000000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 10000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "PRADA",
+   "title": "【美麗華店】PRADA/包//7/G",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876816/0/639298184346000000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 10000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11876367",
+   "name": "【基隆店】LOUIS VUITTON/手提包//m40145",
+   "price": 16000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11876367",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876367/0/639281473871270000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 16000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "LOUIS VUITTON",
+   "title": "【基隆店】LOUIS VUITTON/手提包//m40145",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876367/0/639281473871270000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 16000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11876336",
+   "name": "【基隆店】LOUIS VUITTON/手提包//",
+   "price": 20000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11876336",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876336/0/639281473869800000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 20000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "LOUIS VUITTON",
+   "title": "【基隆店】LOUIS VUITTON/手提包//",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876336/0/639281473869800000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 20000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11876243",
+   "name": "【基隆店】LOUIS VUITTON/側背包//M51165",
+   "price": 12800,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11876243",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876243/0/639294476966500000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 12800
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "LOUIS VUITTON",
+   "title": "【基隆店】LOUIS VUITTON/側背包//M51165",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876243/0/639294476966500000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 12800
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11875945",
+   "name": "【微風南京店】PRADA/側背包//1BH038",
+   "price": 14400,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11875945",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11875945/0/639294477699970000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 14400
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "PRADA",
+   "title": "【微風南京店】PRADA/側背包//1BH038",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11875945/0/639294477699970000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 14400
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11875913",
+   "name": "【微風南京店】FENDI/側背包//8BR600-AEUG-209-10429",
+   "price": 36000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11875913",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11875913/0/639295328922170000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 36000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "FENDI",
+   "title": "【微風南京店】FENDI/側背包//8BR600-AEUG-209-10429",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11875913/0/639295328922170000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 36000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11875909",
+   "name": "【微風南京店】CHANEL/側背包//",
+   "price": 41600,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11875909",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11875909/0/639294477606870000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 41600
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "CHANEL",
+   "title": "【微風南京店】CHANEL/側背包//",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11875909/0/639294477606870000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 41600
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11874793",
+   "name": "【台北車站館前店】CHANEL/側背包//",
+   "price": 64000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11874793",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11874793/0/639286862551070000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 64000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "CHANEL",
+   "title": "【台北車站館前店】CHANEL/側背包//",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11874793/0/639286862551070000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 64000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11872620",
+   "name": "【基隆店】Salvatore Ferragamo/手提包//",
+   "price": 3200,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11872620",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11872620/0/639294477040070000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 3200
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "SALVATORE FERRAGAMO",
+   "title": "【基隆店】Salvatore Ferragamo/手提包//",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11872620/0/639294477040070000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 3200
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11872304",
+   "name": "【台中一中店】BURBERRYS/側背包//",
+   "price": 3500,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11872304",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11872304/0/639281476618370000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 3500
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "BURBERRY",
+   "title": "【台中一中店】BURBERRYS/側背包//",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11872304/0/639281476618370000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 3500
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11872246",
+   "name": "【樹林秀泰店】LOUIS VUITTON/托特包///2350260120634",
+   "price": 17500,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11872246",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11872246/0/639294477163300000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 17500
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "LOUIS VUITTON",
+   "title": "【樹林秀泰店】LOUIS VUITTON/托特包///2350260120634",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11872246/0/639294477163300000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 17500
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11872238",
+   "name": "【樹林秀泰店】PRADA/托特包///2350260119324",
+   "price": 12000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11872238",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11872238/0/639294477183300000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 12000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "PRADA",
+   "title": "【樹林秀泰店】PRADA/托特包///2350260119324",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11872238/0/639294477183300000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 12000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11872188",
+   "name": "【樹林秀泰店】LOUIS VUITTON/側背包//M21772",
+   "price": 52000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11872188",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11872188/0/639294477161800000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 52000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "LOUIS VUITTON",
+   "title": "【樹林秀泰店】LOUIS VUITTON/側背包//M21772",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11872188/0/639294477161800000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 52000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11872154",
+   "name": "【樹林秀泰店】GUCCI/手提包//161726493075",
+   "price": 6000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11872154",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11872154/0/639294477143870000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 6000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "GUCCI",
+   "title": "【樹林秀泰店】GUCCI/手提包//161726493075",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11872154/0/639294477143870000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 6000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11872111",
+   "name": "【樹林秀泰店】PRADA/側背包///2350260088590",
+   "price": 16000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11872111",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11872111/0/639294477182270000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 16000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "PRADA",
+   "title": "【樹林秀泰店】PRADA/側背包///2350260088590",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11872111/0/639294477182270000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 16000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11872107",
+   "name": "【樹林秀泰店】GUCCI/側背包//476466",
+   "price": 17500,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11872107",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11872107/0/639294477146900000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 17500
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "GUCCI",
+   "title": "【樹林秀泰店】GUCCI/側背包//476466",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11872107/0/639294477146900000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 17500
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11872105",
+   "name": "【樹林秀泰店】BALENCIAGA/側背包//",
+   "price": 20000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11872105",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11872105/0/639294477086130000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 20000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "BALENCIAGA",
+   "title": "【樹林秀泰店】BALENCIAGA/側背包//",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11872105/0/639294477086130000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 20000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11872104",
+   "name": "【樹林秀泰店】GUCCI/腰包//703807 525040",
+   "price": 13000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11872104",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11872104/0/639294477142170000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 13000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "GUCCI",
+   "title": "【樹林秀泰店】GUCCI/腰包//703807 525040",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11872104/0/639294477142170000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 13000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11872096",
+   "name": "【樹林秀泰店】GUCCI/後背包//473875 520981",
+   "price": 20000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11872096",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11872096/0/639294477140070000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 20000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "GUCCI",
+   "title": "【樹林秀泰店】GUCCI/後背包//473875 520981",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11872096/0/639294477140070000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 20000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11872022",
+   "name": "【樹林秀泰店】LOEWE/手提包//",
+   "price": 5000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11872022",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11872022/0/639281478733270000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 5000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "LOEWE",
+   "title": "【樹林秀泰店】LOEWE/手提包//",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11872022/0/639281478733270000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 5000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11871998",
+   "name": "【樹林秀泰店】HERMES/手提包//party garden36",
+   "price": 32000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11871998",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871998/0/639281478708570000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 32000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "HERMES",
+   "title": "【樹林秀泰店】HERMES/手提包//party garden36",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871998/0/639281478708570000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 32000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11871952",
+   "name": "【樹林秀泰店】FENDI/側背包//8BH258.67K.168.8241",
+   "price": 12000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11871952",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871952/0/639281478694770000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 12000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "FENDI",
+   "title": "【樹林秀泰店】FENDI/側背包//8BH258.67K.168.8241",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871952/0/639281478694770000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 12000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11871950",
+   "name": "【樹林秀泰店】Christian Dior/側背包//MA-1105",
+   "price": 14400,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11871950",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871950/0/639281478673130000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 14400
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "CHRISTIAN DIOR",
+   "title": "【樹林秀泰店】Christian Dior/側背包//MA-1105",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871950/0/639281478673130000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 14400
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11871947",
+   "name": "【微風南山店】CELINE/側背包//183313",
+   "price": 20000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11871947",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871947/0/639281478668030000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 20000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "CELINE",
+   "title": "【微風南山店】CELINE/側背包//183313",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871947/0/639281478668030000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 20000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11871912",
+   "name": "【樹林秀泰店】LOUIS VUITTON/托特包//N41358",
+   "price": 17600,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11871912",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871912/0/639281478739800000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 17600
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "LOUIS VUITTON",
+   "title": "【樹林秀泰店】LOUIS VUITTON/托特包//N41358",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871912/0/639281478739800000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 17600
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11871902",
+   "name": "【誠品生活板橋店】LOUIS VUITTON/側背包//N40068",
+   "price": 10000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11871902",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871902/0/639281479617370000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 10000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "LOUIS VUITTON",
+   "title": "【誠品生活板橋店】LOUIS VUITTON/側背包//N40068",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871902/0/639281479617370000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 10000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11871898",
+   "name": "【樹林秀泰店】LOUIS VUITTON/托特包///2350260017965",
+   "price": 9600,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11871898",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871898/0/639281478738170000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 9600
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "LOUIS VUITTON",
+   "title": "【樹林秀泰店】LOUIS VUITTON/托特包///2350260017965",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871898/0/639281478738170000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 9600
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11871858",
+   "name": "【台中一中店】Salvatore Ferragamo/側背包//AB-21G534",
+   "price": 9900,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11871858",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871858/0/639281476658000000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 9900
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "SALVATORE FERRAGAMO",
+   "title": "【台中一中店】Salvatore Ferragamo/側背包//AB-21G534",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871858/0/639281476658000000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 9900
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11871831",
+   "name": "【樹林秀泰店】LOUIS VUITTON/手提包//m40144",
+   "price": 12000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11871831",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871831/0/639281478735500000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 12000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "LOUIS VUITTON",
+   "title": "【樹林秀泰店】LOUIS VUITTON/手提包//m40144",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871831/0/639281478735500000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 12000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11871798",
+   "name": "【樹林秀泰店】Christian Dior/側背包//27-BO-0213",
+   "price": 36000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11871798",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871798/0/639281478672300000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 36000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "CHRISTIAN DIOR",
+   "title": "【樹林秀泰店】Christian Dior/側背包//27-BO-0213",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871798/0/639281478672300000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 36000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11871746",
+   "name": "【微風南山店】Christian Dior/側背包//11-BO-1220",
+   "price": 56000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11871746",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871746/0/639305705434870000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 56000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "CHRISTIAN DIOR",
+   "title": "【微風南山店】Christian Dior/側背包//11-BO-1220",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871746/0/639305705434870000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 56000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11871733",
+   "name": "【微風信義店】CHANEL/側背包//",
+   "price": 48000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11871733",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871733/0/639292962466430000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 48000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "CHANEL",
+   "title": "【微風信義店】CHANEL/側背包//",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871733/0/639292962466430000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 48000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11871691",
+   "name": "【南港店】GUCCI/側背包//",
+   "price": 16000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11871691",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871691/0/639298183510370000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 16000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "GUCCI",
+   "title": "【南港店】GUCCI/側背包//",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871691/0/639298183510370000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 16000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11871648",
+   "name": "【忠孝復興店】LOUIS VUITTON/側背包//m94639",
+   "price": 45000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11871648",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871648/0/639298184247030000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 45000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "LOUIS VUITTON",
+   "title": "【忠孝復興店】LOUIS VUITTON/側背包//m94639",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871648/0/639298184247030000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 45000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11871647",
+   "name": "【忠孝復興店】LOUIS VUITTON/側背包//M93184",
+   "price": 56000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11871647",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871647/0/639298184240930000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 56000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "LOUIS VUITTON",
+   "title": "【忠孝復興店】LOUIS VUITTON/側背包//M93184",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871647/0/639298184240930000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 56000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11871645",
+   "name": "【忠孝敦南店】LOUIS VUITTON/側背包//M57527",
+   "price": 72000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11871645",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871645/0/639307421816100000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 72000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "LOUIS VUITTON",
+   "title": "【忠孝敦南店】LOUIS VUITTON/側背包//M57527",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871645/0/639307421816100000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 72000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11871621",
+   "name": "【京站時尚廣場店】LOUIS VUITTON/側背包//",
+   "price": 30000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11871621",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871621/0/639292017905100000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 30000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "LOUIS VUITTON",
+   "title": "【京站時尚廣場店】LOUIS VUITTON/側背包//",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871621/0/639292017905100000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 30000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11871606",
+   "name": "【基隆店】LOUIS VUITTON/手提包//",
+   "price": 14000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11871606",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871606/0/639304827540970000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 14000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "LOUIS VUITTON",
+   "title": "【基隆店】LOUIS VUITTON/手提包//",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871606/0/639304827540970000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 14000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11871562",
+   "name": "【基隆店】BOTTEGA VENETA/側背包//",
+   "price": 12800,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11871562",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871562/0/639301364474730000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 12800
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "BOTTEGA VENETA",
+   "title": "【基隆店】BOTTEGA VENETA/側背包//",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871562/0/639301364474730000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 12800
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11871561",
+   "name": "【忠孝復興店】BOTTEGA VENETA/側背包///2344251118403",
+   "price": 24000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11871561",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871561/0/639281478107830000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 24000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "BOTTEGA VENETA",
+   "title": "【忠孝復興店】BOTTEGA VENETA/側背包///2344251118403",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871561/0/639281478107830000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 24000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11871557",
+   "name": "【iFG遠雄台中店】FENDI/公事包//",
+   "price": 9600,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11871557",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871557/0/639298086485070000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 9600
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "FENDI",
+   "title": "【iFG遠雄台中店】FENDI/公事包//",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871557/0/639298086485070000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 9600
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11871552",
+   "name": "【台北車站館前店】CELINE/側背包//u-mp 0114",
+   "price": 18000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11871552",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871552/0/639294419728370000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 18000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "CELINE",
+   "title": "【台北車站館前店】CELINE/側背包//u-mp 0114",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11871552/0/639294419728370000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 18000
+   }
+  },
+  {
+   "sold": false,
+   "id": "eco_722726925",
+   "name": "香奈兒 黑色 Chanel19 菱格紋羊皮斜背包 Ap3067 Rfid",
+   "price": 19,
+   "orig_price": 267003890,
+   "url": "https://shop.eco-ring.com.tw/catalogue?tab=bargain-sale",
+   "img": "https://storage.googleapis.com/inventory.eco-ring.com.sg/TM6AYvIMZnS/320",
+   "source": "eco",
+   "source_label": "ECO",
+   "category": "eco",
+   "tags": [
+    "eco"
+   ],
+   "first_seen": "2026-11-30T03:51:49+00:00",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-11-30T03:51:49+00:00",
+     "p": 19
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "CHANEL",
+   "title": "香奈兒 黑色 Chanel19 菱格紋羊皮斜背包 Ap3067 Rfid",
+   "image": "https://storage.googleapis.com/inventory.eco-ring.com.sg/TM6AYvIMZnS/320",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 19
+   }
+  },
   {
    "sold": false,
    "id": "2nd_12343413",
@@ -12,6 +2326,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12343413",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12343413/0/639313602380830000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -44,6 +2359,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12343392",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12343392/0/639313602365430000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -76,6 +2392,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12343380",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12343380/0/639313602353570000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -108,6 +2425,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12343359",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12343359/0/639313602336770000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -140,6 +2458,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12343347",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12343347/0/639313602327330000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -172,6 +2491,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12343341",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12343341/0/639313602320430000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -204,6 +2524,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12343339",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12343339/0/639313602318770000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -236,6 +2557,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12343336",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12343336/0/639313602317200000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -268,6 +2590,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12343334",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12343334/0/639313602315830000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -300,6 +2623,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12343316",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12343316/0/639313602305170000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -332,6 +2656,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12343314",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12343314/0/639313602301800000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -346,7 +2671,7 @@
    "price_dropped": false,
    "is_new": true,
    "is_fresh_scan": false,
-   "brand": "BURBERRY LONDON",
+   "brand": "BURBERRY",
    "title": "【台北西門漢中店】BURBERRY LONDON/托特包//4064313",
    "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12343314/0/639313602301800000?v=1",
    "is_price_drop": false,
@@ -364,6 +2689,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12343267",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12343267/0/639313602259970000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -396,6 +2722,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12343241",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12343241/0/639313602233430000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -428,6 +2755,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12343225",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12343225/0/639313602210400000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -460,6 +2788,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12343219",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12343219/0/639313602205700000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -492,6 +2821,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12343218",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12343218/0/639313602203900000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -524,6 +2854,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12343159",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12343159/0/639313602181430000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -556,6 +2887,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12343087",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12343087/0/639313602116400000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -588,6 +2920,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12343065",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12343065/0/639313602098130000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -620,6 +2953,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12343046",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12343046/0/639313602083770000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -652,6 +2986,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12343038",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12343038/0/639313602078930000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -684,6 +3019,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12343034",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12343034/0/639313602077030000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -716,6 +3052,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12343028",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12343028/0/639313602071870000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -748,6 +3085,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12343022",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12343022/0/639313602068700000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -780,6 +3118,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12342994",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12342994/0/639313602047000000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -812,6 +3151,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12340153",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12340153/0/639312735849970000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -844,6 +3184,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12340116",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12340116/0/639312735799470000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -876,6 +3217,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12340111",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12340111/0/639312735793130000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -908,6 +3250,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12340069",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12340069/0/639312735762430000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -940,6 +3283,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12340063",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12340063/0/639312735755600000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -972,6 +3316,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12340046",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12340046/0/639312735745230000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -1004,6 +3349,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12340032",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12340032/0/639312735730530000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -1036,6 +3382,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12340031",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12340031/0/639312735728770000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -1068,6 +3415,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12340030",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12340030/0/639312735725930000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -1100,6 +3448,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12340023",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12340023/0/639312735716230000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -1132,6 +3481,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12340000",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12340000/0/639312736039270000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -1164,6 +3514,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339993",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339993/0/639312735695600000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -1196,6 +3547,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339985",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339985/0/639312735688070000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -1228,6 +3580,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339968",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339968/0/639312736029870000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -1260,6 +3613,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339963",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339963/0/639312735672870000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -1292,6 +3646,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339962",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339962/0/639312735674070000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -1324,6 +3679,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339958",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339958/0/639312736026900000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -1356,6 +3712,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339950",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339950/0/639312736021430000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -1388,6 +3745,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339946",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339946/0/639312735670130000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -1420,6 +3778,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339908",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339908/0/639312736006330000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -1452,6 +3811,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339877",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339877/0/639312735640570000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -1484,6 +3844,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339876",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339876/0/639312735639230000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -1516,6 +3877,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339874",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339874/0/639312735644730000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -1548,6 +3910,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339864",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339864/0/639312735642530000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -1580,6 +3943,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339863",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339863/0/639312735641600000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -1612,6 +3976,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339861",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339861/0/639312735643470000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -1644,6 +4009,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339860",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339860/0/639312735637530000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -1676,6 +4042,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339859",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339859/0/639312735638530000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -1708,6 +4075,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339858",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339858/0/639312735633470000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -1740,6 +4108,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339855",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339855/0/639312735631330000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -1772,6 +4141,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339843",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339843/0/639312735629100000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -1804,6 +4174,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339840",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339840/0/639312735627030000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -1836,6 +4207,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339839",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339839/0/639312735625400000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -1868,6 +4240,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339837",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339837/0/639312735623070000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -1900,6 +4273,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339828",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339828/0/639312735613830000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -1932,6 +4306,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339826",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339826/0/639312735977930000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -1964,6 +4339,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339825",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339825/0/639312735976870000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -1996,6 +4372,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339824",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339824/0/639312735975430000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -2028,6 +4405,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339814",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339814/0/639312735970900000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -2060,6 +4438,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339812",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339812/0/639312735969500000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -2092,6 +4471,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339800",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339800/0/639312735958400000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -2124,6 +4504,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339799",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339799/0/639312735957170000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -2156,6 +4537,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339797",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339797/0/639312735953100000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -2188,6 +4570,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339796",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339796/0/639312735954370000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -2220,6 +4603,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339795",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339795/0/639312735951530000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -2252,6 +4636,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339793",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339793/0/639312735949200000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -2284,6 +4669,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339791",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339791/0/639312735947670000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -2316,6 +4702,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339726",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339726/0/639312735889300000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -2348,6 +4735,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339701",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339701/0/639312735873870000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -2380,6 +4768,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12339694",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12339694/0/639312735870030000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -2412,6 +4801,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336954",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336954/0/639311965502400000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -2444,6 +4834,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336933",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336933/0/639311965944930000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -2476,6 +4867,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336930",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336930/0/639311965503800000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -2508,6 +4900,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336918",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336918/0/639311965793730000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -2540,6 +4933,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336917",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336917/0/639311965797600000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -2572,6 +4966,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336904",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336904/0/639311965719030000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -2604,6 +4999,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336903",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336903/0/639311965799000000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -2636,6 +5032,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336902",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336902/0/639311965797230000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -2668,6 +5065,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336900",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336900/0/639311965799300000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -2700,6 +5098,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336899",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336899/0/639311965802000000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -2732,6 +5131,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336884",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336884/0/639311965560730000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -2764,6 +5164,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336856",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336856/0/639311965580470000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -2796,6 +5197,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336854",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336854/0/639311965804000000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -2828,6 +5230,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336834",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336834/0/639311965685430000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -2860,6 +5263,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336831",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336831/0/639311965777270000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -2892,6 +5296,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336807",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336807/0/639311965563070000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -2924,6 +5329,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336797",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336797/0/639311965453600000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -2956,6 +5362,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336794",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336794/0/639311965582000000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -2988,6 +5395,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336790",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336790/0/639311965582130000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -3020,6 +5428,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336788",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336788/0/639311965904470000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -3052,6 +5461,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336781",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336781/0/639311965467500000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -3084,6 +5494,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336779",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336779/0/639311965452800000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -3116,6 +5527,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336751",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336751/0/639311965583730000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -3148,6 +5560,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336745",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336745/0/639311965454400000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -3180,6 +5593,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336743",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336743/0/639311965769370000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -3212,6 +5626,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336737",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336737/0/639311965712900000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -3244,6 +5659,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336726",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336726/0/639311965706870000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -3276,6 +5692,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336705",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336705/0/639311965829570000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -3308,6 +5725,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336700",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336700/0/639311965596430000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -3340,6 +5758,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336695",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336695/0/639311965597870000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -3372,6 +5791,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336694",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336694/0/639311965474130000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -3404,6 +5824,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336692",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336692/0/639311965599500000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -3436,6 +5857,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336687",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336687/0/639311965468770000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -3468,6 +5890,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336685",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336685/0/639311965469070000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -3500,6 +5923,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336676",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336676/0/639311965605900000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -3532,6 +5956,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336664",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336664/0/639311965779000000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -3564,6 +5989,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336663",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336663/0/639311965470530000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -3596,6 +6022,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336654",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336654/0/639311965470630000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -3628,6 +6055,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336645",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336645/0/639311965771270000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -3660,6 +6088,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336643",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336643/0/639311965475530000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -3692,6 +6121,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336639",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336639/0/639311965948070000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -3724,6 +6154,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336628",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336628/0/639311965507030000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -3756,6 +6187,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336626",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336626/0/639311965487530000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -3788,6 +6220,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336624",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336624/0/639311965489230000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -3820,6 +6253,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336615",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336615/0/639311965494130000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -3852,6 +6286,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336613",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336613/0/639311965475770000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -3884,6 +6319,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336612",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336612/0/639311965495800000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -3916,6 +6352,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336595",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336595/0/639311965695630000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -3948,6 +6385,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336591",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336591/0/639311965697500000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -3980,6 +6418,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336590",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336590/0/639311965588570000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -4012,6 +6451,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336586",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336586/0/639311965708570000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -4026,7 +6466,7 @@
    "price_dropped": false,
    "is_new": true,
    "is_fresh_scan": false,
-   "brand": "BURBERRY LONDON",
+   "brand": "BURBERRY",
    "title": "【台中中友百貨店】BURBERRY LONDON/側背包//T-04-01",
    "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336586/0/639311965708570000?v=1",
    "is_price_drop": false,
@@ -4044,6 +6484,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336584",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336584/0/639311965692670000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -4076,6 +6517,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336572",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336572/0/639311965583830000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -4108,6 +6550,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336568",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336568/0/639311965738300000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -4140,6 +6583,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336567",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336567/0/639311965739900000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -4172,6 +6616,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336566",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336566/0/639311965739830000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -4204,6 +6649,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336565",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336565/0/639311965741700000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -4236,6 +6682,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336546",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336546/0/639311965472230000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -4268,6 +6715,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336518",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336518/0/639311965543870000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -4300,6 +6748,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336516",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336516/0/639311965458300000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -4332,6 +6781,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336499",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336499/0/639311965564070000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -4364,6 +6814,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336498",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336498/0/639311965564530000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -4396,6 +6847,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336488",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336488/0/639311965771900000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -4428,6 +6880,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336474",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336474/0/639311965459200000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -4460,6 +6913,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336471",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336471/0/639311965459870000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -4492,6 +6946,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336469",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336469/0/639311965460800000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -4524,6 +6979,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12336466",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12336466/0/639311965585470000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "new",
    "tags": [
     "new"
@@ -4556,6 +7012,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12323012",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12323012/0/639307421642770000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -4588,6 +7045,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12249416",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12249416/0/639306544604500000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -4620,6 +7078,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12243507",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12243507/0/639316013387370000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -4652,6 +7111,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12243488",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12243488/0/639289386996070000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -4684,6 +7144,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12240538",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12240538/0/639305705434870000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -4716,6 +7177,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12233891",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12233891/0/639292962466430000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -4748,6 +7210,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12230754",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12230754/0/639281491640700000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -4780,6 +7243,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12220570",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12220570/0/639306544607170000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -4812,6 +7276,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12214800",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12214800/0/639289387085870000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -4844,6 +7309,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12214223",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12214223/0/639289387005730000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -4876,6 +7342,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12210508",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12210508/0/639295328977800000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -4908,6 +7375,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12207214",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12207214/0/639305705434870000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -4940,6 +7408,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12197575",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12197575/0/639306544613270000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -4972,6 +7441,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12168470",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12168470/0/639301364535770000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -5004,6 +7474,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12161650",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12161650/0/639315045882030000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -5036,6 +7507,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12155449",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12155449/0/639313317565030000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -5068,6 +7540,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12153680",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12153680/0/639313317493730000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -5100,6 +7573,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12136565",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12136565/0/639307269487730000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -5132,6 +7606,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12131990",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12131990/0/639304677591270000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -5164,6 +7639,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12131927",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12131927/0/639310000946070000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -5196,6 +7672,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12131668",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12131668/0/639304677591270000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -5228,6 +7705,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12129948",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12129948/0/639303813516170000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -5260,6 +7738,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12126348",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12126348/0/639302949649870000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -5292,6 +7771,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12125643",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12125643/0/639302949609100000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -5324,6 +7804,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12121406",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12121406/0/639298085963470000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -5356,6 +7837,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12118556",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12118556/0/639301222522900000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -5388,6 +7870,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12111867",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12111867/0/639298629395400000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -5420,6 +7903,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12111657",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12111657/0/639306544608730000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -5452,6 +7936,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12095902",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12095902/0/639310000946070000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -5484,6 +7969,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12095899",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12095899/0/639310000946070000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -5516,6 +8002,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12095832",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12095832/0/639310000946070000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -5548,6 +8035,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12067275",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12067275/0/639306544610200000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -5580,6 +8068,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12058414",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12058414/0/639281464296170000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -5612,6 +8101,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12058388",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12058388/0/639281462224600000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -5644,6 +8134,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12058279",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12058279/0/639281462579630000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -5676,6 +8167,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12055336",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12055336/0/639306544610000000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -5708,6 +8200,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12045611",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12045611/0/639281460121530000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -5740,6 +8233,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12033479",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12033479/0/639281465900170000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -5772,6 +8266,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12029332",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12029332/0/639306544608700000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -5804,6 +8299,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12027213",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12027213/0/639305705434870000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -5836,6 +8332,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12026903",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12026903/0/639298086252770000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -5868,6 +8365,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12025921",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12025921/0/639295328977030000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -5900,6 +8398,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12025889",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12025889/0/639281467445000000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -5932,6 +8431,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12022512",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12022512/0/639295328506300000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -5964,6 +8464,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12021927",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12021927/0/639298182224100000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -5996,6 +8497,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12020791",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12020791/0/639313449201200000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -6028,6 +8530,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12020567",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12020567/0/639298086190370000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -6060,6 +8563,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/12007251",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12007251/0/639281465040570000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -6092,6 +8596,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11999315",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11999315/0/639281466453800000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -6124,6 +8629,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11991948",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11991948/0/639281467899700000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -6156,6 +8662,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11991863",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11991863/0/639289387096830000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -6188,6 +8695,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11991721",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11991721/0/639305705434870000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -6220,6 +8728,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11990956",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11990956/0/639294477380300000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -6252,6 +8761,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11990805",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11990805/0/639281466343100000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -6284,6 +8794,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11990761",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11990761/0/639287631166400000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -6316,6 +8827,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11990741",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11990741/0/639281465210200000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -6348,6 +8860,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11984432",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11984432/0/639281464941530000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -6380,6 +8893,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11979959",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11979959/0/639307421806130000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -6412,6 +8926,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11977083",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11977083/0/639295328500630000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -6444,6 +8959,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11973433",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11973433/0/639281469879900000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -6476,6 +8992,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11973317",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11973317/0/639281471429630000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -6508,6 +9025,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11973312",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11973312/0/639313449187030000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -6540,6 +9058,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11973277",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11973277/0/639316012626600000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -6572,6 +9091,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11973202",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11973202/0/639281469867570000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -6604,6 +9124,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11973103",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11973103/0/639309965520900000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -6636,6 +9157,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11972832",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11972832/0/639298181609500000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -6668,6 +9190,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11972235",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11972235/0/639281471257570000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -6700,6 +9223,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11969463",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11969463/0/639286862390600000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -6732,6 +9256,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11963993",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11963993/0/639298086253270000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -6764,6 +9289,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11958259",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11958259/0/639281470763930000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -6796,6 +9322,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11957922",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11957922/0/639306544604670000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -6828,6 +9355,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11957745",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11957745/0/639298086411930000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -6860,6 +9388,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11956954",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11956954/0/639298086423730000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -6892,6 +9421,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11956928",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11956928/0/639310892791570000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -6924,6 +9454,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11956873",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11956873/0/639286862390600000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -6956,6 +9487,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11956725",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11956725/0/639294477485300000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -6988,6 +9520,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11956719",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11956719/0/639316012065670000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -7020,6 +9553,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11956718",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11956718/0/639295328705630000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -7052,6 +9586,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11949808",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11949808/0/639298086409700000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -7084,6 +9619,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11946475",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11946475/0/639281471091230000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -7116,6 +9652,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11943286",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11943286/0/639316013345570000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -7148,6 +9685,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11943281",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11943281/0/639289387049230000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -7180,6 +9718,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11942312",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11942312/0/639306544607300000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -7212,6 +9751,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11939041",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11939041/0/639310892791570000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -7244,6 +9784,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11938837",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11938837/0/639286862551070000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -7276,6 +9817,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11930096",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11930096/0/639286862390600000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -7308,6 +9850,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11930076",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11930076/0/639281468877730000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -7340,6 +9883,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11929845",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11929845/0/639281468682230000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -7372,6 +9916,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11929692",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11929692/0/639292962466430000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -7404,6 +9949,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11927207",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11927207/0/639298086326730000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -7436,6 +9982,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11921222",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11921222/0/639306544614670000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -7468,6 +10015,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11921105",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11921105/0/639281471803900000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -7500,6 +10048,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11920892",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11920892/0/639281468937200000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -7532,6 +10081,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11920808",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11920808/0/639281468926400000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -7564,6 +10114,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11920711",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11920711/0/639310000946070000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -7596,6 +10147,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11919986",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11919986/0/639281475952770000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -7628,6 +10180,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11919968",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11919968/0/639292962466430000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -7660,6 +10213,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11919966",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11919966/0/639293603409600000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -7692,6 +10246,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11919959",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11919959/0/639292017905100000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -7724,6 +10279,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11919958",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11919958/0/639292017905100000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -7756,6 +10312,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11919471",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11919471/0/639292946998900000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -7788,6 +10345,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11919463",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11919463/0/639301364540700000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -7820,6 +10378,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11917819",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11917819/0/639298183143070000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -7852,6 +10411,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11917814",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11917814/0/639298183134870000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -7884,6 +10444,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11917812",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11917812/0/639286862551070000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -7916,6 +10477,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11917644",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11917644/0/639305705434870000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -7948,6 +10510,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11917098",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11917098/0/639305705434870000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -7980,6 +10543,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11910668",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11910668/0/639281475041700000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -8012,6 +10576,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11910358",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11910358/0/639281474745670000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -8026,7 +10591,7 @@
    "price_dropped": true,
    "is_new": false,
    "is_fresh_scan": false,
-   "brand": "BURBERRY LONDON",
+   "brand": "BURBERRY",
    "title": "【桃園統領店】BURBERRY LONDON/側背包//",
    "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11910358/0/639281474745670000?v=1",
    "is_price_drop": true,
@@ -8044,6 +10609,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11910356",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11910356/0/639281474790900000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -8076,6 +10642,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11910312",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11910312/0/639281474025430000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -8108,6 +10675,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11908173",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11908173/0/639313449195830000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -8140,6 +10708,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11908070",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11908070/0/639281474815770000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -8172,6 +10741,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11907829",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11907829/0/639311708099830000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -8204,6 +10774,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11907027",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11907027/0/639292017905100000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -8236,6 +10807,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11906832",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11906832/0/639304028146800000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -8268,6 +10840,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11906817",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11906817/0/639292017905100000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -8300,6 +10873,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11901817",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11901817/0/639294477453100000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -8332,6 +10906,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11901804",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11901804/0/639294477450130000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -8364,6 +10939,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11901762",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11901762/0/639294477449400000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -8396,6 +10972,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11901695",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11901695/0/639289387008600000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -8428,6 +11005,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11899456",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11899456/0/639281474768800000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -8460,6 +11038,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11898178",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11898178/0/639306544605930000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -8492,6 +11071,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11896952",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11896952/0/639281474954630000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -8524,6 +11104,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11896781",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11896781/0/639300509483100000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -8556,6 +11137,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11894404",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11894404/0/639286862390600000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -8588,6 +11170,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11894366",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11894366/0/639316059250500000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -8624,6 +11207,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11894303",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11894303/0/639292962466430000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -8656,6 +11240,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11894256",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11894256/0/639298183483330000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
@@ -8688,6 +11273,7 @@
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11894195",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11894195/0/639281474011430000?v=1",
    "source": "2ndstreet",
+   "source_label": "2ND STREET",
    "category": "sale",
    "tags": [
     "sale"
