@@ -5,9 +5,8 @@
   2. 超過 MAX_PRICE（預設 100,000 元）的商品不掃、不存、不推播
   3. 商品 ID 加上來源前綴（2nd_ / eco_），避免跨站點撞號或誤判
   4. 新掃入商品置頂，更新時間後方附加新掃入數量
-  5. 取消原價欄位，每筆標示 [新上架] 或 [已降價] 與來源網站
-  6. 推播時直接附上商品圖片與賣場連結至 Telegram，標題附上網頁圖鑑連結
-  7. 已推播過的新上架／降價不再重複推播，僅推播最新狀態變化
+  5. 2nd STREET 與 Eco Ring 分開各自推播，各自附上標題與網頁圖鑑連結
+  6. 已推播過的新上架／降價不再重複推播，僅推播最新狀態變化
 """
 import html
 import json
@@ -581,43 +580,22 @@ def _source_label(item):
     return "2ND STREET"
 
 
-def send_tg_notification(notify_items, new_count=0, updated_str="", test_mode=False):
-    bot_token = os.environ.get("TG_BOT_TOKEN", "").strip()
-    chat_id = os.environ.get("TG_CHAT_ID", "").strip()
-    if not bot_token or not chat_id:
-        print("[TG] 未設定 TG_BOT_TOKEN 或 TG_CHAT_ID，跳過發送。")
-        return False
-
-    if test_mode:
-        test_header = "🧪 <b>【精品包機器人串接測試】</b>"
-        if CATALOG_URL:
-            test_header += f"\n🌐 <a href='{html.escape(CATALOG_URL.strip())}'>開啟網頁圖鑑</a>"
-        try:
-            _post_tg_message(
-                bot_token,
-                chat_id,
-                f"{test_header}\n"
-                "• [2ND STREET｜新上架] <b>LOUIS VUITTON</b> - NT$18,000\n"
-                "  <a href='https://store.2ndstreet.com.tw'>前往賣場</a>",
-                disable_preview=True,
-            )
-            print("[TG] 測試通知已送出。")
-            return True
-        except Exception as e:
-            print(f"[TG] 測試通知發送失敗: {e}")
-            traceback.print_exc()
-            return False
-
-    filtered_notify = [i for i in notify_items if is_within_price_limit(i)]
-    target_items = filtered_notify[:MAX_NOTIFY_ITEMS]
+def _send_single_source_group(bot_token, chat_id, source_key, source_items, new_count=0, updated_str=""):
+    target_items = source_items[:MAX_NOTIFY_ITEMS]
     if not target_items:
-        print("[TG] 本次無新的新上架或已降價包款（且金額需在上限內），無需推播。")
         return True
 
-    summary_header = "✨ <b>【精品包即時更新】</b>"
+    if source_key == "ecoring":
+        title_text = "✨ <b>【ECO RING 即時更新】</b>"
+        fallback_url = ECORING_CATALOG_URL
+    else:
+        title_text = "✨ <b>【2nd STREET 即時更新】</b>"
+        fallback_url = BASE
+
+    summary_header = title_text
     if updated_str:
         summary_header += f"\n🕒 {html.escape(updated_str)}"
-    elif new_count:
+    elif source_key != "ecoring" and new_count:
         summary_header += f"\n新掃入 +{new_count}"
     if CATALOG_URL:
         cat_u = html.escape(CATALOG_URL.strip())
@@ -626,20 +604,19 @@ def send_tg_notification(notify_items, new_count=0, updated_str="", test_mode=Fa
     try:
         _post_tg_message(bot_token, chat_id, summary_header, disable_preview=True)
     except Exception as e:
-        print(f"[TG] 標題通知發送失敗: {e}")
+        print(f"[TG/{source_key}] 標題通知發送失敗: {e}")
 
     sent_ok = True
     for idx, item in enumerate(target_items, start=1):
         b = html.escape(str(item.get("brand") or brand_of(item.get("name", ""))))
         n = html.escape(str(item.get("name") or item.get("title") or "未命名商品"))
-        u = html.escape(str(item.get("url") or BASE))
+        u = html.escape(str(item.get("url") or fallback_url))
         img_url = str(item.get("image") or item.get("img") or "").strip()
         p = int(item.get("price") or 0)
         tag = html.escape(_status_tag(item))
-        src_tag = html.escape(_source_label(item))
 
         caption = (
-            f"[{src_tag}｜{tag}] <b>{b}</b> - NT${p:,}\n"
+            f"[{tag}] <b>{b}</b> - NT${p:,}\n"
             f"{n}\n"
             f"<a href='{u}'>前往賣場</a>"
         )
@@ -649,14 +626,71 @@ def send_tg_notification(notify_items, new_count=0, updated_str="", test_mode=Fa
                 _post_tg_photo_bytes(bot_token, chat_id, img_url, caption)
             else:
                 _post_tg_message(bot_token, chat_id, caption, disable_preview=False)
-            print(f"[TG] 第 {idx}/{len(target_items)} 筆商品推播完成。")
+            print(f"[TG/{source_key}] 第 {idx}/{len(target_items)} 筆商品推播完成。")
             time.sleep(0.5)
         except Exception as e:
             sent_ok = False
-            print(f"[TG] 第 {idx}/{len(target_items)} 筆商品推播失敗: {e}")
+            print(f"[TG/{source_key}] 第 {idx}/{len(target_items)} 筆商品推播失敗: {e}")
             traceback.print_exc()
 
     return sent_ok
+
+
+def send_tg_notification(notify_items, new_count=0, updated_str="", test_mode=False):
+    bot_token = os.environ.get("TG_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TG_CHAT_ID", "").strip()
+    if not bot_token or not chat_id:
+        print("[TG] 未設定 TG_BOT_TOKEN 或 TG_CHAT_ID，跳過發送。")
+        return False
+
+    if test_mode:
+        cat_line = f"\n🌐 <a href='{html.escape(CATALOG_URL.strip())}'>開啟網頁圖鑑</a>" if CATALOG_URL else ""
+        try:
+            _post_tg_message(
+                bot_token,
+                chat_id,
+                f"🧪 <b>【2nd STREET 機器人串接測試】</b>{cat_line}\n"
+                "• [新上架] <b>LOUIS VUITTON</b> - NT$18,000\n"
+                "  <a href='https://store.2ndstreet.com.tw'>前往賣場</a>",
+                disable_preview=True,
+            )
+            _post_tg_message(
+                bot_token,
+                chat_id,
+                f"🧪 <b>【ECO RING 機器人串接測試】</b>{cat_line}\n"
+                "• [已降價] <b>CHANEL</b> - NT$45,000\n"
+                f"  <a href='{html.escape(ECORING_CATALOG_URL)}'>前往賣場</a>",
+                disable_preview=True,
+            )
+            print("[TG] 雙站點測試通知已送出。")
+            return True
+        except Exception as e:
+            print(f"[TG] 測試通知發送失敗: {e}")
+            traceback.print_exc()
+            return False
+
+    filtered_notify = [i for i in notify_items if is_within_price_limit(i)]
+    if not filtered_notify:
+        print("[TG] 本次無新的新上架或已降價包款（且金額需在上限內），無需推播。")
+        return True
+
+    second_items = [i for i in filtered_notify if str(i.get("source") or "2ndstreet").lower() != "ecoring"]
+    eco_items = [i for i in filtered_notify if str(i.get("source") or "").lower() == "ecoring"]
+
+    ok_2nd = True
+    ok_eco = True
+
+    if second_items:
+        ok_2nd = _send_single_source_group(bot_token, chat_id, "2ndstreet", second_items, new_count=new_count, updated_str=updated_str)
+    else:
+        print("[TG/2ndstreet] 本次無新的新上架或已降價包款，無需推播。")
+
+    if eco_items:
+        ok_eco = _send_single_source_group(bot_token, chat_id, "ecoring", eco_items, new_count=0, updated_str=updated_str)
+    else:
+        print("[TG/ecoring] 本次無新的新上架或已降價包款，無需推播。")
+
+    return ok_2nd and ok_eco
 
 
 def load_previous_items():
