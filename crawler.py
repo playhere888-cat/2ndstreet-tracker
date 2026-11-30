@@ -6,7 +6,7 @@
   3. 商品 ID 加上來源前綴（2nd_ / eco_），避免跨站點撞號或誤判
   4. results.json 統一收錄於同一個圖鑑資料來源，並帶出 source / source_label 方便前端多一個「ECO」分類選項
   5. 2nd STREET 與 Eco Ring 分別以清楚的來源標題推播（2nd STREET / ECO），並附上同一個網頁圖鑑連結
-  6. 已推播過的新上架／降價不再重複推播，僅推播最新狀態變化
+  6. 已推播過的新上架／降價不再重複推播，並在每次掃描後特別回傳「上新去重紀錄」
 """
 import html
 import json
@@ -69,6 +69,7 @@ DATA_FILE = Path("results.json")
 NEW_DAYS = 3
 MIN_KEEP_RATIO = 0.05
 MAX_NOTIFY_ITEMS = 5
+MAX_DEDUP_LOG_ITEMS = 10
 NOTIFY_ON_FIRST_RUN = False
 # ==================================================
 
@@ -190,23 +191,27 @@ JS_ECORING_CARDS = r"""
   const out = [];
   const seenKey = new Set();
 
-  const candidates = Array.from(document.querySelectorAll("div, li, article, section, a")).filter((el) => {
-    const txt = (el.innerText || "").trim();
-    if (!txt || txt.length > 900 || txt.length < 6) return false;
-    if (!/\$|NT|TWD|JPY|¥|[\d,]{3,}/i.test(txt)) return false;
-    if (!el.querySelector("img")) return false;
-    if (el.querySelectorAll("img").length > 3) return false;
-    return true;
+  const anchors = Array.from(document.querySelectorAll("a[href*='/shop/']")).filter((a) => {
+    const href = a.getAttribute("href") || "";
+    return href.includes("/shop/") && !href.endsWith("/shop") && !href.endsWith("/shop/");
   });
 
-  const leafCards = candidates.filter(
-    (el) => !candidates.some((other) => other !== el && el.contains(other))
-  );
+  for (const a of anchors) {
+    const href = a.getAttribute("href") || "";
+    if (!href || seenKey.has(href)) continue;
 
-  for (const card of leafCards) {
-    const a = card.matches("a[href]") ? card : card.querySelector("a[href]");
-    const href = a ? (a.getAttribute("href") || "") : "";
+    let card = a;
+    for (let i = 0; i < 6 && card; i++) {
+      const txt = (card.innerText || "").trim();
+      const hasImg = card.querySelector("img");
+      const hasPrice = /(?:NT\$|\$|TWD)\s*[\d,]+|\b\d{1,3}(?:,\d{3})+\b/i.test(txt);
+      if (hasImg && hasPrice && txt.length < 700) break;
+      card = card.parentElement;
+    }
+    if (!card) continue;
+
     const txt = (card.innerText || "").trim();
+    if (!txt || txt.length > 700) continue;
 
     const imgs = Array.from(card.querySelectorAll("img")).filter(
       (i) => !/logo|icon|badge|banner|svg/i.test((i.src || "") + (i.alt || "") + (i.className || ""))
@@ -216,10 +221,7 @@ JS_ECORING_CARDS = r"""
       ? (img.currentSrc || img.src || img.getAttribute("data-src") || img.getAttribute("data-lazy-src") || "")
       : "";
 
-    const key = href || `${txt.slice(0, 80)}|${imgSrc.slice(0, 80)}`;
-    if (!key || seenKey.has(key)) continue;
-    seenKey.add(key);
-
+    seenKey.add(href);
     const strikeTexts = Array.from(card.querySelectorAll("del, s, strike, [class*='line-through' i], [style*='line-through' i]"))
       .map((el) => (el.innerText || "").trim())
       .filter(Boolean);
@@ -276,7 +278,6 @@ def _extract_prices_from_json(obj, found):
 
 def _extract_num_list(text, is_us, has_decimal):
     raw_text = text or ""
-    # 1. 優先抓明確帶有幣別符號的數字
     curr_matches = re.findall(
         r"(?:US\$|NT\$|TWD|USD|JPY|¥|\$)\s*([\d,]+(?:\.\d+)?)",
         raw_text,
@@ -291,7 +292,6 @@ def _extract_num_list(text, is_us, has_decimal):
         except ValueError:
             continue
 
-    # 2. 若沒有帶幣別符號，則只抓有千分位逗號的數字，避免抓到型號數字
     if not vals:
         comma_matches = re.findall(r"\b(\d{1,3}(?:,\d{3})+(?:\.\d+)?)\b", raw_text)
         for m in comma_matches:
@@ -450,9 +450,6 @@ def extract_ecoring_items(page):
     out = {}
     for raw in page.evaluate(JS_ECORING_CARDS):
         href = str(raw.get("href") or "")
-        if any(k in href.lower() for k in ("google.com/maps", "/luxr/profile", "/wishlist", "/luxr/cart", "login", "register")):
-            continue
-
         info = parse_card(raw)
         if not info:
             continue
@@ -465,7 +462,7 @@ def extract_ecoring_items(page):
         url_clean = clean_url(urljoin(ECORING_BASE, href)) if href else ECORING_CATALOG_URL
         img_clean = clean_url(urljoin(ECORING_BASE, raw.get("img") or "")) if raw.get("img") else ""
 
-        id_match = re.search(r"(\d{3,})", url_clean)
+        id_match = re.search(r"-(\d{5,})(?:[/?#]|$)", url_clean) or re.search(r"(\d{5,})", url_clean)
         pid = id_match.group(1) if id_match else str(abs(hash(f"{name}_{price}_{img_clean}")) % 10**9)
 
         out[pid] = {
@@ -523,7 +520,6 @@ def crawl(debug=False):
 
         page.on("response", _on_response)
 
-        # 1. 2nd STREET
         if ENABLE_2NDSTREET:
             for cat, url in CATEGORY_URLS.items():
                 url = clean_url(url)
@@ -537,7 +533,6 @@ def crawl(debug=False):
                         break
                     time.sleep(1.2)
 
-        # 2. Eco Ring（以主連結為主，納入同一圖鑑並標示 eco）
         if ENABLE_ECORING:
             try:
                 page.goto(clean_url(ECORING_CATALOG_URL), wait_until="networkidle", timeout=60000)
@@ -678,7 +673,53 @@ def _send_single_source_group(bot_token, chat_id, source_key, source_items, new_
     return sent_ok
 
 
-def send_tg_notification(notify_items, new_count=0, updated_str="", test_mode=False):
+def send_dedup_report(bot_token, chat_id, new_scanned_items, newly_notified_items, deduped_new_items, updated_str=""):
+    if not new_scanned_items:
+        return True
+
+    notified_ids = {i.get("id") for i in newly_notified_items}
+    actual_sent_new = [i for i in new_scanned_items if i.get("id") in notified_ids]
+    actual_skipped_new = [i for i in new_scanned_items if i.get("id") not in notified_ids]
+
+    lines = [
+        "📋 <b>【上新去重紀錄】</b>",
+        f"• 本次掃描新上架：{len(new_scanned_items)} 件",
+        f"• 首次推播新上架：{len(actual_sent_new)} 件",
+        f"• 已推播過去重略過：{len(actual_skipped_new)} 件",
+    ]
+    if updated_str:
+        lines.insert(1, f"🕒 {html.escape(updated_str)}")
+
+    if actual_skipped_new:
+        lines.append("\n<b>已去重略過清單：</b>")
+        for it in actual_skipped_new[:MAX_DEDUP_LOG_ITEMS]:
+            src = html.escape(_source_label(it))
+            b = html.escape(str(it.get("brand") or brand_of(it.get("name", ""))))
+            p = int(it.get("price") or 0)
+            lines.append(f"• [{src}] {b} - NT${p:,}")
+        if len(actual_skipped_new) > MAX_DEDUP_LOG_ITEMS:
+            lines.append(f"• ...還有 {len(actual_skipped_new) - MAX_DEDUP_LOG_ITEMS} 件已去重")
+
+    if CATALOG_URL:
+        lines.append(f"\n🌐 <a href='{html.escape(CATALOG_URL.strip())}'>開啟網頁圖鑑</a>")
+
+    try:
+        _post_tg_message(bot_token, chat_id, "\n".join(lines), disable_preview=True)
+        print("[TG] 上新去重紀錄已回傳。")
+        return True
+    except Exception as e:
+        print(f"[TG] 上新去重紀錄回傳失敗: {e}")
+        return False
+
+
+def send_tg_notification(
+    notify_items,
+    new_count=0,
+    updated_str="",
+    test_mode=False,
+    new_scanned_items=None,
+    deduped_new_items=None,
+):
     bot_token = os.environ.get("TG_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TG_CHAT_ID", "").strip()
     if not bot_token or not chat_id:
@@ -712,27 +753,35 @@ def send_tg_notification(notify_items, new_count=0, updated_str="", test_mode=Fa
             return False
 
     filtered_notify = [i for i in notify_items if is_within_price_limit(i)]
-    if not filtered_notify:
-        print("[TG] 本次無新的新上架或已降價包款（且金額需在上限內），無需推播。")
-        return True
-
-    second_items = [i for i in filtered_notify if _normalize_source_key(i.get("source")) != "eco"]
-    eco_items = [i for i in filtered_notify if _normalize_source_key(i.get("source")) == "eco"]
-
     ok_2nd = True
     ok_eco = True
 
-    if second_items:
-        ok_2nd = _send_single_source_group(bot_token, chat_id, "2ndstreet", second_items, new_count=new_count, updated_str=updated_str)
-    else:
-        print("[TG/2ndstreet] 本次無新的新上架或已降價包款，無需推播。")
+    if filtered_notify:
+        second_items = [i for i in filtered_notify if _normalize_source_key(i.get("source")) != "eco"]
+        eco_items = [i for i in filtered_notify if _normalize_source_key(i.get("source")) == "eco"]
 
-    if eco_items:
-        ok_eco = _send_single_source_group(bot_token, chat_id, "eco", eco_items, new_count=0, updated_str=updated_str)
-    else:
-        print("[TG/eco] 本次無新的新上架或已降價包款，無需推播。")
+        if second_items:
+            ok_2nd = _send_single_source_group(bot_token, chat_id, "2ndstreet", second_items, new_count=new_count, updated_str=updated_str)
+        else:
+            print("[TG/2ndstreet] 本次無新的新上架或已降價包款，無需推播。")
 
-    return ok_2nd and ok_eco
+        if eco_items:
+            ok_eco = _send_single_source_group(bot_token, chat_id, "eco", eco_items, new_count=0, updated_str=updated_str)
+        else:
+            print("[TG/eco] 本次無新的新上架或已降價包款，無需推播。")
+    else:
+        print("[TG] 本次無新的新上架或已降價包款（且金額需在上限內），無需商品圖文推播。")
+
+    ok_report = send_dedup_report(
+        bot_token,
+        chat_id,
+        new_scanned_items=new_scanned_items or [],
+        newly_notified_items=filtered_notify,
+        deduped_new_items=deduped_new_items or [],
+        updated_str=updated_str,
+    )
+
+    return ok_2nd and ok_eco and ok_report
 
 
 def load_previous_items():
@@ -769,6 +818,8 @@ def merge_with_previous(current, prev):
     freshly_scanned = []
     existing_updated = []
     notify_queue = []
+    new_scanned_items = []
+    deduped_new_items = []
 
     for pid, it in current.items():
         old = prev.get(pid)
@@ -797,8 +848,13 @@ def merge_with_previous(current, prev):
 
             freshly_scanned.append(it)
 
+            if it["is_new"]:
+                new_scanned_items.append(it)
+
             if has_prev or NOTIFY_ON_FIRST_RUN:
                 notify_queue.append(it)
+            elif it["is_new"]:
+                deduped_new_items.append(it)
         else:
             it["first_seen"] = old["first_seen"]
             hist = old.get("price_history", [])
@@ -830,11 +886,16 @@ def merge_with_previous(current, prev):
                     if prev_status not in ("new", "drop"):
                         should_notify = True
 
+            if it["is_new"]:
+                new_scanned_items.append(it)
+
             if should_notify:
                 status_key = "drop" if it["price_dropped"] else "new"
                 it["notified_state"] = {"status": status_key, "price": it["price"]}
                 notify_queue.append(it)
             else:
+                if it["is_new"]:
+                    deduped_new_items.append(it)
                 it["notified_state"] = prev_notified if prev_notified else {
                     "status": "drop" if it["price_dropped"] else ("new" if it["is_new"] else "seen"),
                     "price": it["price"],
@@ -846,7 +907,15 @@ def merge_with_previous(current, prev):
     new_count = len(freshly_scanned) if has_prev else 0
     updated_summary = f"{now}（新掃入 +{new_count}）"
 
-    return ordered_result, now, updated_summary, new_count, notify_queue
+    return (
+        ordered_result,
+        now,
+        updated_summary,
+        new_count,
+        notify_queue,
+        new_scanned_items,
+        deduped_new_items,
+    )
 
 
 def save_results(items, now, updated_summary, new_count):
@@ -879,13 +948,35 @@ def main():
         sys.exit("一筆都沒抓到。")
 
     prev = load_previous_items()
-    items, now, updated_summary, new_count, notify_queue = merge_with_previous(current, prev)
+    (
+        items,
+        now,
+        updated_summary,
+        new_count,
+        notify_queue,
+        new_scanned_items,
+        deduped_new_items,
+    ) = merge_with_previous(current, prev)
     save_results(items, now, updated_summary, new_count)
 
     if force_notify and not notify_queue:
-        send_tg_notification(items[:3], new_count=new_count, updated_str=updated_summary, test_mode=False)
+        send_tg_notification(
+            items[:3],
+            new_count=new_count,
+            updated_str=updated_summary,
+            test_mode=False,
+            new_scanned_items=new_scanned_items,
+            deduped_new_items=deduped_new_items,
+        )
     else:
-        send_tg_notification(notify_queue, new_count=new_count, updated_str=updated_summary, test_mode=False)
+        send_tg_notification(
+            notify_queue,
+            new_count=new_count,
+            updated_str=updated_summary,
+            test_mode=False,
+            new_scanned_items=new_scanned_items,
+            deduped_new_items=deduped_new_items,
+        )
 
 
 if __name__ == "__main__":
