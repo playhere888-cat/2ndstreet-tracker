@@ -8,6 +8,7 @@
   5. 2nd STREET 與 Eco Ring 分別以清楚的來源標題推播（2nd STREET / ECO），並附上同一個網頁圖鑑連結
   6. 已推播過的新上架／降價不再重複推播，並在每次掃描後特別回傳「上新去重紀錄」
   7. 支援歷史上架時間（first_seen）24 小時熱點統計（--analyze 與自動寫入 results.json）
+  8. 全面採用台灣在地 24 小時制時間格式（YYYY-MM-DD HH:mm:ss）
 """
 import html
 import json
@@ -67,6 +68,7 @@ TARGET_BRANDS_RAW = [
 SOLD_RE = re.compile(r"售完|售罄|缺貨|補貨中|SOLD\s*OUT|已售出(?!\s*[\d,]+)", re.I)
 USD_TO_TWD = 32.5
 TZ_TAIPEI = timezone(timedelta(hours=8))
+TIME_FMT = "%Y-%m-%d %H:%M:%S"
 
 DATA_FILE = Path("results.json")
 NEW_DAYS = 3
@@ -83,6 +85,33 @@ def normalize_text(raw):
 TARGET_BRANDS = {
     normalize_text(b) for b in (TARGET_BRANDS_RAW or []) if normalize_text(b)
 }
+
+
+def parse_to_taipei_dt(raw_time):
+    """將各類時間字串（ISO UTC、帶時區、或 YYYY-MM-DD HH:MM:SS）轉為台灣時間 datetime"""
+    if not raw_time:
+        return None
+    s = str(raw_time).strip()
+    try:
+        dt = datetime.fromisoformat(s)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=TZ_TAIPEI)
+        return dt.astimezone(TZ_TAIPEI)
+    except Exception:
+        pass
+    for fmt in (TIME_FMT, "%Y/%m/%d %H:%M:%S", "%Y-%m-%dT%H:%M:%S"):
+        try:
+            return datetime.strptime(s, fmt).replace(tzinfo=TZ_TAIPEI)
+        except Exception:
+            continue
+    return None
+
+
+def format_taipei_str(raw_time):
+    dt = parse_to_taipei_dt(raw_time)
+    if dt:
+        return dt.strftime(TIME_FMT)
+    return str(raw_time or "").replace("T", " ").split("+")[0].strip()
 
 
 def category_of(name):
@@ -817,8 +846,8 @@ def merge_with_previous(current, prev):
         sys.exit("異常：本次抓取筆數過少，中止覆蓋資料。")
 
     has_prev = bool(prev)
-    now_dt = datetime.now(timezone.utc).replace(microsecond=0)
-    now = now_dt.isoformat()
+    now_dt = datetime.now(timezone.utc).astimezone(TZ_TAIPEI)
+    now = now_dt.strftime(TIME_FMT)
 
     fresh_new_items = []
     fresh_other_items = []
@@ -839,7 +868,7 @@ def merge_with_previous(current, prev):
         has_orig_drop = bool(it["orig_price"] and it["orig_price"] > it["price"])
 
         if old is None:
-            it["first_seen"] = now if has_prev else "1970-01-01T00:00:00+00:00"
+            it["first_seen"] = now if has_prev else "1970-01-01 00:00:00"
             it["price_dropped"] = (is_sale_cat or has_orig_drop) and not has_new_tag
             it["is_new"] = has_new_tag or (has_prev and not it["price_dropped"])
             it["price_history"] = [{"t": now, "p": it["price"]}]
@@ -865,12 +894,19 @@ def merge_with_previous(current, prev):
                 else:
                     notify_drop_queue.append(it)
         else:
-            it["first_seen"] = old["first_seen"]
-            hist = old.get("price_history", [])
+            norm_first_seen = format_taipei_str(old["first_seen"])
+            it["first_seen"] = norm_first_seen
+
+            hist = []
+            for h in old.get("price_history", []):
+                if isinstance(h, dict):
+                    hist.append({**h, "t": format_taipei_str(h.get("t"))})
             if not hist or hist[-1]["p"] != it["price"]:
                 hist.append({"t": now, "p": it["price"]})
             it["price_history"] = hist
-            age = now_dt - datetime.fromisoformat(old["first_seen"])
+
+            fs_dt = parse_to_taipei_dt(norm_first_seen) or now_dt
+            age = now_dt - fs_dt
             is_hist_drop = it["price"] < old["price"]
 
             it["price_dropped"] = is_sale_cat or has_orig_drop or is_hist_drop
@@ -929,7 +965,7 @@ def merge_with_previous(current, prev):
 
 
 def analyze_hourly_distribution(items):
-    """統計所有歷史商品首次出現的小時分布（0~23 時，轉換為 Asia/Taipei 台灣時間）"""
+    """統計所有歷史商品首次出現的小時分布（0~23 時，台灣時間 UTC+8）"""
     hourly_counts = {h: 0 for h in range(24)}
     total_valid = 0
 
@@ -937,12 +973,11 @@ def analyze_hourly_distribution(items):
         first_seen = item.get("first_seen")
         if not first_seen or str(first_seen).startswith("1970"):
             continue
-        try:
-            dt = datetime.fromisoformat(str(first_seen)).astimezone(TZ_TAIPEI)
-            hourly_counts[dt.hour] += 1
-            total_valid += 1
-        except Exception:
+        dt = parse_to_taipei_dt(first_seen)
+        if not dt:
             continue
+        hourly_counts[dt.hour] += 1
+        total_valid += 1
 
     peak_hours = (
         sorted(hourly_counts.keys(), key=lambda h: hourly_counts[h], reverse=True)[:3]
@@ -959,7 +994,7 @@ def analyze_hourly_distribution(items):
 def save_results(items, now, updated_summary, new_count):
     hourly_stats = analyze_hourly_distribution(items)
     payload = {
-        "updated": now,
+        "updated": format_taipei_str(now),
         "new_count": new_count,
         "updated_summary": updated_summary,
         "sources": ["2ndstreet", "eco"],
@@ -994,7 +1029,7 @@ def main():
         return
 
     if "--test-tg" in args:
-        send_tg_notification([], new_count=0, updated_str="測試時間", test_mode=True)
+        send_tg_notification([], new_count=0, updated_str=format_taipei_str(datetime.now(TZ_TAIPEI)), test_mode=True)
         return
 
     debug = "--debug" in args
