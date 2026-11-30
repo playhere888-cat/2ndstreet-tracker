@@ -1,5 +1,13 @@
 """
 2nd STREET 台灣 + Eco Ring 台灣 包包 新上架 / 降價 多站點爬蟲
+功能：
+  1. 支援多站點抓取（2nd STREET + Eco Ring bargain-sale 主連結），篩選指定 18 個精品品牌與包款
+  2. 金額需介於 MIN_PRICE（預設 300 元，避免型號數字誤判）與 MAX_PRICE（預設 100,000 元）之間
+  3. 商品 ID 加上來源前綴（2nd_ / eco_），避免跨站點撞號或誤判
+  4. results.json 統一收錄於同一個圖鑑資料來源，並帶出 source / source_label 方便前端多一個「ECO」分類選項
+  5. 2nd STREET 與 Eco Ring 分別以清楚的來源標題推播（2nd STREET / ECO），並附上同一個網頁圖鑑連結
+  6. 已推播過的新上架／降價不再重複推播，並在每次掃描後特別回傳「上新去重紀錄」
+  7. 支援歷史上架時間（first_seen）24 小時熱點統計（--analyze 與自動寫入 results.json）
 """
 import html
 import json
@@ -10,7 +18,7 @@ import time
 import traceback
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -58,6 +66,7 @@ TARGET_BRANDS_RAW = [
 
 SOLD_RE = re.compile(r"售完|售罄|缺貨|補貨中|SOLD\s*OUT|已售出(?!\s*[\d,]+)", re.I)
 USD_TO_TWD = 32.5
+TZ_TAIPEI = timezone(timedelta(hours=8))
 
 DATA_FILE = Path("results.json")
 NEW_DAYS = 3
@@ -613,7 +622,6 @@ def _status_tag(item):
 
 
 def _send_single_source_group(bot_token, chat_id, source_key, source_items, new_count=0, updated_str=""):
-    # 新上架優先排在前面
     prioritized = sorted(
         source_items,
         key=lambda x: (0 if _status_tag(x) == "新上架" else 1),
@@ -746,7 +754,6 @@ def send_tg_notification(
             return False
 
     filtered_notify = [i for i in notify_items if is_within_price_limit(i)]
-    # 新上架優先推播
     filtered_notify = sorted(
         filtered_notify,
         key=lambda x: (0 if _status_tag(x) == "新上架" else 1),
@@ -833,7 +840,6 @@ def merge_with_previous(current, prev):
 
         if old is None:
             it["first_seen"] = now if has_prev else "1970-01-01T00:00:00+00:00"
-            # 若明確在 new 分頁且未降價，優先視為新上架
             it["price_dropped"] = (is_sale_cat or has_orig_drop) and not has_new_tag
             it["is_new"] = has_new_tag or (has_prev and not it["price_dropped"])
             it["price_history"] = [{"t": now, "p": it["price"]}]
@@ -907,7 +913,6 @@ def merge_with_previous(current, prev):
 
             existing_updated.append(it)
 
-    # 新上架置頂，其次其他新掃入，再其次既有商品
     ordered_result = fresh_new_items + fresh_other_items + existing_updated
     notify_queue = notify_new_queue + notify_drop_queue
     new_count = len(fresh_new_items) + len(fresh_other_items) if has_prev else 0
@@ -923,23 +928,70 @@ def merge_with_previous(current, prev):
     )
 
 
+def analyze_hourly_distribution(items):
+    """統計所有歷史商品首次出現的小時分布（0~23 時，轉換為 Asia/Taipei 台灣時間）"""
+    hourly_counts = {h: 0 for h in range(24)}
+    total_valid = 0
+
+    for item in items:
+        first_seen = item.get("first_seen")
+        if not first_seen or str(first_seen).startswith("1970"):
+            continue
+        try:
+            dt = datetime.fromisoformat(str(first_seen)).astimezone(TZ_TAIPEI)
+            hourly_counts[dt.hour] += 1
+            total_valid += 1
+        except Exception:
+            continue
+
+    peak_hours = (
+        sorted(hourly_counts.keys(), key=lambda h: hourly_counts[h], reverse=True)[:3]
+        if total_valid > 0
+        else []
+    )
+    return {
+        "total_analyzed": total_valid,
+        "hourly_counts": hourly_counts,
+        "peak_hours": peak_hours,
+    }
+
+
 def save_results(items, now, updated_summary, new_count):
+    hourly_stats = analyze_hourly_distribution(items)
     payload = {
         "updated": now,
         "new_count": new_count,
         "updated_summary": updated_summary,
         "sources": ["2ndstreet", "eco"],
+        "hourly_stats": hourly_stats,
         "items": items,
     }
     DATA_FILE.write_text(
         json.dumps(payload, ensure_ascii=False, indent=1),
         encoding="utf-8",
     )
-    print(f"[DB] 已寫入 {DATA_FILE}：更新時間 {updated_summary}，共 {len(items)} 筆商品（新掃入 {new_count} 筆）。")
+    print(
+        f"[DB] 已寫入 {DATA_FILE}：更新時間 {updated_summary}，"
+        f"共 {len(items)} 筆商品（分析 {hourly_stats['total_analyzed']} 筆時間資料）。"
+    )
 
 
 def main():
     args = set(sys.argv[1:])
+
+    if "--analyze" in args:
+        prev = load_previous_items()
+        stats = analyze_hourly_distribution(list(prev.values()))
+        print("\n📊 歷史商品上架時間（熱點時段）分析：")
+        print(f"總分析筆數：{stats['total_analyzed']} 筆\n")
+        for h in range(24):
+            cnt = stats["hourly_counts"][h]
+            bar = "█" * (cnt // 2) if cnt > 0 else ""
+            print(f"  {h:02d}:00 ~ {h:02d}:59  [{cnt:3d} 筆] {bar}")
+        if stats["peak_hours"]:
+            peaks = "、".join(f"{h:02d}:00" for h in stats["peak_hours"])
+            print(f"\n🔥 最常上架的熱門時段為：{peaks}")
+        return
 
     if "--test-tg" in args:
         send_tg_notification([], new_count=0, updated_str="測試時間", test_mode=True)
