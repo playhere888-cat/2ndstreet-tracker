@@ -1,7 +1,7 @@
 """
 2nd STREET 台灣 + Eco Ring 台灣 包包 新上架 / 降價 多站點爬蟲
 功能：
-  1. 支援多站點抓取（2nd STREET + Eco Ring bargain-sale），篩選指定 18 個精品品牌與包款
+  1. 支援多站點抓取（2nd STREET + Eco Ring bargain-sale 主連結），篩選指定 18 個精品品牌與包款
   2. 超過 MAX_PRICE（預設 100,000 元）的商品不掃、不存、不推播
   3. 商品 ID 加上來源前綴（2nd_ / eco_），避免跨站點撞號或誤判
   4. 新掃入商品置頂，更新時間後方附加新掃入數量
@@ -32,7 +32,6 @@ CATALOG_URL = "https://playhere888-cat.github.io/2ndstreet-tracker/"
 
 ENABLE_2NDSTREET = True
 ENABLE_ECORING = True
-ECORING_MAX_PAGES = 2
 
 CATEGORY_URLS = {
     "new":  "https://store.2ndstreet.com.tw/v2/official/SalePageCategory/442464",
@@ -491,37 +490,14 @@ def crawl(debug=False):
                         break
                     time.sleep(1.2)
 
-        # 2. Eco Ring（bargain-sale 分頁 + 診斷）
+        # 2. Eco Ring（以主連結為主）
         if ENABLE_ECORING:
             try:
-                for pg in range(1, ECORING_MAX_PAGES + 1):
-                    sep = "&" if "?" in ECORING_CATALOG_URL else "?"
-                    target_url = ECORING_CATALOG_URL if pg == 1 else f"{ECORING_CATALOG_URL}{sep}page={pg}"
-                    page.goto(target_url, wait_until="networkidle", timeout=60000)
-                    page.wait_for_timeout(4000)
-                    _scroll_simple(page)
-
-                    diag = page.evaluate(r"""
-                    () => {
-                      const links = Array.from(document.querySelectorAll("a[href]"))
-                        .map(a => ({ href: a.getAttribute("href"), txt: (a.innerText || "").trim().slice(0, 60) }))
-                        .filter(x => x.href && !x.href.startsWith("#") && !x.href.startsWith("javascript:"));
-                      return {
-                        title: document.title,
-                        url: location.href,
-                        linkCount: links.length,
-                        sampleLinks: links.slice(0, 6)
-                      };
-                    }
-                    """)
-                    print(f"[ecoring/diag pg={pg}] title={diag.get('title')} | url={diag.get('url')} | links={diag.get('linkCount')}")
-                    print(f"[ecoring/diag sample] {diag.get('sampleLinks')}")
-
-                    raw_eco = extract_ecoring_items(page)
-                    got = _filter_and_add_items(items, raw_eco, source="ecoring", category="bargain-sale")
-                    if not got and pg > 1:
-                        break
-                    time.sleep(1.2)
+                page.goto(clean_url(ECORING_CATALOG_URL), wait_until="networkidle", timeout=60000)
+                page.wait_for_timeout(4000)
+                _scroll_simple(page)
+                raw_eco = extract_ecoring_items(page)
+                _filter_and_add_items(items, raw_eco, source="ecoring", category="bargain-sale")
             except Exception as e:
                 print(f"[ecoring] 抓取過程發生錯誤（不影響 2nd STREET 結果）: {e}")
 
