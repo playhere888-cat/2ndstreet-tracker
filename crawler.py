@@ -293,7 +293,7 @@ def _extract_num_list(text, is_us, has_decimal):
 
 
 def parse_card(raw):
-    text = raw["text"]
+    text = raw.get("text") or ""
     if len(text) > 900:
         return None
 
@@ -364,7 +364,7 @@ def extract_2ndstreet_items(page, category, api_price_map=None):
     out = {}
     api_price_map = api_price_map or {}
     for raw in page.evaluate(JS_CARDS, SEL_ITEM):
-        m = re.search(ID_REGEX, raw["href"])
+        m = re.search(ID_REGEX, raw.get("href") or "")
         if not m:
             continue
         pid = m.group(1)
@@ -374,19 +374,22 @@ def extract_2ndstreet_items(page, category, api_price_map=None):
         if api_info and api_info.get("price"):
             price = api_info["price"]
             orig_price = api_info.get("orig_price")
-            name = info["name"] if info and info.get("name") else (raw.get("alt") or "")
+            name = info.get("name") if info and info.get("name") else (raw.get("alt") or "")
         else:
             if not info:
                 continue
-            price = info["price"]
-            orig_price = info["orig_price"]
-            name = info["name"]
+            price = info.get("price")
+            orig_price = info.get("orig_price")
+            name = info.get("name") or ""
 
-        img_clean = clean_url(urljoin(BASE, raw["img"])) if raw["img"] else ""
-        url_clean = clean_url(urljoin(BASE, raw["href"]))
+        if not name or not price:
+            continue
+
+        img_clean = clean_url(urljoin(BASE, raw.get("img") or "")) if raw.get("img") else ""
+        url_clean = clean_url(urljoin(BASE, raw.get("href") or ""))
 
         out[pid] = {
-            "sold": bool(raw.get("sold")) or bool(SOLD_RE.search(raw["text"])),
+            "sold": bool(raw.get("sold")) or bool(SOLD_RE.search(raw.get("text") or "")),
             "id": pid,
             "name": name,
             "price": price,
@@ -400,22 +403,31 @@ def extract_2ndstreet_items(page, category, api_price_map=None):
 def extract_ecoring_items(page):
     out = {}
     for raw in page.evaluate(JS_ECORING_CARDS):
-        info = parse_card(raw)
-        if not info or not info.get("name") or not info.get("price"):
+        href = str(raw.get("href") or "")
+        if any(k in href.lower() for k in ("google.com/maps", "/luxr/profile", "/wishlist", "/luxr/cart", "login", "register")):
             continue
 
-        url_clean = clean_url(urljoin(ECORING_BASE, raw["href"])) if raw.get("href") else ECORING_CATALOG_URL
-        img_clean = clean_url(urljoin(ECORING_BASE, raw["img"])) if raw.get("img") else ""
+        info = parse_card(raw)
+        if not info:
+            continue
+
+        name = str(info.get("name") or raw.get("alt") or "").strip()
+        price = info.get("price")
+        if not name or not price:
+            continue
+
+        url_clean = clean_url(urljoin(ECORING_BASE, href)) if href else ECORING_CATALOG_URL
+        img_clean = clean_url(urljoin(ECORING_BASE, raw.get("img") or "")) if raw.get("img") else ""
 
         id_match = re.search(r"(\d{3,})", url_clean)
-        pid = id_match.group(1) if id_match else str(abs(hash(f"{raw['name']}_{info['price']}_{img_clean}")) % 10**9)
+        pid = id_match.group(1) if id_match else str(abs(hash(f"{name}_{price}_{img_clean}")) % 10**9)
 
         out[pid] = {
-            "sold": bool(raw.get("sold")) or bool(SOLD_RE.search(raw["text"])),
+            "sold": bool(raw.get("sold")) or bool(SOLD_RE.search(raw.get("text") or "")),
             "id": pid,
-            "name": info["name"],
-            "price": info["price"],
-            "orig_price": info["orig_price"],
+            "name": name,
+            "price": price,
+            "orig_price": info.get("orig_price"),
             "url": url_clean,
             "img": img_clean,
         }
