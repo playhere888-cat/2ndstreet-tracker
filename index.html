@@ -110,14 +110,12 @@
       padding: 0 10px;
     }
 
-    /* 手機上固定雙排（2欄） */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
 
-    /* 電腦螢幕大於 768px 時改為 4 欄 */
     @media (min-width: 768px) {
       .grid {
         grid-template-columns: repeat(4, 1fr);
@@ -343,8 +341,17 @@
         const ecoCount = allItems.filter((i) => getSource(i) === "eco").length;
         const secondCount = allItems.length - ecoCount;
         const summary = data.updated_summary || data.updated || "";
+
+        let peakText = "";
+        if (data.hourly_stats && Array.isArray(data.hourly_stats.peak_hours) && data.hourly_stats.peak_hours.length > 0) {
+          const topHours = data.hourly_stats.peak_hours
+            .map((h) => `${String(h).padStart(2, "0")}:00`)
+            .join("、");
+          peakText = `｜熱門上新規律：${topHours}`;
+        }
+
         document.getElementById("metaInfo").textContent =
-          `${summary}｜共 ${allItems.length} 件（2ND: ${secondCount} / ECO: ${ecoCount}）`;
+          `${summary}｜共 ${allItems.length} 件（2ND: ${secondCount} / ECO: ${ecoCount}）${peakText}`;
 
         const brands = [...new Set(allItems.map((i) => (i.brand || "").trim()).filter(Boolean))].sort();
         document.getElementById("brandFilter").innerHTML =
