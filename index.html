@@ -245,6 +245,60 @@
       white-space: nowrap;
     }
 
+    /* 逐一瀏覽模式 */
+    .single-wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .single-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .single-counter {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .single-wrap .card .name {
+      display: block;
+      -webkit-line-clamp: unset;
+      overflow: visible;
+      font-size: 0.96rem;
+    }
+
+    .single-wrap .card .price {
+      font-size: 1.15rem;
+    }
+
+    .single-wrap .card .link-btn {
+      padding: 8px 14px;
+      font-size: 0.86rem;
+    }
+
     .empty {
       text-align: center;
       padding: 48px 16px;
@@ -262,6 +316,11 @@
       </div>
 
       <div class="controls">
+        <div class="tab-group" id="viewTabs">
+          <button class="tab-btn active" data-view="grid">全頁瀏覽</button>
+          <button class="tab-btn" data-view="single">逐一瀏覽</button>
+        </div>
+
         <div class="tab-group" id="sourceTabs">
           <button class="tab-btn active" data-source="all">全部</button>
           <button class="tab-btn" data-source="2ndstreet">2nd STREET</button>
@@ -285,15 +344,18 @@
 
   <main>
     <div class="grid" id="grid"></div>
+    <div class="single-wrap" id="singleView" style="display: none;"></div>
     <div class="empty" id="emptyState" style="display: none;">沒有符合條件的包款</div>
   </main>
 
   <script>
     let allItems = [];
+    let currentView = "grid";
     let currentSource = "all";
     let currentStatus = "all";
     let currentBrand = "";
     let currentQuery = "";
+    let singleIndex = 0;
 
     function normalizeSource(item) {
       const s = String(item.source || "").toLowerCase();
@@ -321,19 +383,56 @@
       return "NT$" + num.toLocaleString("en-US");
     }
 
+    function escapeAttr(str) {
+      return String(str || "").replace(/"/g, "&quot;");
+    }
+
+    function buildCardHtml(item, eagerImg = false) {
+      const src = normalizeSource(item);
+      const srcText = src === "eco" ? "ECO" : "2ND STREET";
+      const srcClass = src === "eco" ? "badge-eco" : "badge-2nd";
+
+      const drop = isDrop(item);
+      const statusText = drop ? "已降價" : "新上架";
+      const statusClass = drop ? "badge-drop" : "badge-new";
+
+      const brand = item.brand || "其他";
+      const name = item.name || item.title || "未命名商品";
+      const img = item.image || item.img || "";
+      const url = item.url || "#";
+      const loadingAttr = eagerImg ? "" : ' loading="lazy"';
+
+      return `
+        <article class="card">
+          <div class="thumb-wrap">
+            ${img ? `<img src="${escapeAttr(img)}" alt="${escapeAttr(name)}"${loadingAttr} />` : ""}
+            <div class="badges">
+              <span class="badge ${srcClass}">${srcText}</span>
+              <span class="badge ${statusClass}">${statusText}</span>
+            </div>
+          </div>
+          <div class="body">
+            <div class="brand">${brand}</div>
+            <div class="name">${name}</div>
+            <div class="footer">
+              <span class="price">${formatPrice(item.price)}</span>
+              <a class="link-btn" href="${escapeAttr(url)}" target="_blank" rel="noopener noreferrer">前往賣場</a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
     function populateBrands(items) {
       const select = document.getElementById("brandFilter");
       const brands = Array.from(new Set(items.map((i) => (i.brand || "").trim()).filter(Boolean))).sort();
       select.innerHTML = '<option value="">全部品牌</option>' + brands
-        .map((b) => `<option value="${b.replace(/"/g, "&quot;")}">${b}</option>`)
+        .map((b) => `<option value="${escapeAttr(b)}">${b}</option>`)
         .join("");
     }
 
-    function render() {
-      const grid = document.getElementById("grid");
-      const empty = document.getElementById("emptyState");
-
-      const filtered = allItems.filter((item) => {
+    function getFilteredItems() {
+      return allItems.filter((item) => {
         const src = normalizeSource(item);
         if (currentSource !== "all" && src !== currentSource) return false;
 
@@ -348,48 +447,65 @@
         }
         return true;
       });
+    }
+
+    function render() {
+      const grid = document.getElementById("grid");
+      const singleView = document.getElementById("singleView");
+      const empty = document.getElementById("emptyState");
+
+      const filtered = getFilteredItems();
 
       if (!filtered.length) {
+        grid.style.display = "none";
+        singleView.style.display = "none";
         grid.innerHTML = "";
+        singleView.innerHTML = "";
         empty.style.display = "block";
         return;
       }
 
       empty.style.display = "none";
-      grid.innerHTML = filtered.map((item) => {
-        const src = normalizeSource(item);
-        const srcText = src === "eco" ? "ECO" : "2ND STREET";
-        const srcClass = src === "eco" ? "badge-eco" : "badge-2nd";
 
-        const drop = isDrop(item);
-        const statusText = drop ? "已降價" : "新上架";
-        const statusClass = drop ? "badge-drop" : "badge-new";
+      if (currentView === "single") {
+        grid.style.display = "none";
+        grid.innerHTML = "";
+        singleView.style.display = "flex";
 
-        const brand = item.brand || "其他";
-        const name = item.name || item.title || "未命名商品";
-        const img = item.image || item.img || "";
-        const url = item.url || "#";
+        if (singleIndex >= filtered.length) singleIndex = 0;
+        if (singleIndex < 0) singleIndex = 0;
 
-        return `
-          <article class="card">
-            <div class="thumb-wrap">
-              ${img ? `<img src="${img}" alt="${name.replace(/"/g, "&quot;")}" loading="lazy" />` : ""}
-              <div class="badges">
-                <span class="badge ${srcClass}">${srcText}</span>
-                <span class="badge ${statusClass}">${statusText}</span>
-              </div>
-            </div>
-            <div class="body">
-              <div class="brand">${brand}</div>
-              <div class="name">${name}</div>
-              <div class="footer">
-                <span class="price">${formatPrice(item.price)}</span>
-                <a class="link-btn" href="${url}" target="_blank" rel="noopener noreferrer">前往賣場</a>
-              </div>
-            </div>
-          </article>
+        const currentItem = filtered[singleIndex];
+        singleView.innerHTML = `
+          <div class="single-nav">
+            <button class="nav-btn" id="prevBtn" ${singleIndex === 0 ? "disabled" : ""}>← 上一筆</button>
+            <span class="single-counter">${singleIndex + 1} / ${filtered.length}</span>
+            <button class="nav-btn" id="nextBtn" ${singleIndex === filtered.length - 1 ? "disabled" : ""}>下一筆 →</button>
+          </div>
+          ${buildCardHtml(currentItem, true)}
         `;
-      }).join("");
+
+        document.getElementById("prevBtn").addEventListener("click", () => {
+          if (singleIndex > 0) {
+            singleIndex -= 1;
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        });
+
+        document.getElementById("nextBtn").addEventListener("click", () => {
+          if (singleIndex < filtered.length - 1) {
+            singleIndex += 1;
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        });
+      } else {
+        singleView.style.display = "none";
+        singleView.innerHTML = "";
+        grid.style.display = "grid";
+        grid.innerHTML = filtered.map((item) => buildCardHtml(item, false)).join("");
+      }
     }
 
     async function init() {
@@ -413,12 +529,23 @@
       }
     }
 
+    document.getElementById("viewTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      document.querySelectorAll("#viewTabs .tab-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentView = btn.dataset.view;
+      singleIndex = 0;
+      render();
+    });
+
     document.getElementById("sourceTabs").addEventListener("click", (e) => {
       const btn = e.target.closest(".tab-btn");
       if (!btn) return;
       document.querySelectorAll("#sourceTabs .tab-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       currentSource = btn.dataset.source;
+      singleIndex = 0;
       render();
     });
 
@@ -428,16 +555,19 @@
       document.querySelectorAll("#statusTabs .tab-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       currentStatus = btn.dataset.status;
+      singleIndex = 0;
       render();
     });
 
     document.getElementById("brandFilter").addEventListener("change", (e) => {
       currentBrand = e.target.value;
+      singleIndex = 0;
       render();
     });
 
     document.getElementById("searchInput").addEventListener("input", (e) => {
       currentQuery = e.target.value.trim();
+      singleIndex = 0;
       render();
     });
 
