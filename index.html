@@ -90,7 +90,7 @@
       font-weight: 600;
     }
 
-    .brand-select, .search-input {
+    .select-control, .search-input {
       border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
@@ -245,8 +245,14 @@
           <button class="tab-btn" data-value="drop">已降價</button>
         </div>
 
-        <select class="brand-select" id="brandFilter">
+        <select class="select-control" id="brandFilter">
           <option value="">全部品牌</option>
+        </select>
+
+        <select class="select-control" id="sortFilter">
+          <option value="default">金額排序：預設順序</option>
+          <option value="price_asc">金額由低到高</option>
+          <option value="price_desc">金額由高到低</option>
         </select>
 
         <input class="search-input" id="searchInput" type="search" placeholder="搜尋包款關鍵字..." />
@@ -260,7 +266,7 @@
   </main>
 
   <script>
-    const state = { source: "all", status: "all", brand: "", query: "" };
+    const state = { source: "all", status: "all", brand: "", sort: "default", query: "" };
     let allItems = [];
 
     const esc = (s) => String(s || "").replace(/"/g, "&quot;");
@@ -270,6 +276,7 @@
     };
     const isDrop = (item) => Boolean(item.price_dropped || item.is_price_drop || item.tags?.some((t) => t === "sale" || t === "bargain-sale"));
     const isNew = (item) => !isDrop(item) && Boolean(item.is_new || item.tags?.includes("new"));
+    const getPrice = (item) => Number(item.price || 0);
 
     function render() {
       const grid = document.getElementById("grid");
@@ -285,6 +292,12 @@
         return true;
       });
 
+      if (state.sort === "price_asc") {
+        list.sort((a, b) => getPrice(a) - getPrice(b));
+      } else if (state.sort === "price_desc") {
+        list.sort((a, b) => getPrice(b) - getPrice(a));
+      }
+
       if (!list.length) {
         grid.innerHTML = "";
         empty.style.display = "block";
@@ -297,7 +310,7 @@
         const drop = isDrop(item);
         const name = item.name || item.title || "未命名商品";
         const img = item.image || item.img || "";
-        const price = "NT$" + Number(item.price || 0).toLocaleString("en-US");
+        const price = "NT$" + getPrice(item).toLocaleString("en-US");
 
         return `
           <article class="card">
@@ -358,6 +371,11 @@
 
     document.getElementById("brandFilter").addEventListener("change", (e) => {
       state.brand = e.target.value;
+      render();
+    });
+
+    document.getElementById("sortFilter").addEventListener("change", (e) => {
+      state.sort = e.target.value;
       render();
     });
 
