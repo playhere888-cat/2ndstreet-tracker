@@ -4,8 +4,8 @@
   1. 支援多站點抓取（2nd STREET + Eco Ring bargain-sale 主連結），篩選指定 18 個精品品牌與包款
   2. 超過 MAX_PRICE（預設 100,000 元）的商品不掃、不存、不推播
   3. 商品 ID 加上來源前綴（2nd_ / eco_），避免跨站點撞號或誤判
-  4. 新掃入商品置頂，更新時間後方附加新掃入數量
-  5. 2nd STREET 與 Eco Ring 分開各自推播，各自附上標題與網頁圖鑑連結
+  4. results.json 統一收錄於同一個圖鑑資料來源，並帶出 source / source_label 方便前端多一個「ECO」分類選項
+  5. 2nd STREET 與 Eco Ring 分別以清楚的來源標題推播（2nd STREET / ECO），並附上同一個網頁圖鑑連結
   6. 已推播過的新上架／降價不再重複推播，僅推播最新狀態變化
 """
 import html
@@ -324,13 +324,36 @@ def parse_card(raw):
     return {"name": name or raw.get("alt", ""), "price": price, "orig_price": orig}
 
 
+def _normalize_source_key(raw_source):
+    s = str(raw_source or "").strip().lower()
+    if s in ("eco", "ecoring", "eco-ring"):
+        return "eco"
+    return "2ndstreet"
+
+
+def _source_label(item):
+    if _normalize_source_key(item.get("source")) == "eco":
+        return "ECO"
+    return "2ND STREET"
+
+
 def _filter_and_add_items(target_items, raw_list, source, category):
+    src_key = _normalize_source_key(source)
+    id_prefix = "eco" if src_key == "eco" else "2nd"
+    src_tag = "ECO" if src_key == "eco" else "2ND STREET"
+
     got = []
     for it in raw_list:
         if not it.get("id"):
             continue
-        prefixed_id = f"{source[:3]}_{it['id']}"
-        got.append({**it, "id": prefixed_id, "source": source, "category": category})
+        prefixed_id = f"{id_prefix}_{it['id']}"
+        got.append({
+            **it,
+            "id": prefixed_id,
+            "source": src_key,
+            "source_label": src_tag,
+            "category": category,
+        })
 
     total = len(got)
     got = [i for i in got if is_within_price_limit(i)]
@@ -344,7 +367,7 @@ def _filter_and_add_items(target_items, raw_list, source, category):
     if not (got and sold_n / len(got) > 0.6):
         got = [i for i in got if not i["sold"]]
 
-    print(f"[{source}/{category}] 原始 {total} 件 -> 篩選後（含 <=NT${MAX_PRICE:,}） {len(got)} 件")
+    print(f"[{src_key}/{category}] 原始 {total} 件 -> 篩選後（含 <=NT${MAX_PRICE:,}） {len(got)} 件")
     for it in got:
         if it["id"] in target_items:
             target_items[it["id"]]["tags"].add(category)
@@ -489,16 +512,16 @@ def crawl(debug=False):
                         break
                     time.sleep(1.2)
 
-        # 2. Eco Ring（以主連結為主）
+        # 2. Eco Ring（以主連結為主，納入同一圖鑑並標示 eco）
         if ENABLE_ECORING:
             try:
                 page.goto(clean_url(ECORING_CATALOG_URL), wait_until="networkidle", timeout=60000)
                 page.wait_for_timeout(4000)
                 _scroll_simple(page)
                 raw_eco = extract_ecoring_items(page)
-                _filter_and_add_items(items, raw_eco, source="ecoring", category="bargain-sale")
+                _filter_and_add_items(items, raw_eco, source="eco", category="eco")
             except Exception as e:
-                print(f"[ecoring] 抓取過程發生錯誤（不影響 2nd STREET 結果）: {e}")
+                print(f"[eco] 抓取過程發生錯誤（不影響 2nd STREET 結果）: {e}")
 
         browser.close()
     return items
@@ -573,20 +596,13 @@ def _status_tag(item):
     return "新上架"
 
 
-def _source_label(item):
-    src = str(item.get("source") or "").lower()
-    if src == "ecoring":
-        return "ECO RING"
-    return "2ND STREET"
-
-
 def _send_single_source_group(bot_token, chat_id, source_key, source_items, new_count=0, updated_str=""):
     target_items = source_items[:MAX_NOTIFY_ITEMS]
     if not target_items:
         return True
 
-    if source_key == "ecoring":
-        title_text = "✨ <b>【ECO RING 即時更新】</b>"
+    if source_key == "eco":
+        title_text = "✨ <b>【ECO 即時更新】</b>"
         fallback_url = ECORING_CATALOG_URL
     else:
         title_text = "✨ <b>【2nd STREET 即時更新】</b>"
@@ -595,7 +611,7 @@ def _send_single_source_group(bot_token, chat_id, source_key, source_items, new_
     summary_header = title_text
     if updated_str:
         summary_header += f"\n🕒 {html.escape(updated_str)}"
-    elif source_key != "ecoring" and new_count:
+    elif source_key != "eco" and new_count:
         summary_header += f"\n新掃入 +{new_count}"
     if CATALOG_URL:
         cat_u = html.escape(CATALOG_URL.strip())
@@ -614,9 +630,10 @@ def _send_single_source_group(bot_token, chat_id, source_key, source_items, new_
         img_url = str(item.get("image") or item.get("img") or "").strip()
         p = int(item.get("price") or 0)
         tag = html.escape(_status_tag(item))
+        src_tag = html.escape(_source_label(item))
 
         caption = (
-            f"[{tag}] <b>{b}</b> - NT${p:,}\n"
+            f"[{src_tag}｜{tag}] <b>{b}</b> - NT${p:,}\n"
             f"{n}\n"
             f"<a href='{u}'>前往賣場</a>"
         )
@@ -649,16 +666,16 @@ def send_tg_notification(notify_items, new_count=0, updated_str="", test_mode=Fa
             _post_tg_message(
                 bot_token,
                 chat_id,
-                f"🧪 <b>【2nd STREET 機器人串接測試】</b>{cat_line}\n"
-                "• [新上架] <b>LOUIS VUITTON</b> - NT$18,000\n"
+                f"🧪 <b>【2nd STREET 即時更新】</b>{cat_line}\n"
+                "• [2ND STREET｜新上架] <b>LOUIS VUITTON</b> - NT$18,000\n"
                 "  <a href='https://store.2ndstreet.com.tw'>前往賣場</a>",
                 disable_preview=True,
             )
             _post_tg_message(
                 bot_token,
                 chat_id,
-                f"🧪 <b>【ECO RING 機器人串接測試】</b>{cat_line}\n"
-                "• [已降價] <b>CHANEL</b> - NT$45,000\n"
+                f"🧪 <b>【ECO 即時更新】</b>{cat_line}\n"
+                "• [ECO｜已降價] <b>CHANEL</b> - NT$45,000\n"
                 f"  <a href='{html.escape(ECORING_CATALOG_URL)}'>前往賣場</a>",
                 disable_preview=True,
             )
@@ -674,8 +691,8 @@ def send_tg_notification(notify_items, new_count=0, updated_str="", test_mode=Fa
         print("[TG] 本次無新的新上架或已降價包款（且金額需在上限內），無需推播。")
         return True
 
-    second_items = [i for i in filtered_notify if str(i.get("source") or "2ndstreet").lower() != "ecoring"]
-    eco_items = [i for i in filtered_notify if str(i.get("source") or "").lower() == "ecoring"]
+    second_items = [i for i in filtered_notify if _normalize_source_key(i.get("source")) != "eco"]
+    eco_items = [i for i in filtered_notify if _normalize_source_key(i.get("source")) == "eco"]
 
     ok_2nd = True
     ok_eco = True
@@ -686,9 +703,9 @@ def send_tg_notification(notify_items, new_count=0, updated_str="", test_mode=Fa
         print("[TG/2ndstreet] 本次無新的新上架或已降價包款，無需推播。")
 
     if eco_items:
-        ok_eco = _send_single_source_group(bot_token, chat_id, "ecoring", eco_items, new_count=0, updated_str=updated_str)
+        ok_eco = _send_single_source_group(bot_token, chat_id, "eco", eco_items, new_count=0, updated_str=updated_str)
     else:
-        print("[TG/ecoring] 本次無新的新上架或已降價包款，無需推播。")
+        print("[TG/eco] 本次無新的新上架或已降價包款，無需推播。")
 
     return ok_2nd and ok_eco
 
@@ -731,7 +748,9 @@ def merge_with_previous(current, prev):
     for pid, it in current.items():
         old = prev.get(pid)
         it["tags"] = sorted(it["tags"])
-        it["source"] = it.get("source") or "2ndstreet"
+        src_key = _normalize_source_key(it.get("source"))
+        it["source"] = src_key
+        it["source_label"] = "ECO" if src_key == "eco" else "2ND STREET"
 
         is_sale_cat = "sale" in it["tags"] or "bargain-sale" in it["tags"]
         has_orig_drop = bool(it["orig_price"] and it["orig_price"] > it["price"])
@@ -810,6 +829,7 @@ def save_results(items, now, updated_summary, new_count):
         "updated": now,
         "new_count": new_count,
         "updated_summary": updated_summary,
+        "sources": ["2ndstreet", "eco"],
         "items": items,
     }
     DATA_FILE.write_text(
