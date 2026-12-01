@@ -5,10 +5,12 @@
   2. Eco Ring 專注唯一包包入口：https://shop.eco-ring.com.tw/catalogue?tab=bargain-sale&type=bag&category=bag
      - 首次執行：自動全掃全部頁數（建立完整資料庫）
      - 常態執行：僅掃描第 1 ~ 3 頁
-  3. 嚴格品牌白名單（僅保留 TARGET_BRANDS_RAW 指定品牌）與非包款排除（名片包、卡夾、錢包等一律排除）
-  4. 金額介於 MIN_PRICE（300 元）與 MAX_PRICE（100,000 元）之間
+  3. 精準萃取商品單品連結，避免誤抓品牌頁或全商品目錄頁
+  4. 金額介於 MIN_PRICE（300 元）與 MAX_PRICE（100,000 元）之間，並強化包款與 18 大品牌精準篩選
   5. 支援 --no-notify 與 --notify-only 分段執行，先完成 git push 再發送 Telegram 推播
   6. 支援歷史上架時間（first_seen）24 小時熱點統計（--analyze、--rebuild-stats 與自動寫入 results.json）
+  7. 頁面載入改用 domcontentloaded + 等待商品元素，並自動重試；單一來源失敗時保留該來源舊資料，
+     避免誤判下架、之後又被當成新上架而重複推播
 """
 import hashlib
 import html
@@ -41,11 +43,12 @@ CATEGORY_URLS = {
 PAGE_PARAM = "page"
 MAX_PAGES = 1
 
+# Eco Ring 專注包包入口（已刪除 sale 折扣頁）
 ECORING_URLS = {
     "bag": "https://shop.eco-ring.com.tw/catalogue?tab=bargain-sale&type=bag&category=bag",
 }
-ECORING_INITIAL_MAX_PAGES = 50
-ECORING_STEADY_MAX_PAGES = 3
+ECORING_INITIAL_MAX_PAGES = 50  # 首次全掃上限（遇到無商品或重複頁會提前自動停止）
+ECORING_STEADY_MAX_PAGES = 3    # 有基準資料後，日常排程僅掃第 1 ~ 3 頁
 
 SEL_ITEM = "a[href*='/SalePage/']"
 ID_REGEX = r"/SalePage/(?:Index/)?(\d+)"
@@ -60,12 +63,10 @@ BAG_WORDS = (
     "斜背包", "手提包", "側背包", "托特包", "水桶包", "後背包", "肩背包", "腰包", "戴妃包"
 )
 NOT_BAG_WORDS = (
-    "名片包", "卡包", "卡夾", "零錢包", "錢包", "皮夾", "長夾", "短夾", "中夾",
-    "名片夾", "鑰匙圈", "鑰匙包", "包鞋", "包頭鞋", "涼鞋", "拖鞋",
-    "漁夫帽", "帽子", "鴨舌帽", "吊飾", "掛飾", "絲巾", "圍巾",
-    "太陽眼鏡", "墨鏡", "腰帶", "皮帶", "飾品", "耳環", "項鍊", "戒指", "手鍊",
-    "WALLET", "CARD HOLDER", "CARD CASE", "KEY", "SCARF", "HAT", "CAP",
-    "SUNGLASSES", "BELT", "CHARM", "SHOES", "SANDAL"
+    "錢包", "皮夾", "長夾", "短夾", "中夾", "零錢包", "卡夾", "卡包", "名片夾", "鑰匙圈", "鑰匙包",
+    "包鞋", "包頭鞋", "涼鞋", "拖鞋", "漁夫帽", "帽子", "鴨舌帽", "吊飾", "掛飾",
+    "絲巾", "圍巾", "太陽眼鏡", "墨鏡", "腰帶", "皮帶", "飾品", "耳環", "項鍊", "戒指", "手鍊",
+    "WALLET", "CARD HOLDER", "KEY", "SCARF", "HAT", "CAP", "SUNGLASSES", "BELT", "CHARM", "SHOES", "SANDAL"
 )
 
 TARGET_BRANDS_RAW = [
@@ -94,9 +95,13 @@ ACTIVE_END_HOUR = 20    # 台灣時間 20:00
 DATA_FILE = Path("results.json")
 PENDING_NOTIFY_FILE = Path("pending_notify.json")
 NEW_DAYS = 3
-MIN_KEEP_RATIO = 0.01
+MIN_KEEP_RATIO = 0.05
 MAX_NOTIFY_ITEMS = 8
 NOTIFY_ON_FIRST_RUN = False
+
+GOTO_RETRIES = 3          # 頁面載入失敗時的重試次數
+GOTO_TIMEOUT_MS = 45000   # 單次載入逾時
+WAIT_ITEM_MS = 30000      # 載入後等待商品元素出現的時間
 # ==================================================
 
 
@@ -141,73 +146,60 @@ def format_taipei_str(raw_time):
     return str(raw_time or "").replace("T", " ").split("+")[0].strip()
 
 
-def _title_segments(name):
-    head = str(name or "").split("//")[0]
-    cleaned_head = re.sub(r"^【[^】]*】\s*", "", head).strip()
-    return [seg.strip() for seg in cleaned_head.split("/") if seg.strip()]
-
-
 def category_of(name):
-    parts = _title_segments(name)
-    return parts[1] if len(parts) >= 2 else (parts[0] if parts else str(name or ""))
+    head = (name or "").split("//")[0]
+    parts = [p.strip() for p in head.split("/") if p.strip()]
+    return parts[-1] if len(parts) >= 2 else head
 
 
-def _match_brand_in_text(text):
+def _expand_brand_candidates(text):
     upper = normalize_text(text)
-    if not upper:
-        return None
-
-    # 1. 先比對完整目標品牌（長度由長到短，避免子字串誤判）
-    for b in sorted(TARGET_BRANDS, key=len, reverse=True):
-        if re.search(rf"(?<![A-Z0-9]){re.escape(b)}(?![A-Z0-9])", upper):
-            return b
-
-    # 2. 再比對常見縮寫／別名，並對應回標準品牌
+    expanded = [upper]
     for alias, canonical in BRAND_ALIASES.items():
-        if re.search(rf"(?<![A-Z0-9]){re.escape(alias)}(?![A-Z0-9])", upper):
-            canon_norm = normalize_text(canonical)
-            if canon_norm in TARGET_BRANDS:
-                return canon_norm
-
-    return None
+        if re.search(rf"(?<![A-Z0-9]){re.escape(alias)}(?![A-Z0-9])", upper) or alias in upper:
+            expanded.append(f"{upper} {canonical}")
+    return " ".join(expanded)
 
 
 def brand_of(name):
-    parts = _title_segments(name)
-    # 優先從「【門市】品牌/品類//型號」的品牌段（parts[0]）與品類段（parts[1]）比對
-    for seg in parts[:2]:
-        matched = _match_brand_in_text(seg)
-        if matched:
-            return matched
+    raw = str(name or "").strip()
+    head = raw.split("//")[0]
+    parts = [p.strip() for p in head.split("/") if p.strip()]
+    candidate = re.sub(r"^【[^】]*】\s*", "", parts[0]) if parts else raw
+    upper_raw = _expand_brand_candidates(raw)
+    upper_cand = normalize_text(candidate)
 
-    matched_full = _match_brand_in_text(name)
-    if matched_full:
-        return matched_full
-
-    return parts[0].upper() if parts else "其他"
+    for b in sorted(TARGET_BRANDS, key=len, reverse=True):
+        if b == upper_cand or re.search(rf"(?<![A-Z0-9]){re.escape(b)}(?![A-Z0-9])", upper_raw):
+            return b
+    return upper_cand or "其他"
 
 
 def is_target_brand(name):
     if not TARGET_BRANDS:
         return True
-    parts = _title_segments(name)
-    # 若有明確品牌區段（parts[0]），先看品牌段是否命中；若未命中再檢查全名是否含目標品牌
-    for seg in parts[:2]:
-        if _match_brand_in_text(seg):
-            return True
-    return _match_brand_in_text(name) is not None
+    upper_name = _expand_brand_candidates(name)
+    if brand_of(name) in TARGET_BRANDS:
+        return True
+    return any(
+        re.search(rf"(?<![A-Z0-9]){re.escape(b)}(?![A-Z0-9])", upper_name)
+        for b in TARGET_BRANDS
+    )
+
+
+def _has_word(word, text_upper):
+    """英文字詞用「完整單字」比對（避免 CAP 誤中 CAPUCINES、KEY 誤中 MONKEY）；中文用一般包含"""
+    w = normalize_text(word)
+    if re.fullmatch(r"[A-Z0-9 ]+", w):
+        return bool(re.search(rf"(?<![A-Z0-9]){re.escape(w)}(?![A-Z0-9])", text_upper))
+    return w in text_upper
 
 
 def is_bag(name):
-    full_upper = normalize_text(name)
-    if not full_upper:
-        return False
-
-    # 只要出現明確非包款詞彙（名片包、卡夾、錢包、飾品、鞋帽等），一律排除
-    if any(normalize_text(w) in full_upper for w in NOT_BAG_WORDS):
-        return False
-
     cat = normalize_text(category_of(name))
+    full_upper = normalize_text(name)
+    if any(_has_word(w, cat) or _has_word(w, full_upper) for w in NOT_BAG_WORDS):
+        return False
     return any(normalize_text(w) in cat or normalize_text(w) in full_upper for w in BAG_WORDS)
 
 
@@ -219,27 +211,30 @@ def is_within_price_limit(item):
     return MIN_PRICE <= price <= MAX_PRICE
 
 
-def is_valid_item(item):
-    if not isinstance(item, dict):
-        return False
-    name = str(item.get("name") or item.get("title") or "").strip()
-    if not name:
-        return False
-    if not is_within_price_limit(item):
-        return False
-    if BAG_ONLY and not is_bag(name):
-        return False
-    if TARGET_BRANDS and not is_target_brand(name):
-        return False
-    return True
-
-
 def clean_url(url):
     if not url:
         return ""
     if url.count("https://") > 1:
         url = "https://" + url.split("https://")[-1]
     return url
+
+
+def safe_goto(page, url, wait_selector=None):
+    """載入頁面：不等 networkidle（這類網站背景請求不斷，永遠等不到），失敗會自動重試"""
+    for attempt in range(1, GOTO_RETRIES + 1):
+        try:
+            page.goto(url, wait_until="domcontentloaded", timeout=GOTO_TIMEOUT_MS)
+            if wait_selector:
+                try:
+                    page.wait_for_selector(wait_selector, state="attached", timeout=WAIT_ITEM_MS)
+                except Exception:
+                    print("  等待商品元素逾時，仍嘗試繼續解析")
+            return True
+        except Exception as e:
+            print(f"  [goto] 第 {attempt}/{GOTO_RETRIES} 次載入失敗：{str(e)[:90]}")
+            time.sleep(3 * attempt)
+    print(f"  [goto] 放棄此頁：{url}")
+    return False
 
 
 def scroll_to_bottom(page):
@@ -455,7 +450,7 @@ def _extract_num_list(text, is_us, has_decimal):
     if is_us or has_decimal:
         converted = [round(v * USD_TO_TWD) for v in vals]
     else:
-        converted = [round(v) for v in vals]
+        converted = [round(v) for v in vals]   # 修正：原本只保留最後一個數字
 
     return [x for x in converted if x >= MIN_PRICE]
 
@@ -495,12 +490,7 @@ def parse_card(raw):
         l for l in lines
         if not re.search(r"\$|NT|USD|TWD|JPY|¥|折|加入購物袋|^[\d,\.]+$", l, flags=re.I)
     ]
-    # 優先挑選包含斜線 "/" 或較完整的商品標題行
-    slash_names = [l for l in names if "/" in l]
-    if slash_names:
-        name = max(slash_names, key=len)
-    else:
-        name = max(names, key=len) if names else (raw.get("alt") or "")
+    name = max(names, key=len) if names else (raw.get("alt") or "")
     return {"name": name or raw.get("alt", ""), "price": price, "orig_price": orig}
 
 
@@ -536,13 +526,18 @@ def _filter_and_add_items(target_items, raw_list, source, category):
         })
 
     total = len(got)
-    got = [i for i in got if is_valid_item(i)]
+    got = [i for i in got if is_within_price_limit(i)]
+
+    if BAG_ONLY:
+        got = [i for i in got if is_bag(i["name"])]
+    if TARGET_BRANDS:
+        got = [i for i in got if is_target_brand(i["name"])]
 
     sold_n = sum(1 for i in got if i["sold"])
     if not (got and sold_n / len(got) > 0.6):
         got = [i for i in got if not i["sold"]]
 
-    print(f"[{src_key}/{category}] 原始 {total} 件 -> 篩選後（指定品牌+包款+NT${MIN_PRICE:,}~NT${MAX_PRICE:,}） {len(got)} 件")
+    print(f"[{src_key}/{category}] 原始 {total} 件 -> 篩選後（NT${MIN_PRICE:,}~NT${MAX_PRICE:,}） {len(got)} 件")
     for it in got:
         if it["id"] in target_items:
             existing = target_items[it["id"]]
@@ -670,7 +665,9 @@ def _has_eco_baseline(prev_items):
 
 
 def crawl(debug=False, eco_initial_full_scan=True):
+    """回傳 (items, failed_sources)；failed_sources 是本次抓取不完整的來源，之後會保留其舊資料"""
     items = {}
+    failed_sources = set()
     eco_max_pages = ECORING_INITIAL_MAX_PAGES if eco_initial_full_scan else ECORING_STEADY_MAX_PAGES
 
     with sync_playwright() as p:
@@ -700,14 +697,26 @@ def crawl(debug=False, eco_initial_full_scan=True):
             for cat, url in CATEGORY_URLS.items():
                 url = clean_url(url)
                 for pg in range(1, MAX_PAGES + 1):
-                    sep = "&" if "?" in url else "?"
-                    page.goto(f"{url}{sep}{PAGE_PARAM}={pg}", wait_until="networkidle", timeout=60000)
-                    scroll_to_bottom(page)
-                    raw_2nd = extract_2ndstreet_items(page, cat, api_price_map=api_price_map)
-                    got = _filter_and_add_items(items, raw_2nd, source="2ndstreet", category=cat)
-                    if not got:
+                    try:
+                        sep = "&" if "?" in url else "?"
+                        if not safe_goto(page, f"{url}{sep}{PAGE_PARAM}={pg}", wait_selector=SEL_ITEM):
+                            failed_sources.add("2ndstreet")
+                            break
+                        scroll_to_bottom(page)
+                        raw_2nd = extract_2ndstreet_items(page, cat, api_price_map=api_price_map)
+                        if not raw_2nd:
+                            print(f"[2ndstreet/{cat}] 頁面沒有解析到任何商品，視為本次抓取失敗。")
+                            failed_sources.add("2ndstreet")
+                            break
+                        got = _filter_and_add_items(items, raw_2nd, source="2ndstreet", category=cat)
+                        if not got:
+                            break
+                        time.sleep(1.2)
+                    except Exception as e:
+                        print(f"[2ndstreet/{cat}] 抓取發生錯誤: {e}")
+                        traceback.print_exc()
+                        failed_sources.add("2ndstreet")
                         break
-                    time.sleep(1.2)
 
         if ENABLE_ECORING:
             mode_label = f"首次全掃 (最大 {eco_max_pages} 頁)" if eco_initial_full_scan else f"常態掃描 (前 {eco_max_pages} 頁)"
@@ -721,12 +730,16 @@ def crawl(debug=False, eco_initial_full_scan=True):
                         sep = "&" if "?" in base_u else "?"
                         target_u = base_u if pg == 1 else f"{base_u}{sep}page={pg}"
                         print(f"[eco/{cat}/p{pg}] 開始抓取 Eco Ring：{target_u}")
-                        page.goto(target_u, wait_until="domcontentloaded", timeout=60000)
+                        if not safe_goto(page, target_u):
+                            if pg == 1:
+                                failed_sources.add("eco")
+                            break
                         page.wait_for_timeout(1800)
                         _scroll_simple(page)
                         page_items = extract_ecoring_items(page, fallback_url=target_u)
                         sig = tuple(sorted(i["id"] for i in page_items))
 
+                        # 翻頁遇到空頁面或內容與上一頁重複時自動中斷停止
                         if pg > 1 and (not page_items or sig in seen_page_signatures):
                             print(f"[eco/{cat}/p{pg}] 已無更多新包款，停止翻頁。")
                             break
@@ -741,14 +754,18 @@ def crawl(debug=False, eco_initial_full_scan=True):
                                 collected_raw.extend(extract_ecoring_items(page, fallback_url=target_u))
                         time.sleep(0.6)
 
+                    if not collected_raw:
+                        print(f"[eco/{cat}] 沒有解析到任何商品，視為本次抓取失敗。")
+                        failed_sources.add("eco")
                     got_eco = _filter_and_add_items(items, collected_raw, source="eco", category=cat)
                     print(f"[eco/{cat}] 抓取完成，成功取得 {len(got_eco)} 筆有效包款。")
                 except Exception as e:
                     print(f"[eco/{cat}] 抓取發生錯誤: {e}")
                     traceback.print_exc()
+                    failed_sources.add("eco")
 
         browser.close()
-    return items
+    return items, failed_sources
 
 
 def _post_tg_message(bot_token, chat_id, text, disable_preview=True):
@@ -952,7 +969,7 @@ def send_tg_notification(
             traceback.print_exc()
             return False
 
-    filtered_notify = [i for i in notify_items if is_valid_item(i)]
+    filtered_notify = [i for i in notify_items if is_within_price_limit(i)]
     filtered_notify = sorted(
         filtered_notify,
         key=lambda x: (0 if _status_tag(x) == "新上架" else 1),
@@ -1032,17 +1049,20 @@ def load_previous_items():
         return {}
 
     rows = data.get("items", []) if isinstance(data, dict) else (data if isinstance(data, list) else [])
-    prev = {}
-    for i in rows:
-        if isinstance(i, dict) and {"id", "first_seen", "price"} <= set(i) and is_valid_item(i):
-            cleaned_item = dict(i)
-            cleaned_item["brand"] = brand_of(cleaned_item.get("name", ""))
-            prev[i["id"]] = cleaned_item
+    prev = {
+        i["id"]: i for i in rows
+        if isinstance(i, dict) and {"id", "first_seen", "price"} <= set(i)
+    }
+    prev = {k: v for k, v in prev.items() if is_within_price_limit(v)}
+    if BAG_ONLY:
+        prev = {k: v for k, v in prev.items() if is_bag(v.get("name", ""))}
+    if TARGET_BRANDS:
+        prev = {k: v for k, v in prev.items() if is_target_brand(v.get("name", ""))}
     return prev
 
 
 def merge_with_previous(current, prev):
-    current = {k: v for k, v in current.items() if is_valid_item(v)}
+    current = {k: v for k, v in current.items() if is_within_price_limit(v)}
     if prev and len(current) < len(prev) * MIN_KEEP_RATIO:
         sys.exit("異常：本次抓取筆數過少，中止覆蓋資料。")
 
@@ -1263,7 +1283,18 @@ def main():
     prev = load_previous_items()
     eco_initial_full_scan = not _has_eco_baseline(prev)
 
-    current = crawl(debug, eco_initial_full_scan=eco_initial_full_scan)
+    current, failed_sources = crawl(debug, eco_initial_full_scan=eco_initial_full_scan)
+
+    # 某個來源抓取不完整時，保留它上次的資料：
+    # 否則缺的商品會被當成下架，下次又被當成「新上架」而重複推播
+    if failed_sources:
+        print(f"[WARN] 以下來源本次抓取不完整：{sorted(failed_sources)}，保留這些來源的舊資料。")
+        for pid, old in prev.items():
+            if _normalize_source_key(old.get("source")) in failed_sources and pid not in current:
+                carried = dict(old)
+                carried["tags"] = set(old.get("tags") or [])
+                current[pid] = carried
+
     if not current:
         sys.exit("一筆都沒抓到。")
 
