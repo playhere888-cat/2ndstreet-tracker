@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-01 15:39:16",
- "new_count": 2,
- "updated_summary": "2026-12-01 15:39:16（新掃入 +2）",
+ "updated": "2026-12-01 15:56:00",
+ "new_count": 1,
+ "updated_summary": "2026-12-01 15:56:00（新掃入 +1）",
  "sources": [
   "2ndstreet",
   "eco"
  ],
  "hourly_stats": {
-  "total_analyzed": 354,
+  "total_analyzed": 350,
   "hourly_counts": {
    "0": 0,
    "1": 0,
@@ -24,7 +24,7 @@
    "12": 5,
    "13": 7,
    "14": 1,
-   "15": 15,
+   "15": 11,
    "16": 181,
    "17": 0,
    "18": 0,
@@ -43,7 +43,7 @@
  "items": [
   {
    "sold": false,
-   "id": "eco_267003888",
+   "id": "eco_ab803f900fb5",
    "name": "迪奧 黑色 My Lady Dior ABC 小號羊皮藤格紋翻蓋戴妃包",
    "price": 72000,
    "orig_price": null,
@@ -51,16 +51,16 @@
    "img": "https://storage.googleapis.com/inventory.eco-ring.com.sg/TfqUTx9h80p/160",
    "source": "eco",
    "source_label": "ECO",
-   "category": "new",
+   "category": "bag",
    "tags": [
-    "new"
+    "bag"
    ],
-   "first_seen": "2026-12-01 15:39:16",
+   "first_seen": "2026-12-01 15:56:00",
    "price_dropped": false,
    "is_new": true,
    "price_history": [
     {
-     "t": "2026-12-01 15:39:16",
+     "t": "2026-12-01 15:56:00",
      "p": 72000
     }
    ],
@@ -71,39 +71,6 @@
    "is_price_drop": false,
    "notified_state": {
     "status": "new",
-    "price": 72000
-   }
-  },
-  {
-   "sold": false,
-   "id": "eco_2441223",
-   "name": "迪奧 黑色 My Lady Dior ABC 小號羊皮藤格紋翻蓋戴妃包",
-   "price": 72000,
-   "orig_price": null,
-   "url": "https://shop.eco-ring.com.tw/catalogue?tab=bargain-sale",
-   "img": "https://storage.googleapis.com/inventory.eco-ring.com.sg/TfqUTx9h80p/320",
-   "source": "eco",
-   "source_label": "ECO",
-   "category": "sale",
-   "tags": [
-    "sale"
-   ],
-   "first_seen": "2026-12-01 15:39:16",
-   "price_dropped": true,
-   "is_new": false,
-   "price_history": [
-    {
-     "t": "2026-12-01 15:39:16",
-     "p": 72000
-    }
-   ],
-   "is_fresh_scan": true,
-   "brand": "CHRISTIAN DIOR",
-   "title": "迪奧 黑色 My Lady Dior ABC 小號羊皮藤格紋翻蓋戴妃包",
-   "image": "https://storage.googleapis.com/inventory.eco-ring.com.sg/TfqUTx9h80p/320",
-   "is_price_drop": true,
-   "notified_state": {
-    "status": "drop",
     "price": 72000
    }
   },
@@ -11626,105 +11593,6 @@
    "notified_state": {
     "status": "drop",
     "price": 7200
-   }
-  },
-  {
-   "sold": false,
-   "id": "2nd_11877443",
-   "name": "【南港店】Chloe/側背包//04135765-9",
-   "price": 5500,
-   "orig_price": null,
-   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11877443",
-   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11877443/0/639298183494070000?v=1",
-   "source": "2ndstreet",
-   "source_label": "2ND STREET",
-   "category": "sale",
-   "tags": [
-    "sale"
-   ],
-   "first_seen": "2026-12-01 15:10:45",
-   "price_history": [
-    {
-     "t": "2026-12-01 15:10:45",
-     "p": 5500
-    }
-   ],
-   "price_dropped": true,
-   "is_new": false,
-   "is_fresh_scan": false,
-   "brand": "CHLOE",
-   "title": "【南港店】Chloe/側背包//04135765-9",
-   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11877443/0/639298183494070000?v=1",
-   "is_price_drop": true,
-   "notified_state": {
-    "status": "drop",
-    "price": 5500
-   }
-  },
-  {
-   "sold": false,
-   "id": "2nd_11877435",
-   "name": "【南港店】GUCCI/側背包//443497 520981",
-   "price": 30000,
-   "orig_price": null,
-   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11877435",
-   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11877435/0/639298183518900000?v=1",
-   "source": "2ndstreet",
-   "source_label": "2ND STREET",
-   "category": "sale",
-   "tags": [
-    "sale"
-   ],
-   "first_seen": "2026-12-01 15:10:45",
-   "price_history": [
-    {
-     "t": "2026-12-01 15:10:45",
-     "p": 30000
-    }
-   ],
-   "price_dropped": true,
-   "is_new": false,
-   "is_fresh_scan": false,
-   "brand": "GUCCI",
-   "title": "【南港店】GUCCI/側背包//443497 520981",
-   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11877435/0/639298183518900000?v=1",
-   "is_price_drop": true,
-   "notified_state": {
-    "status": "drop",
-    "price": 30000
-   }
-  },
-  {
-   "sold": false,
-   "id": "2nd_11876966",
-   "name": "【誠品生活板橋店】GUCCI/腰包//b035739143",
-   "price": 14500,
-   "orig_price": null,
-   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11876966",
-   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876966/0/639294477395930000?v=1",
-   "source": "2ndstreet",
-   "source_label": "2ND STREET",
-   "category": "sale",
-   "tags": [
-    "sale"
-   ],
-   "first_seen": "2026-12-01 15:10:45",
-   "price_history": [
-    {
-     "t": "2026-12-01 15:10:45",
-     "p": 14500
-    }
-   ],
-   "price_dropped": true,
-   "is_new": false,
-   "is_fresh_scan": false,
-   "brand": "GUCCI",
-   "title": "【誠品生活板橋店】GUCCI/腰包//b035739143",
-   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876966/0/639294477395930000?v=1",
-   "is_price_drop": true,
-   "notified_state": {
-    "status": "drop",
-    "price": 14500
    }
   }
  ]
