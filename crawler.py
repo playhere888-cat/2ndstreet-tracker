@@ -2,7 +2,7 @@
 2nd STREET 台灣 + Eco Ring 台灣 包包 新上架 / 降價 多站點爬蟲
 功能：
   1. 2nd STREET 維持原有精準抓取與去重／推播流程
-  2. Eco Ring 僅保留「降價（?tab=bargain-sale）」與「全品項（/catalogue）」兩個入口
+  2. Eco Ring 掃描「降價（?tab=bargain-sale）」與「包包分類（/product-category/bag）」，並支援多頁翻頁／載入更多
   3. 金額介於 MIN_PRICE（300 元）與 MAX_PRICE（100,000 元）之間，並強化包款與 18 大品牌精準篩選
   4. 支援 --no-notify 與 --notify-only 分段執行，先完成 git push 再發送 Telegram 推播
   5. 支援歷史上架時間（first_seen）24 小時熱點統計（--analyze、--rebuild-stats 與自動寫入 results.json）
@@ -39,8 +39,9 @@ MAX_PAGES = 1
 
 ECORING_URLS = {
     "sale": "https://shop.eco-ring.com.tw/catalogue?tab=bargain-sale",
-    "new":  "https://shop.eco-ring.com.tw/catalogue",
+    "new":  "https://shop.eco-ring.com.tw/product-category/bag",
 }
+ECORING_MAX_PAGES = 3
 
 SEL_ITEM = "a[href*='/SalePage/']"
 ID_REGEX = r"/SalePage/(?:Index/)?(\d+)"
@@ -52,7 +53,7 @@ BAG_ONLY = True
 BAG_WORDS = (
     "包", "袋", "BAG", "TOTE", "POUCH", "BACKPACK", "CROSSBODY", "SHOULDER",
     "HAND", "CLUTCH", "BOSTON", "HOBO", "BUCKET", "MINI", "VANITY",
-    "斜背包", "手提包", "側背包", "托特包", "水桶包", "後背包", "肩背包", "腰包", "零錢包除外包款"
+    "斜背包", "手提包", "側背包", "托特包", "水桶包", "後背包", "肩背包", "腰包", "戴妃包", "零錢包除外包款"
 )
 NOT_BAG_WORDS = (
     "錢包", "皮夾", "長夾", "短夾", "中夾", "零錢包", "卡夾", "卡包", "名片夾", "鑰匙圈", "鑰匙包",
@@ -572,6 +573,19 @@ def _scroll_simple(page):
         last = n
 
 
+def _try_click_ecoring_more(page):
+    """嘗試點擊 Eco Ring 頁面上可能的『載入更多』或『下一頁』按鈕"""
+    try:
+        btn = page.locator("button:has-text('下一頁'), a:has-text('下一頁'), button:has-text('載入更多'), button:has-text('看更多')").first
+        if btn.is_visible(timeout=1500):
+            btn.click()
+            page.wait_for_timeout(2000)
+            return True
+    except Exception:
+        pass
+    return False
+
+
 def crawl(debug=False):
     items = {}
     with sync_playwright() as p:
@@ -613,13 +627,26 @@ def crawl(debug=False):
         if ENABLE_ECORING:
             for cat, url in ECORING_URLS.items():
                 try:
-                    target_u = clean_url(url)
-                    print(f"[eco/{cat}] 開始抓取 Eco Ring：{target_u}")
-                    page.goto(target_u, wait_until="networkidle", timeout=60000)
-                    page.wait_for_timeout(2500)
-                    _scroll_simple(page)
-                    raw_eco = extract_ecoring_items(page, fallback_url=target_u)
-                    got_eco = _filter_and_add_items(items, raw_eco, source="eco", category=cat)
+                    base_u = clean_url(url)
+                    collected_raw = []
+                    for pg in range(1, ECORING_MAX_PAGES + 1):
+                        sep = "&" if "?" in base_u else "?"
+                        target_u = base_u if pg == 1 else f"{base_u}{sep}page={pg}"
+                        print(f"[eco/{cat}/p{pg}] 開始抓取 Eco Ring：{target_u}")
+                        page.goto(target_u, wait_until="networkidle", timeout=60000)
+                        page.wait_for_timeout(2000)
+                        _scroll_simple(page)
+                        page_items = extract_ecoring_items(page, fallback_url=target_u)
+                        if not page_items and pg > 1:
+                            break
+                        collected_raw.extend(page_items)
+                        if pg == 1:
+                            while _try_click_ecoring_more(page):
+                                _scroll_simple(page)
+                                collected_raw.extend(extract_ecoring_items(page, fallback_url=target_u))
+                        time.sleep(1.0)
+
+                    got_eco = _filter_and_add_items(items, collected_raw, source="eco", category=cat)
                     print(f"[eco/{cat}] 抓取完成，成功取得 {len(got_eco)} 筆有效包款。")
                 except Exception as e:
                     print(f"[eco/{cat}] 抓取發生錯誤: {e}")
