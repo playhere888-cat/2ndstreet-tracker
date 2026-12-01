@@ -56,6 +56,12 @@
       gap: 8px;
     }
 
+    .title-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
     h1 {
       margin: 0;
       font-size: 1.15rem;
@@ -67,7 +73,7 @@
       color: var(--muted);
     }
 
-    .refresh-btn {
+    .action-btn {
       border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
@@ -78,8 +84,108 @@
       cursor: pointer;
     }
 
-    .refresh-btn:active {
+    .action-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .action-btn:active {
       background: #f3f4f6;
+    }
+
+    .hourly-panel {
+      display: none;
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .hourly-panel.open {
+      display: block;
+    }
+
+    .hourly-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+    }
+
+    .hourly-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    @media (min-width: 640px) {
+      .hourly-grid {
+        grid-template-columns: repeat(8, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hourly-grid {
+        grid-template-columns: repeat(12, 1fr);
+      }
+    }
+
+    .hour-chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      padding: 6px 6px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hour-chip.peak {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .hour-chip.selected {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .hour-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .hour-count {
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .hour-bar-wrap {
+      width: 100%;
+      height: 4px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .hour-bar {
+      height: 100%;
+      background: #2563eb;
+    }
+
+    .hour-chip.selected .hour-bar-wrap {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .hour-chip.selected .hour-bar {
+      background: #fff;
     }
 
     .controls {
@@ -252,8 +358,19 @@
           <h1>精品包即時圖鑑</h1>
           <div class="meta" id="metaInfo">載入中...</div>
         </div>
-        <button class="refresh-btn" id="refreshBtn" type="button">↻ 重新整理</button>
+        <div class="title-actions">
+          <button class="action-btn" id="hourlyToggleBtn" type="button">📊 24H 分時</button>
+          <button class="action-btn" id="refreshBtn" type="button">↻ 重新整理</button>
+        </div>
       </div>
+
+      <section class="hourly-panel" id="hourlyPanel">
+        <div class="hourly-top">
+          <span id="hourlySummaryText">點選任一時段可篩選該小時首次掃到的包款</span>
+          <button class="action-btn" id="clearHourBtn" type="button" style="display: none;">清除時段篩選</button>
+        </div>
+        <div class="hourly-grid" id="hourlyGrid"></div>
+      </section>
 
       <div class="controls">
         <div class="tab-group" data-filter="source">
@@ -289,8 +406,9 @@
   </main>
 
   <script>
-    const state = { source: "all", status: "all", brand: "", sort: "default", query: "" };
+    const state = { source: "all", status: "all", brand: "", sort: "default", query: "", hour: null };
     let allItems = [];
+    let hourlyStats = null;
 
     const esc = (s) => String(s || "").replace(/"/g, "&quot;");
     const getSource = (item) => {
@@ -301,6 +419,15 @@
     const isNew = (item) => !isDrop(item) && Boolean(item.is_new || item.tags?.includes("new"));
     const isFresh = (item) => Boolean(item.is_fresh_scan);
     const getPrice = (item) => Number(item.price || 0);
+
+    function getItemHour(item) {
+      const raw = item.first_seen;
+      if (!raw || String(raw).startsWith("1970")) return null;
+      const m = String(raw).match(/\b(\d{2}):\d{2}:\d{2}\b/);
+      if (m) return Number(m[1]);
+      const d = new Date(String(raw).trim().replace(" ", "T"));
+      return isNaN(d.getTime()) ? null : d.getHours();
+    }
 
     function getTimeStamp(item) {
       if (!item.first_seen) return 0;
@@ -330,6 +457,47 @@
       return s.replace("T", " ").replace(/\+.*$/, "");
     }
 
+    function renderHourlyPanel() {
+      const gridEl = document.getElementById("hourlyGrid");
+      const summaryEl = document.getElementById("hourlySummaryText");
+      const clearBtn = document.getElementById("clearHourBtn");
+
+      const counts = {};
+      for (let h = 0; h < 24; h++) counts[h] = 0;
+
+      if (hourlyStats && hourlyStats.hourly_counts) {
+        for (let h = 0; h < 24; h++) {
+          counts[h] = Number(hourlyStats.hourly_counts[String(h)] ?? hourlyStats.hourly_counts[h] ?? 0);
+        }
+      } else {
+        for (const item of allItems) {
+          const h = getItemHour(item);
+          if (h !== null) counts[h] += 1;
+        }
+      }
+
+      const maxCnt = Math.max(1, ...Object.values(counts));
+      const peaks = Array.isArray(hourlyStats?.peak_hours) ? hourlyStats.peak_hours.map(Number) : [];
+      clearBtn.style.display = state.hour !== null ? "inline-block" : "none";
+      summaryEl.textContent = state.hour !== null
+        ? `目前篩選時段：${String(state.hour).padStart(2, "0")}:00～${String(state.hour).padStart(2, "0")}:59`
+        : "點選任一時段可篩選該小時首次掃到的包款";
+
+      gridEl.innerHTML = Array.from({ length: 24 }, (_, h) => {
+        const cnt = counts[h] || 0;
+        const pct = Math.round((cnt / maxCnt) * 100);
+        const isPeak = peaks.includes(h);
+        const isSelected = state.hour === h;
+        return `
+          <button type="button" class="hour-chip ${isPeak ? "peak" : ""} ${isSelected ? "selected" : ""}" data-hour="${h}">
+            <span class="hour-label">${String(h).padStart(2, "0")}:00</span>
+            <span class="hour-count">${cnt} 件</span>
+            <span class="hour-bar-wrap"><span class="hour-bar" style="width:${pct}%"></span></span>
+          </button>
+        `;
+      }).join("");
+    }
+
     function updateStatusCounts() {
       const sourceFiltered = allItems.filter((i) => state.source === "all" || getSource(i) === state.source);
       const totalCount = sourceFiltered.length;
@@ -354,11 +522,13 @@
       const q = state.query.toLowerCase();
 
       updateStatusCounts();
+      renderHourlyPanel();
 
       const list = allItems.filter((item) => {
         if (state.source !== "all" && getSource(item) !== state.source) return false;
         if (state.status === "drop" && !isDrop(item)) return false;
         if (state.status === "new" && !isNew(item)) return false;
+        if (state.hour !== null && getItemHour(item) !== state.hour) return false;
         if (state.brand && (item.brand || "").trim() !== state.brand) return false;
         if (q && !`${item.brand || ""} ${item.name || item.title || ""}`.toLowerCase().includes(q)) return false;
         return true;
@@ -423,6 +593,7 @@
         const res = await fetch(`./results.json?t=${cacheBust}`, { cache: "no-store" });
         const data = await res.json();
         allItems = Array.isArray(data.items) ? data.items : [];
+        hourlyStats = data.hourly_stats || null;
 
         const ecoCount = allItems.filter((i) => getSource(i) === "eco").length;
         const secondCount = allItems.length - ecoCount;
@@ -434,8 +605,8 @@
         );
 
         let peakText = "";
-        if (data.hourly_stats && Array.isArray(data.hourly_stats.peak_hours) && data.hourly_stats.peak_hours.length > 0) {
-          const topHours = data.hourly_stats.peak_hours
+        if (hourlyStats && Array.isArray(hourlyStats.peak_hours) && hourlyStats.peak_hours.length > 0) {
+          const topHours = hourlyStats.peak_hours
             .map((h) => `${String(h).padStart(2, "0")}:00`)
             .join("、");
           peakText = `｜熱門上新規律：${topHours}`;
@@ -467,6 +638,26 @@
         }
       }
     }
+
+    document.getElementById("hourlyToggleBtn").addEventListener("click", () => {
+      const panel = document.getElementById("hourlyPanel");
+      const btn = document.getElementById("hourlyToggleBtn");
+      const isOpen = panel.classList.toggle("open");
+      btn.classList.toggle("active", isOpen);
+    });
+
+    document.getElementById("hourlyGrid").addEventListener("click", (e) => {
+      const chip = e.target.closest(".hour-chip");
+      if (!chip) return;
+      const clickedHour = Number(chip.dataset.hour);
+      state.hour = state.hour === clickedHour ? null : clickedHour;
+      render();
+    });
+
+    document.getElementById("clearHourBtn").addEventListener("click", () => {
+      state.hour = null;
+      render();
+    });
 
     document.getElementById("refreshBtn").addEventListener("click", () => loadData(true));
 
