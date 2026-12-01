@@ -274,11 +274,12 @@
     };
     const isDrop = (item) => Boolean(item.price_dropped || item.is_price_drop || item.tags?.some((t) => t === "sale" || t === "bargain-sale"));
     const isNew = (item) => !isDrop(item) && Boolean(item.is_new || item.tags?.includes("new"));
+    const isFresh = (item) => Boolean(item.is_fresh_scan);
     const getPrice = (item) => Number(item.price || 0);
 
     function getTimeStamp(item) {
       if (!item.first_seen) return 0;
-      const t = String(item.first_seen).trim();
+      const t = String(item.first_seen).trim().replace(" ", "T");
       const dt = new Date(t);
       return isNaN(dt.getTime()) ? 0 : dt.getTime();
     }
@@ -286,7 +287,7 @@
     function formatTaipei24h(rawTime) {
       if (!rawTime) return "";
       const s = String(rawTime).trim();
-      const d = new Date(s);
+      const d = new Date(s.replace(" ", "T"));
       if (!isNaN(d.getTime())) {
         const parts = new Intl.DateTimeFormat("zh-TW", {
           timeZone: "Asia/Taipei",
@@ -305,7 +306,6 @@
     }
 
     function updateStatusCounts() {
-      // 依據當前選取的來源統計數量
       const sourceFiltered = allItems.filter((i) => state.source === "all" || getSource(i) === state.source);
       const totalCount = sourceFiltered.length;
       const newCount = sourceFiltered.filter((i) => isNew(i)).length;
@@ -314,6 +314,14 @@
       document.getElementById("btnStatusAll").textContent = `全部狀態 (${totalCount})`;
       document.getElementById("btnStatusNew").textContent = `新上架 (${newCount})`;
       document.getElementById("btnStatusDrop").textContent = `已降價 (${dropCount})`;
+    }
+
+    function defaultPriorityRank(item) {
+      // 剛掃入且新上架 -> 0；剛掃入但已降價 -> 1；歷史新上架 -> 2；其他 -> 3
+      if (isFresh(item) && isNew(item)) return 0;
+      if (isFresh(item)) return 1;
+      if (isNew(item)) return 2;
+      return 3;
     }
 
     function render() {
@@ -332,9 +340,12 @@
         return true;
       });
 
-      // 排序邏輯：預設順序改為按 first_seen 時間「新 -> 舊」
       if (state.sort === "default") {
-        list.sort((a, b) => getTimeStamp(b) - getTimeStamp(a));
+        list.sort((a, b) => {
+          const rankDiff = defaultPriorityRank(a) - defaultPriorityRank(b);
+          if (rankDiff !== 0) return rankDiff;
+          return getTimeStamp(b) - getTimeStamp(a);
+        });
       } else if (state.sort === "price_asc") {
         list.sort((a, b) => getPrice(a) - getPrice(b));
       } else if (state.sort === "price_desc") {
@@ -379,7 +390,8 @@
 
     async function init() {
       try {
-        const res = await fetch("./results.json?t=" + Date.now());
+        const cacheBust = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+        const res = await fetch(`./results.json?t=${cacheBust}`, { cache: "no-store" });
         const data = await res.json();
         allItems = Array.isArray(data.items) ? data.items : [];
 
