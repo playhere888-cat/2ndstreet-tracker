@@ -239,9 +239,9 @@ JS_ECORING_CARDS = r"""
   const out = [];
   const seenKey = new Set();
 
-  const anchors = Array.from(document.querySelectorAll("a[href*='/shop/']")).filter((a) => {
+  const anchors = Array.from(document.querySelectorAll("a[href]")).filter((a) => {
     const href = a.getAttribute("href") || "";
-    return href.includes("/shop/") && !href.endsWith("/shop") && !href.endsWith("/shop/");
+    return /\/(?:products|product|item|shop)\//i.test(href) && !/\/(?:catalogue|collections|categories)$/i.test(href);
   });
 
   for (const a of anchors) {
@@ -586,9 +586,9 @@ def crawl(debug=False):
                 print("[eco] 開始抓取 Eco Ring 賣場...")
                 page.goto(clean_url(ECORING_CATALOG_URL), wait_until="domcontentloaded", timeout=60000)
                 try:
-                    page.wait_for_selector("a[href*='/shop/']", timeout=15000)
+                    page.wait_for_selector("a[href*='product'], a[href*='item'], a[href*='shop']", timeout=15000)
                 except Exception:
-                    print("[eco] 警告：未在預定時間內偵測到 /shop/ 商品連結")
+                    print("[eco] 警告：未在預定時間內偵測到商品連結")
                 _scroll_simple(page)
                 raw_eco = extract_ecoring_items(page)
                 got_eco = _filter_and_add_items(items, raw_eco, source="eco", category="eco")
