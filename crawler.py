@@ -7,7 +7,7 @@
   4. results.json 統一收錄於同一個圖鑑資料來源，並帶出 source / source_label 方便前端多一個「ECO」分類選項
   5. 2nd STREET 與 Eco Ring 分別以清楚的來源標題推播（2nd STREET / ECO），並附上同一個網頁圖鑑連結
   6. 已推播過的新上架／降價不再重複推播，並在每次掃描後特別回傳「上新去重紀錄」
-  7. 支援歷史上架時間（first_seen）24 小時熱點統計（--analyze 與自動寫入 results.json）
+  7. 支援歷史上架時間（first_seen）24 小時熱點統計（--analyze、--rebuild-stats 與自動寫入 results.json）
   8. 全面採用台灣在地 24 小時制時間格式（YYYY-MM-DD HH:mm:ss）
   9. 限制掃入時段為台灣時間 08:00 ~ 20:00（支援 --force-time 強制執行）
  10. 支援 --no-notify 與 --notify-only 分段執行，先完成 git push 再發送 Telegram 推播
@@ -584,11 +584,19 @@ def crawl(debug=False):
         if ENABLE_ECORING:
             try:
                 print("[eco] 開始抓取 Eco Ring 賣場...")
-                page.goto(clean_url(ECORING_CATALOG_URL), wait_until="domcontentloaded", timeout=60000)
+                page.goto(clean_url(ECORING_CATALOG_URL), wait_until="networkidle", timeout=60000)
+                page.wait_for_timeout(3000)
                 try:
                     page.wait_for_selector("a[href*='product'], a[href*='item'], a[href*='shop']", timeout=15000)
                 except Exception:
-                    print("[eco] 警告：未在預定時間內偵測到商品連結")
+                    print(f"[eco] 警告：未在預定時間內偵測到商品連結 | url={page.url} | title={page.title()}")
+                    sample_links = page.evaluate("""
+                        () => Array.from(document.querySelectorAll('a[href]'))
+                          .map(a => ({ href: a.getAttribute('href'), text: (a.innerText || '').trim().slice(0, 40) }))
+                          .filter(x => x.href && !x.href.startsWith('#') && !x.href.startsWith('javascript:'))
+                          .slice(0, 20)
+                    """)
+                    print(f"[eco] 頁面連結抽樣（前20筆）: {sample_links}")
                 _scroll_simple(page)
                 raw_eco = extract_ecoring_items(page)
                 got_eco = _filter_and_add_items(items, raw_eco, source="eco", category="eco")
@@ -1065,8 +1073,25 @@ def save_results(items, now, updated_summary, new_count):
     )
 
 
+def rebuild_hourly_stats_only():
+    if not DATA_FILE.exists():
+        print(f"[DB] 找不到 {DATA_FILE}，無法重算。")
+        return
+    data = json.loads(DATA_FILE.read_text("utf-8"))
+    items = data.get("items") if isinstance(data, dict) else []
+    stats = analyze_hourly_distribution(items or [])
+    if isinstance(data, dict):
+        data["hourly_stats"] = stats
+        DATA_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"[DB] 已重算並寫回 hourly_stats（共 {stats['total_analyzed']} 筆，熱門時段：{stats['peak_hours']}）。")
+
+
 def main():
     args = set(sys.argv[1:])
+
+    if "--rebuild-stats" in args:
+        rebuild_hourly_stats_only()
+        return
 
     if "--notify-only" in args:
         flush_pending_notify()
