@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-01 13:13:39",
- "new_count": 0,
- "updated_summary": "2026-12-01 13:13:39（新掃入 +0）",
+ "updated": "2026-12-01 13:44:58",
+ "new_count": 11,
+ "updated_summary": "2026-12-01 13:44:58（新掃入 +11）",
  "sources": [
   "2ndstreet",
   "eco"
  ],
  "hourly_stats": {
-  "total_analyzed": 332,
+  "total_analyzed": 343,
   "hourly_counts": {
    "0": 0,
    "1": 0,
@@ -22,7 +22,7 @@
    "10": 130,
    "11": 15,
    "12": 5,
-   "13": 0,
+   "13": 11,
    "14": 0,
    "15": 0,
    "16": 182,
@@ -41,6 +41,369 @@
   ]
  },
  "items": [
+  {
+   "sold": false,
+   "id": "2nd_11897848",
+   "name": "【台北西門店】LOUIS VUITTON/側背包///2340402011951",
+   "price": 40000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11897848",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11897848/0/639317005212630000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-12-01 13:44:58",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-12-01 13:44:58",
+     "p": 40000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "LOUIS VUITTON",
+   "title": "【台北西門店】LOUIS VUITTON/側背包///2340402011951",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11897848/0/639317005212630000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 40000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11882104",
+   "name": "【美麗華店】Salvatore Ferragamo/公事包//FB247204",
+   "price": 6800,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11882104",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11882104/0/639281475547530000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-12-01 13:44:58",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-12-01 13:44:58",
+     "p": 6800
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "SALVATORE FERRAGAMO",
+   "title": "【美麗華店】Salvatore Ferragamo/公事包//FB247204",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11882104/0/639281475547530000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 6800
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11882036",
+   "name": "【忠孝敦南店】PRADA/手提包//",
+   "price": 8000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11882036",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11882036/0/639281474648070000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-12-01 13:44:58",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-12-01 13:44:58",
+     "p": 8000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "PRADA",
+   "title": "【忠孝敦南店】PRADA/手提包//",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11882036/0/639281474648070000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 8000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11882006",
+   "name": "【高雄大遠百店】CHANEL/手提包//6950795",
+   "price": 24800,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11882006",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11882006/0/639281476049100000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-12-01 13:44:58",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-12-01 13:44:58",
+     "p": 24800
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "CHANEL",
+   "title": "【高雄大遠百店】CHANEL/手提包//6950795",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11882006/0/639281476049100000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 24800
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11882004",
+   "name": "【台南中正店】FENDI/側背包//8BM310-SFR-199-12085",
+   "price": 25200,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11882004",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11882004/0/639313423693530000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-12-01 13:44:58",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-12-01 13:44:58",
+     "p": 25200
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "FENDI",
+   "title": "【台南中正店】FENDI/側背包//8BM310-SFR-199-12085",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11882004/0/639313423693530000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 25200
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11881796",
+   "name": "【台北西門漢中店】FENDI/側背包//7VA537",
+   "price": 12000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11881796",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11881796/0/639281473419430000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-12-01 13:44:58",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-12-01 13:44:58",
+     "p": 12000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "FENDI",
+   "title": "【台北西門漢中店】FENDI/側背包//7VA537",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11881796/0/639281473419430000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 12000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11881784",
+   "name": "【高雄大立店】Salvatore Ferragamo/側背包//FB-24 5019",
+   "price": 7200,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11881784",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11881784/0/639298086668300000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-12-01 13:44:58",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-12-01 13:44:58",
+     "p": 7200
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "SALVATORE FERRAGAMO",
+   "title": "【高雄大立店】Salvatore Ferragamo/側背包//FB-24 5019",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11881784/0/639298086668300000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 7200
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11877443",
+   "name": "【南港店】Chloe/側背包//04135765-9",
+   "price": 5500,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11877443",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11877443/0/639298183494070000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-12-01 13:44:58",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-12-01 13:44:58",
+     "p": 5500
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "CHLOE",
+   "title": "【南港店】Chloe/側背包//04135765-9",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11877443/0/639298183494070000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 5500
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11877435",
+   "name": "【南港店】GUCCI/側背包//443497 520981",
+   "price": 30000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11877435",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11877435/0/639298183518900000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-12-01 13:44:58",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-12-01 13:44:58",
+     "p": 30000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "GUCCI",
+   "title": "【南港店】GUCCI/側背包//443497 520981",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11877435/0/639298183518900000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 30000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11876966",
+   "name": "【誠品生活板橋店】GUCCI/腰包//b035739143",
+   "price": 14500,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11876966",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876966/0/639294477395930000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-12-01 13:44:58",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-12-01 13:44:58",
+     "p": 14500
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "GUCCI",
+   "title": "【誠品生活板橋店】GUCCI/腰包//b035739143",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876966/0/639294477395930000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 14500
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11876816",
+   "name": "【美麗華店】PRADA/包//7/G",
+   "price": 10000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11876816",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876816/0/639298184346000000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-12-01 13:44:58",
+   "price_dropped": true,
+   "is_new": false,
+   "price_history": [
+    {
+     "t": "2026-12-01 13:44:58",
+     "p": 10000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "PRADA",
+   "title": "【美麗華店】PRADA/包//7/G",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876816/0/639298184346000000?v=1",
+   "is_price_drop": true,
+   "notified_state": {
+    "status": "drop",
+    "price": 10000
+   }
+  },
   {
    "sold": false,
    "id": "2nd_12351496",
