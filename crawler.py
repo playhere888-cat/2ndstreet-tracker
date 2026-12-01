@@ -64,9 +64,10 @@ BAG_WORDS = (
 )
 NOT_BAG_WORDS = (
     "錢包", "皮夾", "長夾", "短夾", "中夾", "零錢包", "卡夾", "卡包", "名片夾", "鑰匙圈", "鑰匙包",
+    "名片包", "卡片包", "卡片夾", "卡套", "證件套", "零錢袋",
     "包鞋", "包頭鞋", "涼鞋", "拖鞋", "漁夫帽", "帽子", "鴨舌帽", "吊飾", "掛飾",
     "絲巾", "圍巾", "太陽眼鏡", "墨鏡", "腰帶", "皮帶", "飾品", "耳環", "項鍊", "戒指", "手鍊",
-    "WALLET", "CARD HOLDER", "KEY", "SCARF", "HAT", "CAP", "SUNGLASSES", "BELT", "CHARM", "SHOES", "SANDAL"
+    "WALLET", "CARD HOLDER", "CARDHOLDER", "CARD CASE", "COIN PURSE", "COIN CASE", "KEY", "SCARF", "HAT", "CAP", "SUNGLASSES", "BELT", "CHARM", "SHOES", "SANDAL"
 )
 
 TARGET_BRANDS_RAW = [
@@ -156,8 +157,14 @@ def _expand_brand_candidates(text):
     upper = normalize_text(text)
     expanded = [upper]
     for alias, canonical in BRAND_ALIASES.items():
-        if re.search(rf"(?<![A-Z0-9]){re.escape(alias)}(?![A-Z0-9])", upper) or alias in upper:
-            expanded.append(f"{upper} {canonical}")
+        a = normalize_text(alias)
+        if re.fullmatch(r"[A-Z0-9 ]+", a):
+            # 英文縮寫必須是完整單字（避免 LV 誤中 CALVIN、BV 誤中 BVLGARI）
+            hit = re.search(rf"(?<![A-Z0-9]){re.escape(a)}(?![A-Z0-9])", upper)
+        else:
+            hit = a in upper   # 中文別名（例如 思琳）用一般包含比對
+        if hit:
+            expanded.append(canonical)
     return " ".join(expanded)
 
 
