@@ -28,12 +28,9 @@ jobs:
           pip install playwright
           playwright install chromium
 
-      - name: 執行爬蟲腳本
-        env:
-          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
-          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+      - name: 執行爬蟲並更新資料（暫緩推播）
         run: |
-          python crawler.py
+          python crawler.py --no-notify
 
       - name: 提交並推送更新資料
         run: |
@@ -45,3 +42,10 @@ jobs:
             git pull --rebase --autostash origin main
             git push
           fi
+
+      - name: 發送 Telegram 推播通知
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: |
+          python crawler.py --notify-only
