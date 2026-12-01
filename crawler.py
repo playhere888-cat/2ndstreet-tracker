@@ -1,13 +1,14 @@
 """
-2nd STREET 台灣 + Eco Ring 台灣 包包 新上架 / 降價 多站點爬蟲
+2nd STREET 台灣 + Eco Ring 台灣 包包 新上架 多站點爬蟲
 功能：
   1. 2nd STREET 維持原有精準抓取與去重／推播流程
-  2. Eco Ring 僅掃描「降價（sale）」與「包包分類（bag）」兩個入口；首次全掃，之後每次以最新 2 頁為主
-  3. 跨分類去重並以「已降價」優先，避免同一件包款同時出現在新上架與已降價
-  4. 精準萃取商品單品連結，避免誤抓品牌頁或全商品目錄頁
-  5. 金額介於 MIN_PRICE（300 元）與 MAX_PRICE（100,000 元）之間，並強化包款與 18 大品牌精準篩選
-  6. 支援 --no-notify 與 --notify-only 分段執行，先完成 git push 再發送 Telegram 推播
-  7. 支援歷史上架時間（first_seen）24 小時熱點統計（--analyze、--rebuild-stats 與自動寫入 results.json）
+  2. Eco Ring 專注唯一包包入口：https://shop.eco-ring.com.tw/catalogue?tab=bargain-sale&type=bag&category=bag
+     - 首次執行：自動全掃全部頁數（建立完整資料庫）
+     - 常態執行：僅掃描第 1 ~ 3 頁
+  3. 嚴格品牌白名單（僅保留 TARGET_BRANDS_RAW 指定品牌）與非包款排除（名片包、卡夾、錢包等一律排除）
+  4. 金額介於 MIN_PRICE（300 元）與 MAX_PRICE（100,000 元）之間
+  5. 支援 --no-notify 與 --notify-only 分段執行，先完成 git push 再發送 Telegram 推播
+  6. 支援歷史上架時間（first_seen）24 小時熱點統計（--analyze、--rebuild-stats 與自動寫入 results.json）
 """
 import hashlib
 import html
@@ -41,11 +42,10 @@ PAGE_PARAM = "page"
 MAX_PAGES = 1
 
 ECORING_URLS = {
-    "sale": "https://shop.eco-ring.com.tw/catalogue?tab=bargain-sale",
-    "bag":  "https://shop.eco-ring.com.tw/product-category/bag",
+    "bag": "https://shop.eco-ring.com.tw/catalogue?tab=bargain-sale&type=bag&category=bag",
 }
-ECORING_INITIAL_MAX_PAGES = 15  # 首次全掃上限（遇空頁或重複頁會提前停止）
-ECORING_STEADY_MAX_PAGES = 2    # 已有基準後，每次只掃最新 2 頁
+ECORING_INITIAL_MAX_PAGES = 50
+ECORING_STEADY_MAX_PAGES = 3
 
 SEL_ITEM = "a[href*='/SalePage/']"
 ID_REGEX = r"/SalePage/(?:Index/)?(\d+)"
@@ -60,10 +60,12 @@ BAG_WORDS = (
     "斜背包", "手提包", "側背包", "托特包", "水桶包", "後背包", "肩背包", "腰包", "戴妃包"
 )
 NOT_BAG_WORDS = (
-    "錢包", "皮夾", "長夾", "短夾", "中夾", "零錢包", "卡夾", "卡包", "名片夾", "鑰匙圈", "鑰匙包",
-    "包鞋", "包頭鞋", "涼鞋", "拖鞋", "漁夫帽", "帽子", "鴨舌帽", "吊飾", "掛飾",
-    "絲巾", "圍巾", "太陽眼鏡", "墨鏡", "腰帶", "皮帶", "飾品", "耳環", "項鍊", "戒指", "手鍊",
-    "WALLET", "CARD HOLDER", "KEY", "SCARF", "HAT", "CAP", "SUNGLASSES", "BELT", "CHARM", "SHOES", "SANDAL"
+    "名片包", "卡包", "卡夾", "零錢包", "錢包", "皮夾", "長夾", "短夾", "中夾",
+    "名片夾", "鑰匙圈", "鑰匙包", "包鞋", "包頭鞋", "涼鞋", "拖鞋",
+    "漁夫帽", "帽子", "鴨舌帽", "吊飾", "掛飾", "絲巾", "圍巾",
+    "太陽眼鏡", "墨鏡", "腰帶", "皮帶", "飾品", "耳環", "項鍊", "戒指", "手鍊",
+    "WALLET", "CARD HOLDER", "CARD CASE", "KEY", "SCARF", "HAT", "CAP",
+    "SUNGLASSES", "BELT", "CHARM", "SHOES", "SANDAL"
 )
 
 TARGET_BRANDS_RAW = [
@@ -92,7 +94,7 @@ ACTIVE_END_HOUR = 20    # 台灣時間 20:00
 DATA_FILE = Path("results.json")
 PENDING_NOTIFY_FILE = Path("pending_notify.json")
 NEW_DAYS = 3
-MIN_KEEP_RATIO = 0.05
+MIN_KEEP_RATIO = 0.01
 MAX_NOTIFY_ITEMS = 8
 NOTIFY_ON_FIRST_RUN = False
 # ==================================================
@@ -139,52 +141,73 @@ def format_taipei_str(raw_time):
     return str(raw_time or "").replace("T", " ").split("+")[0].strip()
 
 
+def _title_segments(name):
+    head = str(name or "").split("//")[0]
+    cleaned_head = re.sub(r"^【[^】]*】\s*", "", head).strip()
+    return [seg.strip() for seg in cleaned_head.split("/") if seg.strip()]
+
+
 def category_of(name):
-    head = (name or "").split("//")[0]
-    parts = [p.strip() for p in head.split("/") if p.strip()]
-    return parts[-1] if len(parts) >= 2 else head
+    parts = _title_segments(name)
+    return parts[1] if len(parts) >= 2 else (parts[0] if parts else str(name or ""))
 
 
-def _expand_brand_candidates(text):
+def _match_brand_in_text(text):
     upper = normalize_text(text)
-    expanded = [upper]
+    if not upper:
+        return None
+
+    # 1. 先比對完整目標品牌（長度由長到短，避免子字串誤判）
+    for b in sorted(TARGET_BRANDS, key=len, reverse=True):
+        if re.search(rf"(?<![A-Z0-9]){re.escape(b)}(?![A-Z0-9])", upper):
+            return b
+
+    # 2. 再比對常見縮寫／別名，並對應回標準品牌
     for alias, canonical in BRAND_ALIASES.items():
-        if re.search(rf"(?<![A-Z0-9]){re.escape(alias)}(?![A-Z0-9])", upper) or alias in upper:
-            expanded.append(f"{upper} {canonical}")
-    return " ".join(expanded)
+        if re.search(rf"(?<![A-Z0-9]){re.escape(alias)}(?![A-Z0-9])", upper):
+            canon_norm = normalize_text(canonical)
+            if canon_norm in TARGET_BRANDS:
+                return canon_norm
+
+    return None
 
 
 def brand_of(name):
-    raw = str(name or "").strip()
-    head = raw.split("//")[0]
-    parts = [p.strip() for p in head.split("/") if p.strip()]
-    candidate = re.sub(r"^【[^】]*】\s*", "", parts[0]) if parts else raw
-    upper_raw = _expand_brand_candidates(raw)
-    upper_cand = normalize_text(candidate)
+    parts = _title_segments(name)
+    # 優先從「【門市】品牌/品類//型號」的品牌段（parts[0]）與品類段（parts[1]）比對
+    for seg in parts[:2]:
+        matched = _match_brand_in_text(seg)
+        if matched:
+            return matched
 
-    for b in sorted(TARGET_BRANDS, key=len, reverse=True):
-        if b == upper_cand or re.search(rf"(?<![A-Z0-9]){re.escape(b)}(?![A-Z0-9])", upper_raw):
-            return b
-    return upper_cand or "其他"
+    matched_full = _match_brand_in_text(name)
+    if matched_full:
+        return matched_full
+
+    return parts[0].upper() if parts else "其他"
 
 
 def is_target_brand(name):
     if not TARGET_BRANDS:
         return True
-    upper_name = _expand_brand_candidates(name)
-    if brand_of(name) in TARGET_BRANDS:
-        return True
-    return any(
-        re.search(rf"(?<![A-Z0-9]){re.escape(b)}(?![A-Z0-9])", upper_name)
-        for b in TARGET_BRANDS
-    )
+    parts = _title_segments(name)
+    # 若有明確品牌區段（parts[0]），先看品牌段是否命中；若未命中再檢查全名是否含目標品牌
+    for seg in parts[:2]:
+        if _match_brand_in_text(seg):
+            return True
+    return _match_brand_in_text(name) is not None
 
 
 def is_bag(name):
-    cat = normalize_text(category_of(name))
     full_upper = normalize_text(name)
-    if any(normalize_text(w) in cat or normalize_text(w) in full_upper for w in NOT_BAG_WORDS):
+    if not full_upper:
         return False
+
+    # 只要出現明確非包款詞彙（名片包、卡夾、錢包、飾品、鞋帽等），一律排除
+    if any(normalize_text(w) in full_upper for w in NOT_BAG_WORDS):
+        return False
+
+    cat = normalize_text(category_of(name))
     return any(normalize_text(w) in cat or normalize_text(w) in full_upper for w in BAG_WORDS)
 
 
@@ -194,6 +217,21 @@ def is_within_price_limit(item):
     except (ValueError, TypeError):
         return False
     return MIN_PRICE <= price <= MAX_PRICE
+
+
+def is_valid_item(item):
+    if not isinstance(item, dict):
+        return False
+    name = str(item.get("name") or item.get("title") or "").strip()
+    if not name:
+        return False
+    if not is_within_price_limit(item):
+        return False
+    if BAG_ONLY and not is_bag(name):
+        return False
+    if TARGET_BRANDS and not is_target_brand(name):
+        return False
+    return True
 
 
 def clean_url(url):
@@ -457,7 +495,12 @@ def parse_card(raw):
         l for l in lines
         if not re.search(r"\$|NT|USD|TWD|JPY|¥|折|加入購物袋|^[\d,\.]+$", l, flags=re.I)
     ]
-    name = max(names, key=len) if names else (raw.get("alt") or "")
+    # 優先挑選包含斜線 "/" 或較完整的商品標題行
+    slash_names = [l for l in names if "/" in l]
+    if slash_names:
+        name = max(slash_names, key=len)
+    else:
+        name = max(names, key=len) if names else (raw.get("alt") or "")
     return {"name": name or raw.get("alt", ""), "price": price, "orig_price": orig}
 
 
@@ -493,18 +536,13 @@ def _filter_and_add_items(target_items, raw_list, source, category):
         })
 
     total = len(got)
-    got = [i for i in got if is_within_price_limit(i)]
-
-    if BAG_ONLY:
-        got = [i for i in got if is_bag(i["name"])]
-    if TARGET_BRANDS:
-        got = [i for i in got if is_target_brand(i["name"])]
+    got = [i for i in got if is_valid_item(i)]
 
     sold_n = sum(1 for i in got if i["sold"])
     if not (got and sold_n / len(got) > 0.6):
         got = [i for i in got if not i["sold"]]
 
-    print(f"[{src_key}/{category}] 原始 {total} 件 -> 篩選後（NT${MIN_PRICE:,}~NT${MAX_PRICE:,}） {len(got)} 件")
+    print(f"[{src_key}/{category}] 原始 {total} 件 -> 篩選後（指定品牌+包款+NT${MIN_PRICE:,}~NT${MAX_PRICE:,}） {len(got)} 件")
     for it in got:
         if it["id"] in target_items:
             existing = target_items[it["id"]]
@@ -672,8 +710,8 @@ def crawl(debug=False, eco_initial_full_scan=True):
                     time.sleep(1.2)
 
         if ENABLE_ECORING:
-            mode_label = "首次全掃" if eco_initial_full_scan else f"最新 {eco_max_pages} 頁"
-            print(f"[eco] 模式：{mode_label}（上限 {eco_max_pages} 頁），僅掃描 sale 與 bag 入口。")
+            mode_label = f"首次全掃 (最大 {eco_max_pages} 頁)" if eco_initial_full_scan else f"常態掃描 (前 {eco_max_pages} 頁)"
+            print(f"[eco] 執行模式：{mode_label}，專注全包包入口。")
             for cat, url in ECORING_URLS.items():
                 try:
                     base_u = clean_url(url)
@@ -688,11 +726,13 @@ def crawl(debug=False, eco_initial_full_scan=True):
                         _scroll_simple(page)
                         page_items = extract_ecoring_items(page, fallback_url=target_u)
                         sig = tuple(sorted(i["id"] for i in page_items))
+
                         if pg > 1 and (not page_items or sig in seen_page_signatures):
-                            print(f"[eco/{cat}/p{pg}] 無更多新分頁商品，停止翻頁。")
+                            print(f"[eco/{cat}/p{pg}] 已無更多新包款，停止翻頁。")
                             break
                         seen_page_signatures.add(sig)
                         collected_raw.extend(page_items)
+
                         if pg == 1:
                             for _ in range(2):
                                 if not _try_click_ecoring_more(page):
@@ -775,7 +815,7 @@ def _post_tg_photo_bytes(bot_token, chat_id, img_url, caption):
 
 
 def _status_tag(item):
-    if item.get("price_dropped") or item.get("is_price_drop") or "sale" in (item.get("tags") or []) or "bargain-sale" in (item.get("tags") or []):
+    if item.get("price_dropped") or item.get("is_price_drop") or "sale" in (item.get("tags") or []):
         return "已降價"
     return "新上架"
 
@@ -791,7 +831,7 @@ def _send_single_source_group(bot_token, chat_id, source_key, source_items, new_
 
     if source_key == "eco":
         title_text = "✨ <b>【ECO 即時更新】</b>"
-        fallback_url = ECORING_URLS["sale"]
+        fallback_url = ECORING_URLS["bag"]
     else:
         title_text = "✨ <b>【2nd STREET 即時更新】</b>"
         fallback_url = BASE
@@ -901,8 +941,8 @@ def send_tg_notification(
                 bot_token,
                 chat_id,
                 f"🧪 <b>【ECO 即時更新】</b>{cat_line}\n"
-                "• [ECO｜已降價] <b>CHANEL</b> - NT$45,000\n"
-                f"  <a href='{html.escape(ECORING_URLS['sale'])}'>前往賣場</a>",
+                "• [ECO｜新上架] <b>CHANEL</b> - NT$45,000\n"
+                f"  <a href='{html.escape(ECORING_URLS['bag'])}'>前往賣場</a>",
                 disable_preview=True,
             )
             print("[TG] 雙站點測試通知已送出。")
@@ -912,7 +952,7 @@ def send_tg_notification(
             traceback.print_exc()
             return False
 
-    filtered_notify = [i for i in notify_items if is_within_price_limit(i)]
+    filtered_notify = [i for i in notify_items if is_valid_item(i)]
     filtered_notify = sorted(
         filtered_notify,
         key=lambda x: (0 if _status_tag(x) == "新上架" else 1),
@@ -992,20 +1032,17 @@ def load_previous_items():
         return {}
 
     rows = data.get("items", []) if isinstance(data, dict) else (data if isinstance(data, list) else [])
-    prev = {
-        i["id"]: i for i in rows
-        if isinstance(i, dict) and {"id", "first_seen", "price"} <= set(i)
-    }
-    prev = {k: v for k, v in prev.items() if is_within_price_limit(v)}
-    if BAG_ONLY:
-        prev = {k: v for k, v in prev.items() if is_bag(v.get("name", ""))}
-    if TARGET_BRANDS:
-        prev = {k: v for k, v in prev.items() if is_target_brand(v.get("name", ""))}
+    prev = {}
+    for i in rows:
+        if isinstance(i, dict) and {"id", "first_seen", "price"} <= set(i) and is_valid_item(i):
+            cleaned_item = dict(i)
+            cleaned_item["brand"] = brand_of(cleaned_item.get("name", ""))
+            prev[i["id"]] = cleaned_item
     return prev
 
 
 def merge_with_previous(current, prev):
-    current = {k: v for k, v in current.items() if is_within_price_limit(v)}
+    current = {k: v for k, v in current.items() if is_valid_item(v)}
     if prev and len(current) < len(prev) * MIN_KEEP_RATIO:
         sys.exit("異常：本次抓取筆數過少，中止覆蓋資料。")
 
@@ -1027,14 +1064,12 @@ def merge_with_previous(current, prev):
         it["source"] = src_key
         it["source_label"] = "ECO" if src_key == "eco" else "2ND STREET"
 
-        has_new_tag = "new" in it["tags"] or "bag" in it["tags"]
-        is_sale_cat = "sale" in it["tags"] or "bargain-sale" in it["tags"]
         has_orig_drop = bool(it["orig_price"] and it["orig_price"] > it["price"])
 
         if old is None:
             it["first_seen"] = now if has_prev else "1970-01-01 00:00:00"
-            it["price_dropped"] = is_sale_cat or has_orig_drop
-            it["is_new"] = has_new_tag and not it["price_dropped"]
+            it["price_dropped"] = has_orig_drop
+            it["is_new"] = not it["price_dropped"]
             it["price_history"] = [{"t": now, "p": it["price"]}]
             it["is_fresh_scan"] = True
 
@@ -1073,8 +1108,8 @@ def merge_with_previous(current, prev):
             age = now_dt - fs_dt
             is_hist_drop = it["price"] < old["price"]
 
-            it["price_dropped"] = is_sale_cat or has_orig_drop or is_hist_drop or bool(old.get("price_dropped"))
-            it["is_new"] = (age.days < NEW_DAYS or has_new_tag) and not it["price_dropped"]
+            it["price_dropped"] = has_orig_drop or is_hist_drop or bool(old.get("price_dropped"))
+            it["is_new"] = (age.days < NEW_DAYS) and not it["price_dropped"]
             it["is_fresh_scan"] = False
 
             it["brand"] = brand_of(it["name"])
