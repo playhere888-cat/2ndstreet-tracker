@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-01 15:56:00",
- "new_count": 1,
- "updated_summary": "2026-12-01 15:56:00（新掃入 +1）",
+ "updated": "2026-12-01 16:09:03",
+ "new_count": 0,
+ "updated_summary": "2026-12-01 16:09:03（新掃入 +0）",
  "sources": [
   "2ndstreet",
   "eco"
@@ -41,39 +41,6 @@
   ]
  },
  "items": [
-  {
-   "sold": false,
-   "id": "eco_ab803f900fb5",
-   "name": "迪奧 黑色 My Lady Dior ABC 小號羊皮藤格紋翻蓋戴妃包",
-   "price": 72000,
-   "orig_price": null,
-   "url": "https://shop.eco-ring.com.tw/shop/bag/dior-my-lady-dior-abc-267003888",
-   "img": "https://storage.googleapis.com/inventory.eco-ring.com.sg/TfqUTx9h80p/160",
-   "source": "eco",
-   "source_label": "ECO",
-   "category": "bag",
-   "tags": [
-    "bag"
-   ],
-   "first_seen": "2026-12-01 15:56:00",
-   "price_dropped": false,
-   "is_new": true,
-   "price_history": [
-    {
-     "t": "2026-12-01 15:56:00",
-     "p": 72000
-    }
-   ],
-   "is_fresh_scan": true,
-   "brand": "CHRISTIAN DIOR",
-   "title": "迪奧 黑色 My Lady Dior ABC 小號羊皮藤格紋翻蓋戴妃包",
-   "image": "https://storage.googleapis.com/inventory.eco-ring.com.sg/TfqUTx9h80p/160",
-   "is_price_drop": false,
-   "notified_state": {
-    "status": "new",
-    "price": 72000
-   }
-  },
   {
    "sold": false,
    "id": "2nd_12351496",
@@ -11593,6 +11560,39 @@
    "notified_state": {
     "status": "drop",
     "price": 7200
+   }
+  },
+  {
+   "sold": false,
+   "id": "eco_ab803f900fb5",
+   "name": "迪奧 黑色 My Lady Dior ABC 小號羊皮藤格紋翻蓋戴妃包",
+   "price": 72000,
+   "orig_price": null,
+   "url": "https://shop.eco-ring.com.tw/shop/bag/dior-my-lady-dior-abc-267003888",
+   "img": "https://storage.googleapis.com/inventory.eco-ring.com.sg/TfqUTx9h80p/160",
+   "source": "eco",
+   "source_label": "ECO",
+   "category": "bag",
+   "tags": [
+    "bag"
+   ],
+   "first_seen": "2026-12-01 15:56:00",
+   "price_history": [
+    {
+     "t": "2026-12-01 15:56:00",
+     "p": 72000
+    }
+   ],
+   "price_dropped": false,
+   "is_new": true,
+   "is_fresh_scan": false,
+   "brand": "CHRISTIAN DIOR",
+   "title": "迪奧 黑色 My Lady Dior ABC 小號羊皮藤格紋翻蓋戴妃包",
+   "image": "https://storage.googleapis.com/inventory.eco-ring.com.sg/TfqUTx9h80p/160",
+   "is_price_drop": false,
+   "notified_state": {
+    "status": "new",
+    "price": 72000
    }
   }
  ]
