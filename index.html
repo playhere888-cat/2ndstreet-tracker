@@ -45,6 +45,13 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .title-left {
+      display: flex;
+      flex-wrap: wrap;
       align-items: baseline;
       gap: 8px;
     }
@@ -58,6 +65,21 @@
     .meta {
       font-size: 0.82rem;
       color: var(--muted);
+    }
+
+    .refresh-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .refresh-btn:active {
+      background: #f3f4f6;
     }
 
     .controls {
@@ -226,8 +248,11 @@
   <header>
     <div class="header-inner">
       <div class="title-row">
-        <h1>精品包即時圖鑑</h1>
-        <div class="meta" id="metaInfo">載入中...</div>
+        <div class="title-left">
+          <h1>精品包即時圖鑑</h1>
+          <div class="meta" id="metaInfo">載入中...</div>
+        </div>
+        <button class="refresh-btn" id="refreshBtn" type="button">↻ 重新整理</button>
       </div>
 
       <div class="controls">
@@ -317,7 +342,6 @@
     }
 
     function defaultPriorityRank(item) {
-      // 剛掃入且新上架 -> 0；剛掃入但已降價 -> 1；歷史新上架 -> 2；其他 -> 3
       if (isFresh(item) && isNew(item)) return 0;
       if (isFresh(item)) return 1;
       if (isNew(item)) return 2;
@@ -388,7 +412,12 @@
       }).join("");
     }
 
-    async function init() {
+    async function loadData(isManual = false) {
+      const btn = document.getElementById("refreshBtn");
+      if (isManual && btn) {
+        btn.disabled = true;
+        btn.textContent = "更新中...";
+      }
       try {
         const cacheBust = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
         const res = await fetch(`./results.json?t=${cacheBust}`, { cache: "no-store" });
@@ -415,17 +444,31 @@
         document.getElementById("metaInfo").textContent =
           `${summary}｜共 ${allItems.length} 件（2ND: ${secondCount} / ECO: ${ecoCount}）${peakText}`;
 
+        const prevBrand = state.brand;
         const brands = [...new Set(allItems.map((i) => (i.brand || "").trim()).filter(Boolean))].sort();
-        document.getElementById("brandFilter").innerHTML =
+        const selectEl = document.getElementById("brandFilter");
+        selectEl.innerHTML =
           '<option value="">全部品牌</option>' + brands.map((b) => `<option value="${esc(b)}">${b}</option>`).join("");
+        if (prevBrand && brands.includes(prevBrand)) {
+          selectEl.value = prevBrand;
+        } else {
+          state.brand = "";
+        }
 
         render();
       } catch {
         document.getElementById("metaInfo").textContent = "資料載入失敗";
         document.getElementById("emptyState").textContent = "無法讀取 results.json";
         document.getElementById("emptyState").style.display = "block";
+      } finally {
+        if (isManual && btn) {
+          btn.disabled = false;
+          btn.textContent = "↻ 重新整理";
+        }
       }
     }
+
+    document.getElementById("refreshBtn").addEventListener("click", () => loadData(true));
 
     document.querySelectorAll(".tab-group[data-filter]").forEach((group) => {
       group.addEventListener("click", (e) => {
@@ -453,7 +496,7 @@
       render();
     });
 
-    init();
+    loadData(false);
   </script>
 </body>
 </html>
