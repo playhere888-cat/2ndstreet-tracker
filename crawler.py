@@ -1,16 +1,11 @@
 """
 2nd STREET 台灣 + Eco Ring 台灣 包包 新上架 / 降價 多站點爬蟲
 功能：
-  1. 支援多站點抓取（2nd STREET + Eco Ring bargain-sale 主連結），篩選指定 18 個精品品牌與包款
-  2. 金額需介於 MIN_PRICE（預設 300 元，避免型號數字誤判）與 MAX_PRICE（預設 100,000 元）之間
-  3. 商品 ID 加上來源前綴（2nd_ / eco_），避免跨站點撞號或誤判
-  4. results.json 統一收錄於同一個圖鑑資料來源，並帶出 source / source_label 方便前端多一個「ECO」分類選項
-  5. 2nd STREET 與 Eco Ring 分別以清楚的來源標題推播（2nd STREET / ECO），並附上同一個網頁圖鑑連結
-  6. 已推播過的新上架／降價不再重複推播，並在每次掃描後特別回傳「上新去重紀錄」
-  7. 支援歷史上架時間（first_seen）24 小時熱點統計（--analyze、--rebuild-stats 與自動寫入 results.json）
-  8. 全面採用台灣在地 24 小時制時間格式（YYYY-MM-DD HH:mm:ss）
-  9. 限制掃入時段為台灣時間 08:00 ~ 20:00（支援 --force-time 強制執行）
- 10. 支援 --no-notify 與 --notify-only 分段執行，先完成 git push 再發送 Telegram 推播
+  1. 2nd STREET 維持原有精準抓取與去重／推播流程
+  2. Eco Ring 僅保留「降價（?tab=bargain-sale）」與「全品項（/catalogue）」兩個入口
+  3. 金額介於 MIN_PRICE（300 元）與 MAX_PRICE（100,000 元）之間，並強化包款與 18 大品牌精準篩選
+  4. 支援 --no-notify 與 --notify-only 分段執行，先完成 git push 再發送 Telegram 推播
+  5. 支援歷史上架時間（first_seen）24 小時熱點統計（--analyze、--rebuild-stats 與自動寫入 results.json）
 """
 import html
 import json
@@ -30,7 +25,6 @@ from playwright.sync_api import sync_playwright
 # ==================== 1. 設定區 ====================
 BASE = "https://store.2ndstreet.com.tw"
 ECORING_BASE = "https://shop.eco-ring.com.tw"
-ECORING_CATALOG_URL = "https://shop.eco-ring.com.tw/catalogue?tab=bargain-sale"
 CATALOG_URL = "https://playhere888-cat.github.io/2ndstreet-tracker/"
 
 ENABLE_2NDSTREET = True
@@ -43,6 +37,11 @@ CATEGORY_URLS = {
 PAGE_PARAM = "page"
 MAX_PAGES = 1
 
+ECORING_URLS = {
+    "sale": "https://shop.eco-ring.com.tw/catalogue?tab=bargain-sale",
+    "new":  "https://shop.eco-ring.com.tw/catalogue",
+}
+
 SEL_ITEM = "a[href*='/SalePage/']"
 ID_REGEX = r"/SalePage/(?:Index/)?(\d+)"
 
@@ -52,12 +51,14 @@ MAX_PRICE = 100000  # 超過此金額不掃入
 BAG_ONLY = True
 BAG_WORDS = (
     "包", "袋", "BAG", "TOTE", "POUCH", "BACKPACK", "CROSSBODY", "SHOULDER",
-    "HAND", "CLUTCH", "BOSTON", "HOBO", "BUCKET", "MINI", "VANITY", "斜背包", "手提包", "側背包"
+    "HAND", "CLUTCH", "BOSTON", "HOBO", "BUCKET", "MINI", "VANITY",
+    "斜背包", "手提包", "側背包", "托特包", "水桶包", "後背包", "肩背包", "腰包", "零錢包除外包款"
 )
 NOT_BAG_WORDS = (
-    "錢包", "皮夾", "長夾", "短夾", "零錢", "卡夾", "卡包", "名片", "鑰匙", "包鞋", "包頭",
-    "吊飾", "掛飾", "絲巾", "圍巾", "帽子", "太陽眼鏡", "墨鏡", "腰帶", "皮帶", "飾品", "耳環", "項鍊", "戒指",
-    "WALLET", "CARD HOLDER", "KEY", "SCARF", "HAT", "CAP", "SUNGLASSES", "BELT", "CHARM"
+    "錢包", "皮夾", "長夾", "短夾", "中夾", "零錢包", "卡夾", "卡包", "名片夾", "鑰匙圈", "鑰匙包",
+    "包鞋", "包頭鞋", "涼鞋", "拖鞋", "漁夫帽", "帽子", "鴨舌帽", "吊飾", "掛飾",
+    "絲巾", "圍巾", "太陽眼鏡", "墨鏡", "腰帶", "皮帶", "飾品", "耳環", "項鍊", "戒指", "手鍊",
+    "WALLET", "CARD HOLDER", "KEY", "SCARF", "HAT", "CAP", "SUNGLASSES", "BELT", "CHARM", "SHOES", "SANDAL"
 )
 
 TARGET_BRANDS_RAW = [
@@ -66,6 +67,14 @@ TARGET_BRANDS_RAW = [
     "MIU MIU", "YVES SAINT LAURENT", "BURBERRY LONDON", "LOUIS VUITTON",
     "GUCCI", "CHANEL", "CELINE", "PRADA",
 ]
+
+BRAND_ALIASES = {
+    "DIOR": "CHRISTIAN DIOR",
+    "LV": "LOUIS VUITTON",
+    "YSL": "SAINT LAURENT",
+    "BV": "BOTTEGA VENETA",
+    "思琳": "CELINE",
+}
 
 SOLD_RE = re.compile(r"售完|售罄|缺貨|補貨中|SOLD\s*OUT|已售出(?!\s*[\d,]+)", re.I)
 USD_TO_TWD = 32.5
@@ -95,14 +104,11 @@ TARGET_BRANDS = {
 
 def is_within_active_hours(now_dt=None):
     dt = now_dt or datetime.now(timezone.utc).astimezone(TZ_TAIPEI)
-    start_minutes = ACTIVE_START_HOUR * 60
-    end_minutes = ACTIVE_END_HOUR * 60
     current_minutes = dt.hour * 60 + dt.minute
-    return start_minutes <= current_minutes <= end_minutes
+    return (ACTIVE_START_HOUR * 60) <= current_minutes <= (ACTIVE_END_HOUR * 60)
 
 
 def parse_to_taipei_dt(raw_time):
-    """將各類時間字串（ISO UTC、帶時區、或 YYYY-MM-DD HH:MM:SS）轉為台灣時間 datetime"""
     if not raw_time:
         return None
     s = str(raw_time).strip()
@@ -134,12 +140,21 @@ def category_of(name):
     return parts[-1] if len(parts) >= 2 else head
 
 
+def _expand_brand_candidates(text):
+    upper = normalize_text(text)
+    expanded = [upper]
+    for alias, canonical in BRAND_ALIASES.items():
+        if re.search(rf"(?<![A-Z0-9]){re.escape(alias)}(?![A-Z0-9])", upper) or alias in upper:
+            expanded.append(f"{upper} {canonical}")
+    return " ".join(expanded)
+
+
 def brand_of(name):
     raw = str(name or "").strip()
     head = raw.split("//")[0]
     parts = [p.strip() for p in head.split("/") if p.strip()]
     candidate = re.sub(r"^【[^】]*】\s*", "", parts[0]) if parts else raw
-    upper_raw = normalize_text(raw)
+    upper_raw = _expand_brand_candidates(raw)
     upper_cand = normalize_text(candidate)
 
     for b in sorted(TARGET_BRANDS, key=len, reverse=True):
@@ -151,7 +166,7 @@ def brand_of(name):
 def is_target_brand(name):
     if not TARGET_BRANDS:
         return True
-    upper_name = normalize_text(name)
+    upper_name = _expand_brand_candidates(name)
     if brand_of(name) in TARGET_BRANDS:
         return True
     return any(
@@ -237,41 +252,52 @@ JS_CARDS = r"""
 JS_ECORING_CARDS = r"""
 () => {
   const out = [];
-  const seenKey = new Set();
+  const seen = new Set();
 
-  const anchors = Array.from(document.querySelectorAll("a[href]")).filter((a) => {
-    const href = a.getAttribute("href") || "";
-    return /\/(?:products|product|item|shop)\//i.test(href) && !/\/(?:catalogue|collections|categories)$/i.test(href);
+  const candidates = Array.from(document.querySelectorAll("a[href], article, li, div")).filter((el) => {
+    if (el.closest("header, nav, footer")) return false;
+    const txt = (el.innerText || "").trim();
+    if (!txt || txt.length < 6 || txt.length > 550) return false;
+    const hasPrice = /(?:NT\$|\$|TWD)\s*[\d,]+|\b\d{1,3}(?:,\d{3})+\b/i.test(txt);
+    if (!hasPrice) return false;
+    const imgs = Array.from(el.querySelectorAll("img")).filter(
+      (i) => !/logo|icon|badge|banner|svg|line/i.test((i.src || "") + (i.alt || "") + (i.className || ""))
+    );
+    return imgs.length > 0;
   });
 
-  for (const a of anchors) {
-    const href = a.getAttribute("href") || "";
-    if (!href || seenKey.has(href)) continue;
-
-    let card = a;
-    for (let i = 0; i < 6 && card; i++) {
-      const txt = (card.innerText || "").trim();
-      const hasImg = card.querySelector("img");
-      const hasPrice = /(?:NT\$|\$|TWD)\s*[\d,]+|\b\d{1,3}(?:,\d{3})+\b/i.test(txt);
-      if (hasImg && hasPrice && txt.length < 700) break;
-      card = card.parentElement;
+  for (const el of candidates) {
+    let card = el;
+    for (let i = 0; i < 4 && card && card.parentElement; i++) {
+      const pTxt = (card.parentElement.innerText || "").trim();
+      const priceMatches = pTxt.match(/(?:NT\$|\$|TWD)\s*[\d,]+|\b\d{1,3}(?:,\d{3})+\b/gi) || [];
+      if (priceMatches.length <= 2 && pTxt.length <= 550) {
+        card = card.parentElement;
+      } else {
+        break;
+      }
     }
-    if (!card) continue;
 
     const txt = (card.innerText || "").trim();
-    if (!txt || txt.length > 700) continue;
+    if (!txt || txt.length > 550) continue;
 
     const imgs = Array.from(card.querySelectorAll("img")).filter(
-      (i) => !/logo|icon|badge|banner|svg/i.test((i.src || "") + (i.alt || "") + (i.className || ""))
+      (i) => !/logo|icon|badge|banner|svg|line/i.test((i.src || "") + (i.alt || "") + (i.className || ""))
     );
-    const img = imgs[0] || card.querySelector("img");
+    const img = imgs[0] || null;
     const imgSrc = img
       ? (img.currentSrc || img.src || img.getAttribute("data-src") || img.getAttribute("data-lazy-src") || "")
       : "";
 
-    seenKey.add(href);
+    const linkEl = card.querySelector("a[href*='/product'], a[href*='/item'], a[href*='/shop'], a[href*='/luxr/']") || card.querySelector("a[href]");
+    const href = linkEl ? (linkEl.getAttribute("href") || "") : "";
+
+    const key = `${href}|${imgSrc}|${txt.slice(0, 80)}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+
     const strikeTexts = Array.from(card.querySelectorAll("del, s, strike, [class*='line-through' i], [style*='line-through' i]"))
-      .map((el) => (el.innerText || "").trim())
+      .map((sEl) => (sEl.innerText || "").trim())
       .filter(Boolean);
 
     out.push({
@@ -392,7 +418,10 @@ def parse_card(raw):
             orig = max_strike
 
     lines = [l.strip() for l in text.splitlines() if l.strip()]
-    names = [l for l in lines if not re.search(r"\$|NT|USD|TWD|JPY|¥|折|^[\d,\.]+$", l, flags=re.I)]
+    names = [
+        l for l in lines
+        if not re.search(r"\$|NT|USD|TWD|JPY|¥|折|加入購物袋|^[\d,\.]+$", l, flags=re.I)
+    ]
     name = max(names, key=len) if names else (raw.get("alt") or "")
     return {"name": name or raw.get("alt", ""), "price": price, "orig_price": orig}
 
@@ -494,7 +523,7 @@ def extract_2ndstreet_items(page, category, api_price_map=None):
     return list(out.values())
 
 
-def extract_ecoring_items(page):
+def extract_ecoring_items(page, fallback_url):
     out = {}
     for raw in page.evaluate(JS_ECORING_CARDS):
         href = str(raw.get("href") or "")
@@ -507,10 +536,10 @@ def extract_ecoring_items(page):
         if not name or not price or int(price) < MIN_PRICE:
             continue
 
-        url_clean = clean_url(urljoin(ECORING_BASE, href)) if href else ECORING_CATALOG_URL
+        url_clean = clean_url(urljoin(ECORING_BASE, href)) if href else fallback_url
         img_clean = clean_url(urljoin(ECORING_BASE, raw.get("img") or "")) if raw.get("img") else ""
 
-        id_match = re.search(r"-(\d{5,})(?:[/?#]|$)", url_clean) or re.search(r"(\d{5,})", url_clean)
+        id_match = re.search(r"(\d{6,})", url_clean) or re.search(r"\b(\d{6,8})\b", raw.get("text") or "")
         pid = id_match.group(1) if id_match else str(abs(hash(f"{name}_{price}_{img_clean}")) % 10**9)
 
         out[pid] = {
@@ -528,11 +557,11 @@ def extract_ecoring_items(page):
 def _scroll_simple(page):
     last, still = -1, 0
     start = time.time()
-    for _ in range(30):
+    for _ in range(35):
         if time.time() - start > 90:
             break
-        page.mouse.wheel(0, 4000)
-        time.sleep(0.8)
+        page.mouse.wheel(0, 4200)
+        time.sleep(0.9)
         n = page.locator("a[href], img").count()
         if n == last:
             still += 1
@@ -582,28 +611,19 @@ def crawl(debug=False):
                     time.sleep(1.2)
 
         if ENABLE_ECORING:
-            try:
-                print("[eco] 開始抓取 Eco Ring 賣場...")
-                page.goto(clean_url(ECORING_CATALOG_URL), wait_until="networkidle", timeout=60000)
-                page.wait_for_timeout(3000)
+            for cat, url in ECORING_URLS.items():
                 try:
-                    page.wait_for_selector("a[href*='product'], a[href*='item'], a[href*='shop']", timeout=15000)
-                except Exception:
-                    print(f"[eco] 警告：未在預定時間內偵測到商品連結 | url={page.url} | title={page.title()}")
-                    sample_links = page.evaluate("""
-                        () => Array.from(document.querySelectorAll('a[href]'))
-                          .map(a => ({ href: a.getAttribute('href'), text: (a.innerText || '').trim().slice(0, 40) }))
-                          .filter(x => x.href && !x.href.startsWith('#') && !x.href.startsWith('javascript:'))
-                          .slice(0, 20)
-                    """)
-                    print(f"[eco] 頁面連結抽樣（前20筆）: {sample_links}")
-                _scroll_simple(page)
-                raw_eco = extract_ecoring_items(page)
-                got_eco = _filter_and_add_items(items, raw_eco, source="eco", category="eco")
-                print(f"[eco] 抓取完成，成功取得 {len(got_eco)} 筆有效包款。")
-            except Exception as e:
-                print(f"[eco] 抓取過程發生錯誤（不影響 2nd STREET 結果）: {e}")
-                traceback.print_exc()
+                    target_u = clean_url(url)
+                    print(f"[eco/{cat}] 開始抓取 Eco Ring：{target_u}")
+                    page.goto(target_u, wait_until="networkidle", timeout=60000)
+                    page.wait_for_timeout(2500)
+                    _scroll_simple(page)
+                    raw_eco = extract_ecoring_items(page, fallback_url=target_u)
+                    got_eco = _filter_and_add_items(items, raw_eco, source="eco", category=cat)
+                    print(f"[eco/{cat}] 抓取完成，成功取得 {len(got_eco)} 筆有效包款。")
+                except Exception as e:
+                    print(f"[eco/{cat}] 抓取發生錯誤: {e}")
+                    traceback.print_exc()
 
         browser.close()
     return items
@@ -689,7 +709,7 @@ def _send_single_source_group(bot_token, chat_id, source_key, source_items, new_
 
     if source_key == "eco":
         title_text = "✨ <b>【ECO 即時更新】</b>"
-        fallback_url = ECORING_CATALOG_URL
+        fallback_url = ECORING_URLS["sale"]
     else:
         title_text = "✨ <b>【2nd STREET 即時更新】</b>"
         fallback_url = BASE
@@ -800,7 +820,7 @@ def send_tg_notification(
                 chat_id,
                 f"🧪 <b>【ECO 即時更新】</b>{cat_line}\n"
                 "• [ECO｜已降價] <b>CHANEL</b> - NT$45,000\n"
-                f"  <a href='{html.escape(ECORING_CATALOG_URL)}'>前往賣場</a>",
+                f"  <a href='{html.escape(ECORING_URLS['sale'])}'>前往賣場</a>",
                 disable_preview=True,
             )
             print("[TG] 雙站點測試通知已送出。")
@@ -1027,7 +1047,6 @@ def merge_with_previous(current, prev):
 
 
 def analyze_hourly_distribution(items):
-    """統計所有歷史商品首次出現的小時分布（0~23 時，台灣時間 UTC+8）"""
     hourly_counts = {h: 0 for h in range(24)}
     total_valid = 0
 
