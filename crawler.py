@@ -10,6 +10,7 @@
   7. 支援歷史上架時間（first_seen）24 小時熱點統計（--analyze 與自動寫入 results.json）
   8. 全面採用台灣在地 24 小時制時間格式（YYYY-MM-DD HH:mm:ss）
   9. 限制掃入時段為台灣時間 08:00 ~ 20:00（支援 --force-time 強制執行）
+ 10. 支援 --no-notify 與 --notify-only 分段執行，先完成 git push 再發送 Telegram 推播
 """
 import html
 import json
@@ -75,6 +76,7 @@ ACTIVE_START_HOUR = 8   # 台灣時間 08:00
 ACTIVE_END_HOUR = 20    # 台灣時間 20:00
 
 DATA_FILE = Path("results.json")
+PENDING_NOTIFY_FILE = Path("pending_notify.json")
 NEW_DAYS = 3
 MIN_KEEP_RATIO = 0.05
 MAX_NOTIFY_ITEMS = 8
@@ -581,13 +583,19 @@ def crawl(debug=False):
 
         if ENABLE_ECORING:
             try:
-                page.goto(clean_url(ECORING_CATALOG_URL), wait_until="networkidle", timeout=60000)
-                page.wait_for_timeout(4000)
+                print("[eco] 開始抓取 Eco Ring 賣場...")
+                page.goto(clean_url(ECORING_CATALOG_URL), wait_until="domcontentloaded", timeout=60000)
+                try:
+                    page.wait_for_selector("a[href*='/shop/']", timeout=15000)
+                except Exception:
+                    print("[eco] 警告：未在預定時間內偵測到 /shop/ 商品連結")
                 _scroll_simple(page)
                 raw_eco = extract_ecoring_items(page)
-                _filter_and_add_items(items, raw_eco, source="eco", category="eco")
+                got_eco = _filter_and_add_items(items, raw_eco, source="eco", category="eco")
+                print(f"[eco] 抓取完成，成功取得 {len(got_eco)} 筆有效包款。")
             except Exception as e:
                 print(f"[eco] 抓取過程發生錯誤（不影響 2nd STREET 結果）: {e}")
+                traceback.print_exc()
 
         browser.close()
     return items
@@ -830,6 +838,40 @@ def send_tg_notification(
     return ok_2nd and ok_eco and ok_report
 
 
+def save_pending_notify(notify_queue, new_count, updated_summary, new_scanned_items):
+    payload = {
+        "new_count": new_count,
+        "updated_summary": updated_summary,
+        "notify_queue": notify_queue,
+        "new_scanned_items": new_scanned_items,
+    }
+    PENDING_NOTIFY_FILE.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=1),
+        encoding="utf-8",
+    )
+    print(f"[TG] 已暫存待推播資料至 {PENDING_NOTIFY_FILE}，等待 git push 完成後發送。")
+
+
+def flush_pending_notify():
+    if not PENDING_NOTIFY_FILE.exists():
+        print("[TG] 無待推播暫存檔，略過。")
+        return
+    try:
+        data = json.loads(PENDING_NOTIFY_FILE.read_text("utf-8"))
+        send_tg_notification(
+            data.get("notify_queue") or [],
+            new_count=int(data.get("new_count") or 0),
+            updated_str=str(data.get("updated_summary") or ""),
+            test_mode=False,
+            new_scanned_items=data.get("new_scanned_items") or [],
+        )
+    finally:
+        try:
+            PENDING_NOTIFY_FILE.unlink()
+        except Exception:
+            pass
+
+
 def load_previous_items():
     if not DATA_FILE.exists():
         return {}
@@ -1026,6 +1068,10 @@ def save_results(items, now, updated_summary, new_count):
 def main():
     args = set(sys.argv[1:])
 
+    if "--notify-only" in args:
+        flush_pending_notify()
+        return
+
     if "--analyze" in args:
         prev = load_previous_items()
         stats = analyze_hourly_distribution(list(prev.values()))
@@ -1050,6 +1096,7 @@ def main():
         return
 
     debug = "--debug" in args
+    no_notify = "--no-notify" in args
     force_notify = "--force-notify" in args
 
     current = crawl(debug)
@@ -1067,17 +1114,13 @@ def main():
     ) = merge_with_previous(current, prev)
     save_results(items, now, updated_summary, new_count)
 
-    if force_notify and not notify_queue:
-        send_tg_notification(
-            items[:3],
-            new_count=new_count,
-            updated_str=updated_summary,
-            test_mode=False,
-            new_scanned_items=new_scanned_items,
-        )
+    queue_to_send = items[:3] if (force_notify and not notify_queue) else notify_queue
+
+    if no_notify:
+        save_pending_notify(queue_to_send, new_count, updated_summary, new_scanned_items)
     else:
         send_tg_notification(
-            notify_queue,
+            queue_to_send,
             new_count=new_count,
             updated_str=updated_summary,
             test_mode=False,
