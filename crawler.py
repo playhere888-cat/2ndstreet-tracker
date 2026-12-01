@@ -2,11 +2,14 @@
 2nd STREET 台灣 + Eco Ring 台灣 包包 新上架 / 降價 多站點爬蟲
 功能：
   1. 2nd STREET 維持原有精準抓取與去重／推播流程
-  2. Eco Ring 掃描「降價（?tab=bargain-sale）」與「包包分類（/product-category/bag）」，並支援多頁翻頁／載入更多
-  3. 金額介於 MIN_PRICE（300 元）與 MAX_PRICE（100,000 元）之間，並強化包款與 18 大品牌精準篩選
-  4. 支援 --no-notify 與 --notify-only 分段執行，先完成 git push 再發送 Telegram 推播
-  5. 支援歷史上架時間（first_seen）24 小時熱點統計（--analyze、--rebuild-stats 與自動寫入 results.json）
+  2. Eco Ring 僅掃描「降價（sale）」與「包包分類（bag）」兩個入口；首次全掃，之後每次以最新 2 頁為主
+  3. 跨分類去重並以「已降價」優先，避免同一件包款同時出現在新上架與已降價
+  4. 精準萃取商品單品連結，避免誤抓品牌頁或全商品目錄頁
+  5. 金額介於 MIN_PRICE（300 元）與 MAX_PRICE（100,000 元）之間，並強化包款與 18 大品牌精準篩選
+  6. 支援 --no-notify 與 --notify-only 分段執行，先完成 git push 再發送 Telegram 推播
+  7. 支援歷史上架時間（first_seen）24 小時熱點統計（--analyze、--rebuild-stats 與自動寫入 results.json）
 """
+import hashlib
 import html
 import json
 import os
@@ -39,9 +42,10 @@ MAX_PAGES = 1
 
 ECORING_URLS = {
     "sale": "https://shop.eco-ring.com.tw/catalogue?tab=bargain-sale",
-    "new":  "https://shop.eco-ring.com.tw/product-category/bag",
+    "bag":  "https://shop.eco-ring.com.tw/product-category/bag",
 }
-ECORING_MAX_PAGES = 3
+ECORING_INITIAL_MAX_PAGES = 15  # 首次全掃上限（遇空頁或重複頁會提前停止）
+ECORING_STEADY_MAX_PAGES = 2    # 已有基準後，每次只掃最新 2 頁
 
 SEL_ITEM = "a[href*='/SalePage/']"
 ID_REGEX = r"/SalePage/(?:Index/)?(\d+)"
@@ -53,7 +57,7 @@ BAG_ONLY = True
 BAG_WORDS = (
     "包", "袋", "BAG", "TOTE", "POUCH", "BACKPACK", "CROSSBODY", "SHOULDER",
     "HAND", "CLUTCH", "BOSTON", "HOBO", "BUCKET", "MINI", "VANITY",
-    "斜背包", "手提包", "側背包", "托特包", "水桶包", "後背包", "肩背包", "腰包", "戴妃包", "零錢包除外包款"
+    "斜背包", "手提包", "側背包", "托特包", "水桶包", "後背包", "肩背包", "腰包", "戴妃包"
 )
 NOT_BAG_WORDS = (
     "錢包", "皮夾", "長夾", "短夾", "中夾", "零錢包", "卡夾", "卡包", "名片夾", "鑰匙圈", "鑰匙包",
@@ -253,12 +257,44 @@ JS_CARDS = r"""
 JS_ECORING_CARDS = r"""
 () => {
   const out = [];
-  const seen = new Set();
+  const seenCardKey = new Set();
+
+  const isNonProductHref = (h) => {
+    if (!h) return true;
+    const lower = h.toLowerCase();
+    return (
+      lower === "/" ||
+      lower.includes("/brand/") ||
+      lower.includes("/catalogue") ||
+      lower.includes("/product-category/") ||
+      lower.includes("/wishlist") ||
+      lower.includes("/cart") ||
+      lower.includes("/profile") ||
+      lower.includes("google.com/maps") ||
+      lower.startsWith("#") ||
+      lower.startsWith("javascript:")
+    );
+  };
+
+  const findProductHref = (card) => {
+    if (card.tagName === "A") {
+      const h = card.getAttribute("href") || "";
+      if (!isNonProductHref(h)) return h;
+    }
+    const links = Array.from(card.querySelectorAll("a[href]"));
+    const preferred = links.find((a) => {
+      const h = a.getAttribute("href") || "";
+      return !isNonProductHref(h) && /\/(?:product|item|shop|luxr)\//i.test(h);
+    });
+    if (preferred) return preferred.getAttribute("href") || "";
+    const fallback = links.find((a) => !isNonProductHref(a.getAttribute("href") || ""));
+    return fallback ? (fallback.getAttribute("href") || "") : "";
+  };
 
   const candidates = Array.from(document.querySelectorAll("a[href], article, li, div")).filter((el) => {
     if (el.closest("header, nav, footer")) return false;
     const txt = (el.innerText || "").trim();
-    if (!txt || txt.length < 6 || txt.length > 550) return false;
+    if (!txt || txt.length < 6 || txt.length > 500) return false;
     const hasPrice = /(?:NT\$|\$|TWD)\s*[\d,]+|\b\d{1,3}(?:,\d{3})+\b/i.test(txt);
     if (!hasPrice) return false;
     const imgs = Array.from(el.querySelectorAll("img")).filter(
@@ -269,10 +305,10 @@ JS_ECORING_CARDS = r"""
 
   for (const el of candidates) {
     let card = el;
-    for (let i = 0; i < 4 && card && card.parentElement; i++) {
+    for (let i = 0; i < 3 && card && card.parentElement; i++) {
       const pTxt = (card.parentElement.innerText || "").trim();
       const priceMatches = pTxt.match(/(?:NT\$|\$|TWD)\s*[\d,]+|\b\d{1,3}(?:,\d{3})+\b/gi) || [];
-      if (priceMatches.length <= 2 && pTxt.length <= 550) {
+      if (priceMatches.length === 1 && pTxt.length <= 500) {
         card = card.parentElement;
       } else {
         break;
@@ -280,7 +316,7 @@ JS_ECORING_CARDS = r"""
     }
 
     const txt = (card.innerText || "").trim();
-    if (!txt || txt.length > 550) continue;
+    if (!txt || txt.length > 500) continue;
 
     const imgs = Array.from(card.querySelectorAll("img")).filter(
       (i) => !/logo|icon|badge|banner|svg|line/i.test((i.src || "") + (i.alt || "") + (i.className || ""))
@@ -290,12 +326,10 @@ JS_ECORING_CARDS = r"""
       ? (img.currentSrc || img.src || img.getAttribute("data-src") || img.getAttribute("data-lazy-src") || "")
       : "";
 
-    const linkEl = card.querySelector("a[href*='/product'], a[href*='/item'], a[href*='/shop'], a[href*='/luxr/']") || card.querySelector("a[href]");
-    const href = linkEl ? (linkEl.getAttribute("href") || "") : "";
-
-    const key = `${href}|${imgSrc}|${txt.slice(0, 80)}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
+    const href = findProductHref(card);
+    const key = `${href}|${txt.slice(0, 90)}`;
+    if (seenCardKey.has(key)) continue;
+    seenCardKey.add(key);
 
     const strikeTexts = Array.from(card.querySelectorAll("del, s, strike, [class*='line-through' i], [style*='line-through' i]"))
       .map((sEl) => (sEl.innerText || "").trim())
@@ -473,11 +507,14 @@ def _filter_and_add_items(target_items, raw_list, source, category):
     print(f"[{src_key}/{category}] 原始 {total} 件 -> 篩選後（NT${MIN_PRICE:,}~NT${MAX_PRICE:,}） {len(got)} 件")
     for it in got:
         if it["id"] in target_items:
-            target_items[it["id"]]["tags"].add(category)
+            existing = target_items[it["id"]]
+            existing["tags"].add(category)
+            if it.get("url") and not re.search(r"/(?:catalogue|product-category)(?:[/?#]|$)", it["url"], flags=re.I):
+                existing["url"] = it["url"]
             if it["orig_price"]:
-                target_items[it["id"]].update(price=it["price"], orig_price=it["orig_price"])
-            if it.get("img") and not target_items[it["id"]].get("img"):
-                target_items[it["id"]]["img"] = it["img"]
+                existing.update(price=it["price"], orig_price=it["orig_price"])
+            if it.get("img") and not existing.get("img"):
+                existing["img"] = it["img"]
         else:
             it["tags"] = {category}
             target_items[it["id"]] = it
@@ -524,10 +561,16 @@ def extract_2ndstreet_items(page, category, api_price_map=None):
     return list(out.values())
 
 
+def _eco_stable_key(name, price):
+    norm_name = re.sub(r"\s+", "", str(name or "").strip().lower())
+    raw_key = f"{norm_name}|{int(price)}"
+    return hashlib.md5(raw_key.encode("utf-8")).hexdigest()[:12]
+
+
 def extract_ecoring_items(page, fallback_url):
     out = {}
     for raw in page.evaluate(JS_ECORING_CARDS):
-        href = str(raw.get("href") or "")
+        href = str(raw.get("href") or "").strip()
         info = parse_card(raw)
         if not info:
             continue
@@ -540,33 +583,32 @@ def extract_ecoring_items(page, fallback_url):
         url_clean = clean_url(urljoin(ECORING_BASE, href)) if href else fallback_url
         img_clean = clean_url(urljoin(ECORING_BASE, raw.get("img") or "")) if raw.get("img") else ""
 
-        id_match = re.search(r"(\d{6,})", url_clean) or re.search(r"\b(\d{6,8})\b", raw.get("text") or "")
-        pid = id_match.group(1) if id_match else str(abs(hash(f"{name}_{price}_{img_clean}")) % 10**9)
-
-        out[pid] = {
-            "sold": bool(raw.get("sold")) or bool(SOLD_RE.search(raw.get("text") or "")),
-            "id": pid,
-            "name": name,
-            "price": int(price),
-            "orig_price": info.get("orig_price"),
-            "url": url_clean,
-            "img": img_clean,
-        }
+        pid = _eco_stable_key(name, int(price))
+        if pid not in out:
+            out[pid] = {
+                "sold": bool(raw.get("sold")) or bool(SOLD_RE.search(raw.get("text") or "")),
+                "id": pid,
+                "name": name,
+                "price": int(price),
+                "orig_price": info.get("orig_price"),
+                "url": url_clean,
+                "img": img_clean,
+            }
     return list(out.values())
 
 
 def _scroll_simple(page):
     last, still = -1, 0
     start = time.time()
-    for _ in range(35):
-        if time.time() - start > 90:
+    for _ in range(18):
+        if time.time() - start > 35:
             break
-        page.mouse.wheel(0, 4200)
-        time.sleep(0.9)
+        page.mouse.wheel(0, 4500)
+        time.sleep(0.7)
         n = page.locator("a[href], img").count()
         if n == last:
             still += 1
-            if still >= 3:
+            if still >= 2:
                 break
         else:
             still = 0
@@ -574,20 +616,25 @@ def _scroll_simple(page):
 
 
 def _try_click_ecoring_more(page):
-    """嘗試點擊 Eco Ring 頁面上可能的『載入更多』或『下一頁』按鈕"""
     try:
         btn = page.locator("button:has-text('下一頁'), a:has-text('下一頁'), button:has-text('載入更多'), button:has-text('看更多')").first
-        if btn.is_visible(timeout=1500):
+        if btn.is_visible(timeout=1000):
             btn.click()
-            page.wait_for_timeout(2000)
+            page.wait_for_timeout(1500)
             return True
     except Exception:
         pass
     return False
 
 
-def crawl(debug=False):
+def _has_eco_baseline(prev_items):
+    return any(_normalize_source_key(v.get("source")) == "eco" for v in (prev_items or {}).values())
+
+
+def crawl(debug=False, eco_initial_full_scan=True):
     items = {}
+    eco_max_pages = ECORING_INITIAL_MAX_PAGES if eco_initial_full_scan else ECORING_STEADY_MAX_PAGES
+
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         ctx = browser.new_context(
@@ -625,26 +672,34 @@ def crawl(debug=False):
                     time.sleep(1.2)
 
         if ENABLE_ECORING:
+            mode_label = "首次全掃" if eco_initial_full_scan else f"最新 {eco_max_pages} 頁"
+            print(f"[eco] 模式：{mode_label}（上限 {eco_max_pages} 頁），僅掃描 sale 與 bag 入口。")
             for cat, url in ECORING_URLS.items():
                 try:
                     base_u = clean_url(url)
                     collected_raw = []
-                    for pg in range(1, ECORING_MAX_PAGES + 1):
+                    seen_page_signatures = set()
+                    for pg in range(1, eco_max_pages + 1):
                         sep = "&" if "?" in base_u else "?"
                         target_u = base_u if pg == 1 else f"{base_u}{sep}page={pg}"
                         print(f"[eco/{cat}/p{pg}] 開始抓取 Eco Ring：{target_u}")
-                        page.goto(target_u, wait_until="networkidle", timeout=60000)
-                        page.wait_for_timeout(2000)
+                        page.goto(target_u, wait_until="domcontentloaded", timeout=60000)
+                        page.wait_for_timeout(1800)
                         _scroll_simple(page)
                         page_items = extract_ecoring_items(page, fallback_url=target_u)
-                        if not page_items and pg > 1:
+                        sig = tuple(sorted(i["id"] for i in page_items))
+                        if pg > 1 and (not page_items or sig in seen_page_signatures):
+                            print(f"[eco/{cat}/p{pg}] 無更多新分頁商品，停止翻頁。")
                             break
+                        seen_page_signatures.add(sig)
                         collected_raw.extend(page_items)
                         if pg == 1:
-                            while _try_click_ecoring_more(page):
+                            for _ in range(2):
+                                if not _try_click_ecoring_more(page):
+                                    break
                                 _scroll_simple(page)
                                 collected_raw.extend(extract_ecoring_items(page, fallback_url=target_u))
-                        time.sleep(1.0)
+                        time.sleep(0.6)
 
                     got_eco = _filter_and_add_items(items, collected_raw, source="eco", category=cat)
                     print(f"[eco/{cat}] 抓取完成，成功取得 {len(got_eco)} 筆有效包款。")
@@ -972,14 +1027,14 @@ def merge_with_previous(current, prev):
         it["source"] = src_key
         it["source_label"] = "ECO" if src_key == "eco" else "2ND STREET"
 
-        has_new_tag = "new" in it["tags"]
+        has_new_tag = "new" in it["tags"] or "bag" in it["tags"]
         is_sale_cat = "sale" in it["tags"] or "bargain-sale" in it["tags"]
         has_orig_drop = bool(it["orig_price"] and it["orig_price"] > it["price"])
 
         if old is None:
             it["first_seen"] = now if has_prev else "1970-01-01 00:00:00"
-            it["price_dropped"] = (is_sale_cat or has_orig_drop) and not has_new_tag
-            it["is_new"] = has_new_tag or (has_prev and not it["price_dropped"])
+            it["price_dropped"] = is_sale_cat or has_orig_drop
+            it["is_new"] = has_new_tag and not it["price_dropped"]
             it["price_history"] = [{"t": now, "p": it["price"]}]
             it["is_fresh_scan"] = True
 
@@ -1018,7 +1073,7 @@ def merge_with_previous(current, prev):
             age = now_dt - fs_dt
             is_hist_drop = it["price"] < old["price"]
 
-            it["price_dropped"] = is_sale_cat or has_orig_drop or is_hist_drop
+            it["price_dropped"] = is_sale_cat or has_orig_drop or is_hist_drop or bool(old.get("price_dropped"))
             it["is_new"] = (age.days < NEW_DAYS or has_new_tag) and not it["price_dropped"]
             it["is_fresh_scan"] = False
 
@@ -1170,11 +1225,13 @@ def main():
     no_notify = "--no-notify" in args
     force_notify = "--force-notify" in args
 
-    current = crawl(debug)
+    prev = load_previous_items()
+    eco_initial_full_scan = not _has_eco_baseline(prev)
+
+    current = crawl(debug, eco_initial_full_scan=eco_initial_full_scan)
     if not current:
         sys.exit("一筆都沒抓到。")
 
-    prev = load_previous_items()
     (
         items,
         now,
