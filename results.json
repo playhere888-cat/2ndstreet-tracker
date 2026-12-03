@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02 19:45:30",
- "new_count": 1,
- "updated_summary": "2026-12-02 19:45:30（新掃入 +1）",
+ "updated": "2026-12-03 09:56:29",
+ "new_count": 0,
+ "updated_summary": "2026-12-03 09:56:29（新掃入 +0）",
  "sources": [
   "2ndstreet",
   "eco"
  ],
  "hourly_stats": {
-  "total_analyzed": 326,
+  "total_analyzed": 317,
   "hourly_counts": {
    "0": 0,
    "1": 0,
@@ -19,16 +19,16 @@
    "7": 0,
    "8": 0,
    "9": 0,
-   "10": 130,
+   "10": 129,
    "11": 13,
-   "12": 8,
+   "12": 6,
    "13": 7,
    "14": 2,
    "15": 1,
    "16": 3,
-   "17": 66,
+   "17": 65,
    "18": 0,
-   "19": 96,
+   "19": 91,
    "20": 0,
    "21": 0,
    "22": 0,
@@ -41,39 +41,6 @@
   ]
  },
  "items": [
-  {
-   "sold": false,
-   "id": "2nd_12358325",
-   "name": "【忠孝敦化收購專門店】LOEWE/托特包//261111",
-   "price": 15000,
-   "orig_price": null,
-   "url": "https://store.2ndstreet.com.tw/SalePage/Index/12358325",
-   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12358325/0/639317989683270000?v=1",
-   "source": "2ndstreet",
-   "source_label": "2ND STREET",
-   "category": "new",
-   "tags": [
-    "new"
-   ],
-   "first_seen": "2026-12-02 19:45:30",
-   "price_dropped": false,
-   "is_new": true,
-   "price_history": [
-    {
-     "t": "2026-12-02 19:45:30",
-     "p": 15000
-    }
-   ],
-   "is_fresh_scan": true,
-   "brand": "LOEWE",
-   "title": "【忠孝敦化收購專門店】LOEWE/托特包//261111",
-   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12358325/0/639317989683270000?v=1",
-   "is_price_drop": false,
-   "notified_state": {
-    "status": "new",
-    "price": 15000
-   }
-  },
   {
    "sold": false,
    "id": "2nd_12358327",
@@ -138,6 +105,39 @@
    "notified_state": {
     "status": "new",
     "price": 25000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_12358325",
+   "name": "【忠孝敦化收購專門店】LOEWE/托特包//261111",
+   "price": 15000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/12358325",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12358325/0/639317989683270000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "new",
+   "tags": [
+    "new"
+   ],
+   "first_seen": "2026-12-02 19:45:30",
+   "price_history": [
+    {
+     "t": "2026-12-02 19:45:30",
+     "p": 15000
+    }
+   ],
+   "price_dropped": false,
+   "is_new": true,
+   "is_fresh_scan": false,
+   "brand": "LOEWE",
+   "title": "【忠孝敦化收購專門店】LOEWE/托特包//261111",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12358325/0/639317989683270000?v=1",
+   "is_price_drop": false,
+   "notified_state": {
+    "status": "new",
+    "price": 15000
    }
   },
   {
@@ -2221,39 +2221,6 @@
   },
   {
    "sold": false,
-   "id": "2nd_12357738",
-   "name": "【台中中友百貨店】CHANEL/側背包//17493821",
-   "price": 90000,
-   "orig_price": null,
-   "url": "https://store.2ndstreet.com.tw/SalePage/Index/12357738",
-   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12357738/0/639317989618330000?v=1",
-   "source": "2ndstreet",
-   "source_label": "2ND STREET",
-   "category": "new",
-   "tags": [
-    "new"
-   ],
-   "first_seen": "2026-12-02 17:25:58",
-   "price_history": [
-    {
-     "t": "2026-12-02 17:25:58",
-     "p": 90000
-    }
-   ],
-   "price_dropped": false,
-   "is_new": true,
-   "is_fresh_scan": false,
-   "brand": "CHANEL",
-   "title": "【台中中友百貨店】CHANEL/側背包//17493821",
-   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12357738/0/639317989618330000?v=1",
-   "is_price_drop": false,
-   "notified_state": {
-    "status": "new",
-    "price": 90000
-   }
-  },
-  {
-   "sold": false,
    "id": "2nd_12355639",
    "name": "【忠孝敦南店】LOUIS VUITTON/手提包//",
    "price": 22000,
@@ -2815,39 +2782,6 @@
   },
   {
    "sold": false,
-   "id": "2nd_12355547",
-   "name": "【誠品生活新店店】BURBERRY/手拿包//",
-   "price": 15000,
-   "orig_price": null,
-   "url": "https://store.2ndstreet.com.tw/SalePage/Index/12355547",
-   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12355547/0/639317141036630000?v=1",
-   "source": "2ndstreet",
-   "source_label": "2ND STREET",
-   "category": "new",
-   "tags": [
-    "new"
-   ],
-   "first_seen": "2026-12-01 19:01:40",
-   "price_history": [
-    {
-     "t": "2026-12-01 19:01:40",
-     "p": 15000
-    }
-   ],
-   "price_dropped": false,
-   "is_new": true,
-   "is_fresh_scan": false,
-   "brand": "BURBERRY",
-   "title": "【誠品生活新店店】BURBERRY/手拿包//",
-   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12355547/0/639317141036630000?v=1",
-   "is_price_drop": false,
-   "notified_state": {
-    "status": "new",
-    "price": 15000
-   }
-  },
-  {
-   "sold": false,
    "id": "2nd_12355538",
    "name": "【台北車站館前店】BURBERRY/側背包//3741003",
    "price": 4500,
@@ -3108,39 +3042,6 @@
    "notified_state": {
     "status": "new",
     "price": 40000
-   }
-  },
-  {
-   "sold": false,
-   "id": "2nd_12355498",
-   "name": "【高雄大立店】BOTTEGA VENETA/側背包//132380 V0013 1000",
-   "price": 12000,
-   "orig_price": null,
-   "url": "https://store.2ndstreet.com.tw/SalePage/Index/12355498",
-   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12355498/0/639317140942570000?v=1",
-   "source": "2ndstreet",
-   "source_label": "2ND STREET",
-   "category": "new",
-   "tags": [
-    "new"
-   ],
-   "first_seen": "2026-12-01 19:01:40",
-   "price_history": [
-    {
-     "t": "2026-12-01 19:01:40",
-     "p": 12000
-    }
-   ],
-   "price_dropped": false,
-   "is_new": true,
-   "is_fresh_scan": false,
-   "brand": "BOTTEGA VENETA",
-   "title": "【高雄大立店】BOTTEGA VENETA/側背包//132380 V0013 1000",
-   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12355498/0/639317140942570000?v=1",
-   "is_price_drop": false,
-   "notified_state": {
-    "status": "new",
-    "price": 12000
    }
   },
   {
@@ -7303,39 +7204,6 @@
   },
   {
    "sold": false,
-   "id": "2nd_11990741",
-   "name": "【台中廣三SOGO店】GUCCI/手拿包//",
-   "price": 9600,
-   "orig_price": null,
-   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11990741",
-   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11990741/0/639281465210200000?v=1",
-   "source": "2ndstreet",
-   "source_label": "2ND STREET",
-   "category": "sale",
-   "tags": [
-    "sale"
-   ],
-   "first_seen": "2026-11-30 10:15:32",
-   "price_history": [
-    {
-     "t": "2026-11-30 10:15:32",
-     "p": 9600
-    }
-   ],
-   "price_dropped": true,
-   "is_new": false,
-   "is_fresh_scan": false,
-   "brand": "GUCCI",
-   "title": "【台中廣三SOGO店】GUCCI/手拿包//",
-   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11990741/0/639281465210200000?v=1",
-   "is_price_drop": true,
-   "notified_state": {
-    "status": "drop",
-    "price": 9600
-   }
-  },
-  {
-   "sold": false,
    "id": "2nd_11984432",
    "name": "【南港店】GUCCI/側背包//189871 213043",
    "price": 5600,
@@ -10651,171 +10519,6 @@
    "notified_state": {
     "status": "drop",
     "price": 7118
-   }
-  },
-  {
-   "sold": false,
-   "id": "2nd_11877443",
-   "name": "【南港店】Chloe/側背包//04135765-9",
-   "price": 5500,
-   "orig_price": null,
-   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11877443",
-   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11877443/0/639298183494070000?v=1",
-   "source": "2ndstreet",
-   "source_label": "2ND STREET",
-   "category": "sale",
-   "tags": [
-    "sale"
-   ],
-   "first_seen": "2026-12-01 19:01:40",
-   "price_history": [
-    {
-     "t": "2026-12-01 19:01:40",
-     "p": 5500
-    }
-   ],
-   "price_dropped": false,
-   "is_new": true,
-   "is_fresh_scan": false,
-   "brand": "CHLOE",
-   "title": "【南港店】Chloe/側背包//04135765-9",
-   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11877443/0/639298183494070000?v=1",
-   "is_price_drop": false,
-   "notified_state": {
-    "status": "new",
-    "price": 5500
-   }
-  },
-  {
-   "sold": false,
-   "id": "2nd_11877435",
-   "name": "【南港店】GUCCI/側背包//443497 520981",
-   "price": 30000,
-   "orig_price": null,
-   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11877435",
-   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11877435/0/639298183518900000?v=1",
-   "source": "2ndstreet",
-   "source_label": "2ND STREET",
-   "category": "sale",
-   "tags": [
-    "sale"
-   ],
-   "first_seen": "2026-12-01 19:01:40",
-   "price_history": [
-    {
-     "t": "2026-12-01 19:01:40",
-     "p": 30000
-    }
-   ],
-   "price_dropped": false,
-   "is_new": true,
-   "is_fresh_scan": false,
-   "brand": "GUCCI",
-   "title": "【南港店】GUCCI/側背包//443497 520981",
-   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11877435/0/639298183518900000?v=1",
-   "is_price_drop": false,
-   "notified_state": {
-    "status": "new",
-    "price": 30000
-   }
-  },
-  {
-   "sold": false,
-   "id": "2nd_11876966",
-   "name": "【誠品生活板橋店】GUCCI/腰包//b035739143",
-   "price": 14500,
-   "orig_price": null,
-   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11876966",
-   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876966/0/639294477395930000?v=1",
-   "source": "2ndstreet",
-   "source_label": "2ND STREET",
-   "category": "sale",
-   "tags": [
-    "sale"
-   ],
-   "first_seen": "2026-12-01 19:01:40",
-   "price_history": [
-    {
-     "t": "2026-12-01 19:01:40",
-     "p": 14500
-    }
-   ],
-   "price_dropped": false,
-   "is_new": true,
-   "is_fresh_scan": false,
-   "brand": "GUCCI",
-   "title": "【誠品生活板橋店】GUCCI/腰包//b035739143",
-   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876966/0/639294477395930000?v=1",
-   "is_price_drop": false,
-   "notified_state": {
-    "status": "new",
-    "price": 14500
-   }
-  },
-  {
-   "sold": false,
-   "id": "2nd_11876816",
-   "name": "【美麗華店】PRADA/包//7/G",
-   "price": 10000,
-   "orig_price": null,
-   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11876816",
-   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876816/0/639298184346000000?v=1",
-   "source": "2ndstreet",
-   "source_label": "2ND STREET",
-   "category": "sale",
-   "tags": [
-    "sale"
-   ],
-   "first_seen": "2026-12-02 12:08:16",
-   "price_history": [
-    {
-     "t": "2026-12-02 12:08:16",
-     "p": 10000
-    }
-   ],
-   "price_dropped": false,
-   "is_new": true,
-   "is_fresh_scan": false,
-   "brand": "PRADA",
-   "title": "【美麗華店】PRADA/包//7/G",
-   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876816/0/639298184346000000?v=1",
-   "is_price_drop": false,
-   "notified_state": {
-    "status": "new",
-    "price": 10000
-   }
-  },
-  {
-   "sold": false,
-   "id": "2nd_11876700",
-   "name": "【美麗華店】LOEWE/側背包//061607",
-   "price": 16000,
-   "orig_price": null,
-   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11876700",
-   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876700/0/639316216130400000?v=1",
-   "source": "2ndstreet",
-   "source_label": "2ND STREET",
-   "category": "sale",
-   "tags": [
-    "sale"
-   ],
-   "first_seen": "2026-12-02 12:08:16",
-   "price_history": [
-    {
-     "t": "2026-12-02 12:08:16",
-     "p": 16000
-    }
-   ],
-   "price_dropped": false,
-   "is_new": true,
-   "is_fresh_scan": false,
-   "brand": "LOEWE",
-   "title": "【美麗華店】LOEWE/側背包//061607",
-   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876700/0/639316216130400000?v=1",
-   "is_price_drop": false,
-   "notified_state": {
-    "status": "new",
-    "price": 16000
    }
   },
   {
