@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-04 17:00:50",
+ "updated": "2026-12-04 18:05:57",
  "new_count": 0,
- "updated_summary": "2026-12-04 17:00:50（新掃入 +0）",
+ "updated_summary": "2026-12-04 18:05:57（新掃入 +0）",
  "sources": [
   "2ndstreet",
   "eco"
@@ -14705,8 +14705,8 @@
    "sold": false,
    "id": "2nd_11877819",
    "name": "【高雄夢時代店】CHANEL/側背包//30480703",
-   "price": 70972,
-   "orig_price": 88715,
+   "price": 72000,
+   "orig_price": null,
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11877819",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11877819/0/639319531404570000?v=1",
    "source": "2ndstreet",
@@ -14728,6 +14728,10 @@
     {
      "t": "2026-12-04 17:00:50",
      "p": 70972
+    },
+    {
+     "t": "2026-12-04 18:05:57",
+     "p": 72000
     }
    ],
    "price_dropped": true,
@@ -14746,8 +14750,8 @@
    "sold": false,
    "id": "2nd_11877443",
    "name": "【南港店】Chloe/側背包//04135765-9",
-   "price": 5422,
-   "orig_price": 6900,
+   "price": 5500,
+   "orig_price": null,
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11877443",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11877443/0/639298183494070000?v=1",
    "source": "2ndstreet",
@@ -14769,6 +14773,10 @@
     {
      "t": "2026-12-04 17:00:50",
      "p": 5422
+    },
+    {
+     "t": "2026-12-04 18:05:57",
+     "p": 5500
     }
    ],
    "price_dropped": true,
@@ -14787,8 +14795,8 @@
    "sold": false,
    "id": "2nd_11877435",
    "name": "【南港店】GUCCI/側背包//443497 520981",
-   "price": 29572,
-   "orig_price": 37458,
+   "price": 30000,
+   "orig_price": null,
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11877435",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11877435/0/639298183518900000?v=1",
    "source": "2ndstreet",
@@ -14810,6 +14818,10 @@
     {
      "t": "2026-12-04 17:00:50",
      "p": 29572
+    },
+    {
+     "t": "2026-12-04 18:05:57",
+     "p": 30000
     }
    ],
    "price_dropped": true,
@@ -14828,8 +14840,8 @@
    "sold": false,
    "id": "2nd_11876966",
    "name": "【誠品生活板橋店】GUCCI/腰包//b035739143",
-   "price": 14293,
-   "orig_price": 17743,
+   "price": 14500,
+   "orig_price": null,
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11876966",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876966/0/639294477395930000?v=1",
    "source": "2ndstreet",
@@ -14851,6 +14863,10 @@
     {
      "t": "2026-12-04 17:00:50",
      "p": 14293
+    },
+    {
+     "t": "2026-12-04 18:05:57",
+     "p": 14500
     }
    ],
    "price_dropped": true,
@@ -14869,8 +14885,8 @@
    "sold": false,
    "id": "2nd_11876816",
    "name": "【美麗華店】PRADA/包//7/G",
-   "price": 9857,
-   "orig_price": 13800,
+   "price": 10000,
+   "orig_price": null,
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11876816",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876816/0/639298184346000000?v=1",
    "source": "2ndstreet",
@@ -14892,6 +14908,10 @@
     {
      "t": "2026-12-04 17:00:50",
      "p": 9857
+    },
+    {
+     "t": "2026-12-04 18:05:57",
+     "p": 10000
     }
    ],
    "price_dropped": true,
@@ -14910,8 +14930,8 @@
    "sold": false,
    "id": "2nd_11876700",
    "name": "【美麗華店】LOEWE/側背包//061607",
-   "price": 15772,
-   "orig_price": 19714,
+   "price": 16000,
+   "orig_price": null,
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11876700",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876700/0/639316216130400000?v=1",
    "source": "2ndstreet",
@@ -14933,6 +14953,10 @@
     {
      "t": "2026-12-04 17:00:50",
      "p": 15772
+    },
+    {
+     "t": "2026-12-04 18:05:57",
+     "p": 16000
     }
    ],
    "price_dropped": true,
@@ -14951,8 +14975,8 @@
    "sold": false,
    "id": "2nd_11876542",
    "name": "【宜蘭店】LOUIS VUITTON/側背包//m48949",
-   "price": 17349,
-   "orig_price": 21686,
+   "price": 17600,
+   "orig_price": null,
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11876542",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876542/0/639318773255500000?v=1",
    "source": "2ndstreet",
@@ -14974,6 +14998,10 @@
     {
      "t": "2026-12-04 17:00:50",
      "p": 17349
+    },
+    {
+     "t": "2026-12-04 18:05:57",
+     "p": 17600
     }
    ],
    "price_dropped": true,
@@ -14992,8 +15020,8 @@
    "sold": false,
    "id": "2nd_11876537",
    "name": "【宜蘭店】LOUIS VUITTON/側背包//m47270",
-   "price": 9463,
-   "orig_price": 11829,
+   "price": 9600,
+   "orig_price": null,
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11876537",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876537/0/639318773254100000?v=1",
    "source": "2ndstreet",
@@ -15015,6 +15043,10 @@
     {
      "t": "2026-12-04 17:00:50",
      "p": 9463
+    },
+    {
+     "t": "2026-12-04 18:05:57",
+     "p": 9600
     }
    ],
    "price_dropped": true,
@@ -15033,8 +15065,8 @@
    "sold": false,
    "id": "2nd_11876367",
    "name": "【基隆店】LOUIS VUITTON/手提包//m40145",
-   "price": 15772,
-   "orig_price": 19714,
+   "price": 16000,
+   "orig_price": null,
    "url": "https://store.2ndstreet.com.tw/SalePage/Index/11876367",
    "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11876367/0/639281473871270000?v=1",
    "source": "2ndstreet",
@@ -15056,6 +15088,10 @@
     {
      "t": "2026-12-04 17:00:50",
      "p": 15772
+    },
+    {
+     "t": "2026-12-04 18:05:57",
+     "p": 16000
     }
    ],
    "price_dropped": true,
