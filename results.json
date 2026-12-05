@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-05 17:24:04",
+ "updated": "2026-12-05 18:26:27",
  "new_count": 0,
- "updated_summary": "2026-12-05 17:24:04（新掃入 +0）",
+ "updated_summary": "2026-12-05 18:26:27（新掃入 +0）",
  "sources": [
   "2ndstreet",
   "eco"
  ],
  "hourly_stats": {
-  "total_analyzed": 440,
+  "total_analyzed": 439,
   "hourly_counts": {
    "0": 0,
    "1": 0,
@@ -26,7 +26,7 @@
    "14": 47,
    "15": 80,
    "16": 3,
-   "17": 101,
+   "17": 100,
    "18": 0,
    "19": 0,
    "20": 0,
@@ -5389,39 +5389,6 @@
   },
   {
    "sold": false,
-   "id": "2nd_12358327",
-   "name": "【忠孝敦化收購專門店】Chloe/托特包//01-12-62-65-",
-   "price": 12000,
-   "orig_price": null,
-   "url": "https://store.2ndstreet.com.tw/SalePage/Index/12358327",
-   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12358327/0/639317989680030000?v=1",
-   "source": "2ndstreet",
-   "source_label": "2ND STREET",
-   "category": "new",
-   "tags": [
-    "new"
-   ],
-   "first_seen": "2026-12-02 17:25:58",
-   "price_history": [
-    {
-     "t": "2026-12-02 17:25:58",
-     "p": 12000
-    }
-   ],
-   "price_dropped": false,
-   "is_new": true,
-   "is_fresh_scan": false,
-   "brand": "CHLOE",
-   "title": "【忠孝敦化收購專門店】Chloe/托特包//01-12-62-65-",
-   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/12358327/0/639317989680030000?v=1",
-   "is_price_drop": false,
-   "notified_state": {
-    "status": "new",
-    "price": 12000
-   }
-  },
-  {
-   "sold": false,
    "id": "2nd_12358326",
    "name": "【忠孝敦化收購專門店】LOUIS VUITTON/托特包//0089",
    "price": 25000,
@@ -5442,7 +5409,7 @@
     }
    ],
    "price_dropped": false,
-   "is_new": true,
+   "is_new": false,
    "is_fresh_scan": false,
    "brand": "LOUIS VUITTON",
    "title": "【忠孝敦化收購專門店】LOUIS VUITTON/托特包//0089",
@@ -5475,7 +5442,7 @@
     }
    ],
    "price_dropped": false,
-   "is_new": true,
+   "is_new": false,
    "is_fresh_scan": false,
    "brand": "BURBERRY",
    "title": "【忠孝敦化收購專門店】BURBERRY/側背包//",
@@ -5508,7 +5475,7 @@
     }
    ],
    "price_dropped": false,
-   "is_new": true,
+   "is_new": false,
    "is_fresh_scan": false,
    "brand": "CHLOE",
    "title": "【微風南京店】Chloe/側背包//",
@@ -5541,7 +5508,7 @@
     }
    ],
    "price_dropped": false,
-   "is_new": true,
+   "is_new": false,
    "is_fresh_scan": false,
    "brand": "LOUIS VUITTON",
    "title": "【桃園統領店】LOUIS VUITTON/托特包//",
@@ -5574,7 +5541,7 @@
     }
    ],
    "price_dropped": false,
-   "is_new": true,
+   "is_new": false,
    "is_fresh_scan": false,
    "brand": "SAINT LAURENT",
    "title": "【桃園統領店】SAINT LAURENT/側背包//",
@@ -5607,7 +5574,7 @@
     }
    ],
    "price_dropped": false,
-   "is_new": true,
+   "is_new": false,
    "is_fresh_scan": false,
    "brand": "CELINE",
    "title": "【微風南山店】CELINE/托特包//S-AT-1111",
@@ -5640,7 +5607,7 @@
     }
    ],
    "price_dropped": false,
-   "is_new": true,
+   "is_new": false,
    "is_fresh_scan": false,
    "brand": "GUCCI",
    "title": "【汐止遠雄店】GUCCI/後背包//387071",
@@ -5673,7 +5640,7 @@
     }
    ],
    "price_dropped": false,
-   "is_new": true,
+   "is_new": false,
    "is_fresh_scan": false,
    "brand": "SAINT LAURENT",
    "title": "【汐止遠雄店】SAINT LAURENT/側背包//377828",
@@ -5706,7 +5673,7 @@
     }
    ],
    "price_dropped": false,
-   "is_new": true,
+   "is_new": false,
    "is_fresh_scan": false,
    "brand": "GUCCI",
    "title": "【信義市府店】GUCCI/手提包//257063",
@@ -5739,7 +5706,7 @@
     }
    ],
    "price_dropped": false,
-   "is_new": true,
+   "is_new": false,
    "is_fresh_scan": false,
    "brand": "BURBERRY",
    "title": "【桃園統領店】BURBERRY BLUE LABEL/手提包//ZA411-910-16",
@@ -5772,7 +5739,7 @@
     }
    ],
    "price_dropped": false,
-   "is_new": true,
+   "is_new": false,
    "is_fresh_scan": false,
    "brand": "BALENCIAGA",
    "title": "【微風南山店】BALENCIAGA/托特包//742941.1000.N.493075",
@@ -5805,7 +5772,7 @@
     }
    ],
    "price_dropped": false,
-   "is_new": true,
+   "is_new": false,
    "is_fresh_scan": false,
    "brand": "LOEWE",
    "title": "【誠品生活武昌店】LOEWE/側背包//",
@@ -5838,7 +5805,7 @@
     }
    ],
    "price_dropped": false,
-   "is_new": true,
+   "is_new": false,
    "is_fresh_scan": false,
    "brand": "FENDI",
    "title": "【桃園統領店】FENDI/側背包//09052881",
@@ -5871,7 +5838,7 @@
     }
    ],
    "price_dropped": false,
-   "is_new": true,
+   "is_new": false,
    "is_fresh_scan": false,
    "brand": "BOTTEGA VENETA",
    "title": "【桃園統領店】BOTTEGA VENETA/側背包//B07974808H",
@@ -5904,7 +5871,7 @@
     }
    ],
    "price_dropped": false,
-   "is_new": true,
+   "is_new": false,
    "is_fresh_scan": false,
    "brand": "GUCCI",
    "title": "【微風南京店】GUCCI/側背包//392013",
@@ -5937,7 +5904,7 @@
     }
    ],
    "price_dropped": false,
-   "is_new": true,
+   "is_new": false,
    "is_fresh_scan": false,
    "brand": "GUCCI",
    "title": "【微風廣場店】GUCCI/托特包//308982 204991",
@@ -5970,7 +5937,7 @@
     }
    ],
    "price_dropped": false,
-   "is_new": true,
+   "is_new": false,
    "is_fresh_scan": false,
    "brand": "GUCCI",
    "title": "【微風南山店】GUCCI/托特包//674822",
@@ -6003,7 +5970,7 @@
     }
    ],
    "price_dropped": false,
-   "is_new": true,
+   "is_new": false,
    "is_fresh_scan": false,
    "brand": "CHANEL",
    "title": "【台北西門店】CHANEL/側背包//A81633",
