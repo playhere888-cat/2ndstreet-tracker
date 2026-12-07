@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-07 10:13:32",
- "new_count": 0,
- "updated_summary": "2026-12-07 10:13:32（新掃入 +0）",
+ "updated": "2026-12-07 11:31:56",
+ "new_count": 13,
+ "updated_summary": "2026-12-07 11:31:56（新掃入 +13）",
  "sources": [
   "2ndstreet",
   "eco"
  ],
  "hourly_stats": {
-  "total_analyzed": 414,
+  "total_analyzed": 427,
   "hourly_counts": {
    "0": 0,
    "1": 0,
@@ -20,7 +20,7 @@
    "8": 0,
    "9": 0,
    "10": 119,
-   "11": 1,
+   "11": 14,
    "12": 0,
    "13": 76,
    "14": 43,
@@ -41,6 +41,435 @@
   ]
  },
  "items": [
+  {
+   "sold": false,
+   "id": "2nd_11882261",
+   "name": "【微風南山店】CHANEL/手提包//",
+   "price": 36000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11882261",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11882261/0/639318773537570000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-12-07 11:31:56",
+   "price_dropped": false,
+   "is_new": true,
+   "price_history": [
+    {
+     "t": "2026-12-07 11:31:56",
+     "p": 36000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "CHANEL",
+   "title": "【微風南山店】CHANEL/手提包//",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11882261/0/639318773537570000?v=1",
+   "is_price_drop": false,
+   "notified_state": {
+    "status": "new",
+    "price": 36000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11882229",
+   "name": "【微風南山店】CHANEL/側背包//AS1749",
+   "price": 72000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11882229",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11882229/0/639318773561300000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-12-07 11:31:56",
+   "price_dropped": false,
+   "is_new": true,
+   "price_history": [
+    {
+     "t": "2026-12-07 11:31:56",
+     "p": 72000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "CHANEL",
+   "title": "【微風南山店】CHANEL/側背包//AS1749",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11882229/0/639318773561300000?v=1",
+   "is_price_drop": false,
+   "notified_state": {
+    "status": "new",
+    "price": 72000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11882104",
+   "name": "【美麗華店】Salvatore Ferragamo/公事包//FB247204",
+   "price": 6800,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11882104",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11882104/0/639281475547530000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-12-07 11:31:56",
+   "price_dropped": false,
+   "is_new": true,
+   "price_history": [
+    {
+     "t": "2026-12-07 11:31:56",
+     "p": 6800
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "SALVATORE FERRAGAMO",
+   "title": "【美麗華店】Salvatore Ferragamo/公事包//FB247204",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11882104/0/639281475547530000?v=1",
+   "is_price_drop": false,
+   "notified_state": {
+    "status": "new",
+    "price": 6800
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11882078",
+   "name": "【誠品生活武昌店】BOTTEGA VENETA/托特包//162937 V00A2 6810",
+   "price": 16000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11882078",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11882078/0/639318773397170000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-12-07 11:31:56",
+   "price_dropped": false,
+   "is_new": true,
+   "price_history": [
+    {
+     "t": "2026-12-07 11:31:56",
+     "p": 16000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "BOTTEGA VENETA",
+   "title": "【誠品生活武昌店】BOTTEGA VENETA/托特包//162937 V00A2 6810",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11882078/0/639318773397170000?v=1",
+   "is_price_drop": false,
+   "notified_state": {
+    "status": "new",
+    "price": 16000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11882036",
+   "name": "【忠孝敦南店】PRADA/手提包//",
+   "price": 8000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11882036",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11882036/0/639281474648070000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-12-07 11:31:56",
+   "price_dropped": false,
+   "is_new": true,
+   "price_history": [
+    {
+     "t": "2026-12-07 11:31:56",
+     "p": 8000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "PRADA",
+   "title": "【忠孝敦南店】PRADA/手提包//",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11882036/0/639281474648070000?v=1",
+   "is_price_drop": false,
+   "notified_state": {
+    "status": "new",
+    "price": 8000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11882006",
+   "name": "【高雄大遠百店】CHANEL/手提包//6950795",
+   "price": 22000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11882006",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11882006/0/639319531347100000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-12-07 11:31:56",
+   "price_dropped": false,
+   "is_new": true,
+   "price_history": [
+    {
+     "t": "2026-12-07 11:31:56",
+     "p": 22000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "CHANEL",
+   "title": "【高雄大遠百店】CHANEL/手提包//6950795",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11882006/0/639319531347100000?v=1",
+   "is_price_drop": false,
+   "notified_state": {
+    "status": "new",
+    "price": 22000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11882004",
+   "name": "【台南中正店】FENDI/側背包//8BM310-SFR-199-12085",
+   "price": 22700,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11882004",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11882004/0/639318773443470000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-12-07 11:31:56",
+   "price_dropped": false,
+   "is_new": true,
+   "price_history": [
+    {
+     "t": "2026-12-07 11:31:56",
+     "p": 22700
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "FENDI",
+   "title": "【台南中正店】FENDI/側背包//8BM310-SFR-199-12085",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11882004/0/639318773443470000?v=1",
+   "is_price_drop": false,
+   "notified_state": {
+    "status": "new",
+    "price": 22700
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11881991",
+   "name": "【高雄大遠百店】LOEWE/側背包//Flameco",
+   "price": 40000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11881991",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11881991/0/639319531380370000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-12-07 11:31:56",
+   "price_dropped": false,
+   "is_new": true,
+   "price_history": [
+    {
+     "t": "2026-12-07 11:31:56",
+     "p": 40000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "LOEWE",
+   "title": "【高雄大遠百店】LOEWE/側背包//Flameco",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11881991/0/639319531380370000?v=1",
+   "is_price_drop": false,
+   "notified_state": {
+    "status": "new",
+    "price": 40000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11881985",
+   "name": "【高雄大遠百店】LOEWE/側背包//",
+   "price": 28000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11881985",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11881985/0/639319531377670000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-12-07 11:31:56",
+   "price_dropped": false,
+   "is_new": true,
+   "price_history": [
+    {
+     "t": "2026-12-07 11:31:56",
+     "p": 28000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "LOEWE",
+   "title": "【高雄大遠百店】LOEWE/側背包//",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11881985/0/639319531377670000?v=1",
+   "is_price_drop": false,
+   "notified_state": {
+    "status": "new",
+    "price": 28000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11881980",
+   "name": "【高雄大遠百店】CHANEL/側背包//A37587",
+   "price": 60000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11881980",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11881980/0/639319531356100000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-12-07 11:31:56",
+   "price_dropped": false,
+   "is_new": true,
+   "price_history": [
+    {
+     "t": "2026-12-07 11:31:56",
+     "p": 60000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "CHANEL",
+   "title": "【高雄大遠百店】CHANEL/側背包//A37587",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11881980/0/639319531356100000?v=1",
+   "is_price_drop": false,
+   "notified_state": {
+    "status": "new",
+    "price": 60000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11881796",
+   "name": "【台北西門漢中店】FENDI/側背包//7VA537",
+   "price": 12000,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11881796",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11881796/0/639281473419430000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-12-07 11:31:56",
+   "price_dropped": false,
+   "is_new": true,
+   "price_history": [
+    {
+     "t": "2026-12-07 11:31:56",
+     "p": 12000
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "FENDI",
+   "title": "【台北西門漢中店】FENDI/側背包//7VA537",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11881796/0/639281473419430000?v=1",
+   "is_price_drop": false,
+   "notified_state": {
+    "status": "new",
+    "price": 12000
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11881784",
+   "name": "【高雄大立店】Salvatore Ferragamo/側背包//FB-24 5019",
+   "price": 7200,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11881784",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11881784/0/639298086668300000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-12-07 11:31:56",
+   "price_dropped": false,
+   "is_new": true,
+   "price_history": [
+    {
+     "t": "2026-12-07 11:31:56",
+     "p": 7200
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "SALVATORE FERRAGAMO",
+   "title": "【高雄大立店】Salvatore Ferragamo/側背包//FB-24 5019",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11881784/0/639298086668300000?v=1",
+   "is_price_drop": false,
+   "notified_state": {
+    "status": "new",
+    "price": 7200
+   }
+  },
+  {
+   "sold": false,
+   "id": "2nd_11881495",
+   "name": "【基隆店】CHANEL/手提包//5042619",
+   "price": 22400,
+   "orig_price": null,
+   "url": "https://store.2ndstreet.com.tw/SalePage/Index/11881495",
+   "img": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11881495/0/639318773155600000?v=1",
+   "source": "2ndstreet",
+   "source_label": "2ND STREET",
+   "category": "sale",
+   "tags": [
+    "sale"
+   ],
+   "first_seen": "2026-12-07 11:31:56",
+   "price_dropped": false,
+   "is_new": true,
+   "price_history": [
+    {
+     "t": "2026-12-07 11:31:56",
+     "p": 22400
+    }
+   ],
+   "is_fresh_scan": true,
+   "brand": "CHANEL",
+   "title": "【基隆店】CHANEL/手提包//5042619",
+   "image": "https://img.91app.com/webapi/imagesV3/Cropped/SalePage/11881495/0/639318773155600000?v=1",
+   "is_price_drop": false,
+   "notified_state": {
+    "status": "new",
+    "price": 22400
+   }
+  },
   {
    "sold": false,
    "id": "2nd_12364177",
