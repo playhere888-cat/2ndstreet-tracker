@@ -10,6 +10,10 @@ on:
         description: '只發送測試推播（付費、免費 Telegram 頻道各一則，不爬資料、不受時段限制）'
         type: boolean
         default: false
+      force_run:
+        description: '不受 08:00～20:00 時段限制，立即完整掃描一次'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -68,8 +72,13 @@ jobs:
           NOTIFY_CHANNELS: ${{ vars.NOTIFY_CHANNELS }}
           TG_CONFIGURED: ${{ secrets.TG_BOT_TOKEN != '' && secrets.TG_CHAT_ID != '' }}
           DC_CONFIGURED: ${{ secrets.DC_WEBHOOK_URL != '' }}
+          FORCE_RUN: ${{ inputs.force_run }}
         run: |
-          python crawler.py --no-notify
+          if [ "$FORCE_RUN" = "true" ]; then
+            python crawler.py --no-notify --force-time --force-full-scan
+          else
+            python crawler.py --no-notify
+          fi
 
       - name: 保存內部即時資料
         if: always() && !inputs.test_notify && hashFiles('data/db.json') != ''
