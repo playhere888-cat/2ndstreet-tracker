@@ -43,9 +43,10 @@ jobs:
             git push
           fi
 
-      - name: 發送 Telegram 推播通知
+      - name: 發送 Telegram / Discord 推播通知
         env:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          DC_WEBHOOK_URL: ${{ secrets.DC_WEBHOOK_URL }}
         run: |
           python crawler.py --notify-only
