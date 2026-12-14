@@ -269,6 +269,9 @@
 
     .badge-eco { background: #fef3c7; color: #92400e; }
     .badge-2nd { background: #e0e7ff; color: #3730a3; }
+    .badge-bo { background: #fce7f3; color: #9d174d; }
+    .more-wrap { text-align: center; padding: 8px 16px 32px; }
+    .more-btn { border: 1px solid var(--border); background: #fff; border-radius: 999px; padding: 8px 22px; font-weight: 700; cursor: pointer; }
     .badge-new { background: #dcfce7; color: #166534; }
     .badge-drop { background: #fee2e2; color: #991b1b; }
 
@@ -373,6 +376,7 @@
           <button class="tab-btn active" data-value="all">全部</button>
           <button class="tab-btn" data-value="2ndstreet">2nd STREET</button>
           <button class="tab-btn" data-value="eco">ECO</button>
+          <button class="tab-btn" data-value="brandoff">BRAND OFF</button>
         </div>
 
         <div class="tab-group" data-filter="status">
@@ -399,6 +403,7 @@
   <main>
     <div class="grid" id="grid"></div>
     <div class="empty" id="emptyState" style="display: none;">沒有符合條件的包款</div>
+    <div class="more-wrap" id="moreWrap" style="display: none;"><button class="more-btn" id="moreBtn" type="button">顯示更多</button></div>
   </main>
 
   <script>
@@ -412,10 +417,19 @@
 
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const safeUrl = (u) => (/^https?:\/\//i.test(String(u || "")) ? String(u) : "#");
+    const SOURCE_INFO = {
+      "2ndstreet": { label: "2ND STREET", badge: "badge-2nd", short: "2ND" },
+      eco: { label: "ECO", badge: "badge-eco", short: "ECO" },
+      brandoff: { label: "BRAND OFF", badge: "badge-bo", short: "BRAND OFF" },
+    };
     const getSource = (item) => {
       const s = String(item.source || "").toLowerCase();
+      if (s === "brandoff" || s === "brand off") return "brandoff";
       return (s === "eco" || s === "ecoring" || s === "eco-ring" || item.tags?.includes("eco")) ? "eco" : "2ndstreet";
     };
+    // 商品很多時分批顯示，避免一次產生上千張卡片讓手機變慢
+    const PAGE_SIZE = 120;
+    let shownCount = PAGE_SIZE;
     const isDrop = (item) => Boolean(item.price_dropped || item.is_price_drop || item.tags?.some((t) => t === "sale" || t === "bargain-sale"));
     const isNew = (item) => !isDrop(item) && Boolean(item.is_new || item.tags?.includes("new"));
     const isFresh = (item) => Boolean(item.is_fresh_scan);
@@ -514,15 +528,20 @@
         list.sort((a, b) => getPrice(b) - getPrice(a));
       }
 
+      const moreWrap = document.getElementById("moreWrap");
       if (!list.length) {
         grid.innerHTML = "";
         empty.style.display = "block";
+        moreWrap.style.display = "none";
         return;
       }
 
       empty.style.display = "none";
-      grid.innerHTML = list.map((item) => {
-        const eco = getSource(item) === "eco";
+      const remaining = list.length - shownCount;
+      moreWrap.style.display = remaining > 0 ? "block" : "none";
+      document.getElementById("moreBtn").textContent = `顯示更多（還有 ${remaining} 件）`;
+      grid.innerHTML = list.slice(0, shownCount).map((item) => {
+        const src = SOURCE_INFO[getSource(item)];
         const drop = isDrop(item);
         const name = item.name || item.title || "未命名商品";
         const img = item.image || item.img || "";
@@ -538,7 +557,7 @@
             <div class="thumb">
               ${img ? `<img src="${esc(img)}" alt="${esc(name)}" loading="lazy" decoding="async" onerror="this.classList.add('broken')" />` : ""}
               <div class="badges">
-                <span class="badge ${eco ? "badge-eco" : "badge-2nd"}">${eco ? "ECO" : "2ND STREET"}</span>
+                <span class="badge ${src.badge}">${src.label}</span>
                 ${statusBadge}
               </div>
             </div>
@@ -578,8 +597,12 @@
         document.getElementById("emptyState").textContent = "沒有符合條件的包款";
         renderNotify(data.notify);
 
-        const ecoCount = allItems.filter((i) => getSource(i) === "eco").length;
-        const secondCount = allItems.length - ecoCount;
+        const counts = { "2ndstreet": 0, eco: 0, brandoff: 0 };
+        allItems.forEach((i) => { counts[getSource(i)] += 1; });
+        const countText = Object.entries(SOURCE_INFO)
+          .filter(([k]) => counts[k] > 0)
+          .map(([k, v]) => `${v.short}: ${counts[k]}`)
+          .join(" / ");
 
         const rawSummary = data.updated_summary || data.updated || "";
         const summary = rawSummary.replace(
@@ -588,7 +611,7 @@
         );
 
         document.getElementById("metaInfo").textContent =
-          `${summary}｜共 ${allItems.length} 件（2ND: ${secondCount} / ECO: ${ecoCount}）`;
+          `${summary}｜共 ${allItems.length} 件（${countText}）`;
 
         const prevBrand = state.brand;
         const brands = [...new Set(allItems.map((i) => (i.brand || "").trim()).filter(Boolean))].sort();
@@ -664,6 +687,11 @@
 
     document.getElementById("refreshBtn").addEventListener("click", () => loadData(true));
 
+    document.getElementById("moreBtn").addEventListener("click", () => {
+      shownCount += PAGE_SIZE;
+      render();
+    });
+
     document.querySelectorAll(".tab-group[data-filter]").forEach((group) => {
       group.addEventListener("click", (e) => {
         const btn = e.target.closest(".tab-btn");
@@ -671,17 +699,20 @@
         group.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         state[group.dataset.filter] = btn.dataset.value;
+        shownCount = PAGE_SIZE;
         render();
       });
     });
 
     document.getElementById("brandFilter").addEventListener("change", (e) => {
       state.brand = e.target.value;
+      shownCount = PAGE_SIZE;
       render();
     });
 
     document.getElementById("sortFilter").addEventListener("change", (e) => {
       state.sort = e.target.value;
+      shownCount = PAGE_SIZE;
       render();
     });
 
@@ -690,6 +721,7 @@
       clearTimeout(searchTimer);
       searchTimer = setTimeout(() => {
         state.query = e.target.value.trim();
+        shownCount = PAGE_SIZE;
         render();
       }, 200);
     });
