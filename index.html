@@ -160,6 +160,54 @@
       color: #3730a3;
     }
 
+    .sub-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 4px;
+    }
+
+    .sub-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      background: #fff;
+      cursor: pointer;
+      font-weight: 600;
+      user-select: none;
+    }
+
+    .sub-option input { width: 18px; height: 18px; accent-color: var(--accent); }
+    .sub-option.checked { border-color: var(--accent); background: #f3f4f6; }
+    .sub-option .sub-note { font-weight: 400; color: var(--muted); font-size: 0.75rem; }
+
+    .join-btn {
+      text-decoration: none;
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+
+    .join-btn.tg { background: #229ed9; }
+    .join-btn.dc { background: #5865f2; }
+
+    .admin-box {
+      margin-top: 10px;
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+    }
+
+    .admin-box summary {
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
     .hourly-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -403,25 +451,31 @@
           <div class="meta" id="metaInfo">載入中...</div>
         </div>
         <div class="title-actions">
-<button class="action-btn" id="notifyToggleBtn" type="button">🔔 推播設定</button>
+<button class="action-btn" id="notifyToggleBtn" type="button">🔔 訂閱通知</button>
           <button class="action-btn" id="hourlyToggleBtn" type="button">📊 24H 分時</button>
           <button class="action-btn" id="refreshBtn" type="button">↻ 重新整理</button>
         </div>
       </div>
 
       <section class="notify-panel" id="notifyPanel">
-        <div><b>目前推播平台</b>（依最近一次自動更新時的設定）</div>
-        <div class="notify-row" id="notifyChips">載入中...</div>
-        <div class="notify-help">
-          到 GitHub 的 Variables 新增或編輯 <code>NOTIFY_CHANNELS</code>：
-          填 <code>tg</code>（只推 Telegram）、<code>dc</code>（只推 Discord）、
-          <code>tg,dc</code>（兩個都推）或 <code>none</code>（暫停推播）。
-          未設定時兩個都推，修改後下一次自動更新生效。
-        </div>
-        <div class="notify-row">
-          <a class="link-btn" id="notifySettingsLink" target="_blank" rel="noopener"
-             href="https://github.com/playhere888-cat/2ndstreet-tracker/settings/variables/actions">前往 GitHub 修改推播平台 →</a>
-        </div>
+        <div><b>訂閱新上架／降價通知</b></div>
+        <div class="notify-help">勾選想接收通知的平台，再點下方按鈕加入。加入後，有新上架或降價的包款時會自動通知你。</div>
+        <div class="sub-options" id="subOptions"></div>
+        <div class="notify-row" id="subJoinBtns"></div>
+
+        <details class="admin-box">
+          <summary>管理者：目前推播狀態</summary>
+          <div class="notify-row" id="notifyChips">載入中...</div>
+          <div class="notify-help">
+            到 GitHub 的 Variables 編輯 <code>NOTIFY_CHANNELS</code>：
+            <code>tg</code>（只推 Telegram）、<code>dc</code>（只推 Discord）、
+            <code>tg,dc</code>（兩個都推）或 <code>none</code>（暫停推播）。修改後下一次自動更新生效。
+          </div>
+          <div class="notify-row">
+            <a class="link-btn" id="notifySettingsLink" target="_blank" rel="noopener"
+               href="https://github.com/playhere888-cat/2ndstreet-tracker/settings/variables/actions">前往 GitHub 修改推播平台 →</a>
+          </div>
+        </details>
       </section>
 
       <section class="hourly-panel" id="hourlyPanel">
@@ -702,7 +756,54 @@
       }
     }
 
+    // 公開訂閱連結：要換頻道時改這裡
+    const SUBSCRIBE_CHANNELS = [
+      { key: "tg", name: "Telegram", url: "https://t.me/+5ENZDhFB3Vo2NmJl", label: "加入 Telegram 頻道" },
+      { key: "dc", name: "Discord", url: "https://discord.gg/M6b7UqdUY", label: "加入 Discord 伺服器" },
+    ];
+    const SUB_STORAGE_KEY = "bagTrackerSubscribe";
+    let channelActive = {};
+
+    function loadSubChoice() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(SUB_STORAGE_KEY) || "null");
+        if (Array.isArray(saved)) return new Set(saved);
+      } catch {}
+      return new Set();
+    }
+
+    function renderSubscribe() {
+      const chosen = loadSubChoice();
+      document.getElementById("subOptions").innerHTML = SUBSCRIBE_CHANNELS.map((c) => {
+        const paused = channelActive[c.key] === false ? '<span class="sub-note">（目前暫停推播）</span>' : "";
+        const on = chosen.has(c.key);
+        return `<label class="sub-option ${on ? "checked" : ""}">
+          <input type="checkbox" value="${c.key}" ${on ? "checked" : ""} /> ${esc(c.name)} ${paused}
+        </label>`;
+      }).join("");
+      const btns = SUBSCRIBE_CHANNELS.filter((c) => chosen.has(c.key)).map((c) =>
+        `<a class="join-btn ${c.key}" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.label)} →</a>`
+      );
+      document.getElementById("subJoinBtns").innerHTML =
+        btns.length ? btns.join("") : '<span class="notify-help">請先勾選至少一個平台。</span>';
+    }
+
+    document.getElementById("subOptions").addEventListener("change", (e) => {
+      if (e.target.type !== "checkbox") return;
+      const chosen = loadSubChoice();
+      if (e.target.checked) chosen.add(e.target.value);
+      else chosen.delete(e.target.value);
+      try { localStorage.setItem(SUB_STORAGE_KEY, JSON.stringify([...chosen])); } catch {}
+      renderSubscribe();
+    });
+
+    renderSubscribe();
+
     function renderNotify(notify) {
+      if (notify && Array.isArray(notify.channels)) {
+        channelActive = Object.fromEntries(notify.channels.map((c) => [c.key, Boolean(c.selected && c.configured)]));
+        renderSubscribe();
+      }
       const box = document.getElementById("notifyChips");
       if (!notify || !Array.isArray(notify.channels)) {
         box.innerHTML = '<span class="notify-help">尚無資料，下一次自動更新後會顯示。</span>';
