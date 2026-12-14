@@ -458,8 +458,8 @@
       </div>
 
       <section class="notify-panel" id="notifyPanel">
-        <div><b>訂閱即時通知（付費）</b></div>
-        <div class="notify-help" id="delayNote">免費版網頁的新上架／降價資訊會延遲顯示；訂閱付費頻道，商品一上架或降價就即時通知你。</div>
+        <div><b>訂閱上架／降價通知</b></div>
+        <div class="notify-help" id="delayNote">免費版網頁與免費頻道的新上架／降價資訊會延遲；訂閱付費頻道，商品一上架或降價就即時通知你。</div>
         <div class="notify-help">勾選想接收通知的平台，再點下方按鈕加入。</div>
         <div class="sub-options" id="subOptions"></div>
         <div class="notify-row" id="subJoinBtns"></div>
@@ -735,8 +735,10 @@
         document.getElementById("metaInfo").textContent =
           `${summary}｜共 ${allItems.length} 件（2ND: ${secondCount} / ECO: ${ecoCount}）${delayText}${peakText}`;
         if (delayH > 0) {
+          SUBSCRIBE_CHANNELS.forEach((c) => { if (c.delayed) c.name = `Telegram 免費（延遲 ${delayH} 小時）`; });
+          renderSubscribe();
           document.getElementById("delayNote").textContent =
-            `免費版網頁的新上架／降價資訊延遲 ${delayH} 小時才顯示；訂閱付費頻道，商品一上架或降價就即時通知你。`;
+            `免費版網頁與免費頻道延遲 ${delayH} 小時；訂閱付費頻道，商品一上架或降價就即時通知你。`;
         }
 
         const prevBrand = state.brand;
@@ -765,8 +767,10 @@
 
     // 公開訂閱連結：要換頻道時改這裡
     const SUBSCRIBE_CHANNELS = [
-      { key: "tg", name: "Telegram", url: "https://t.me/+5ENZDhFB3Vo2NmJl", label: "訂閱 Telegram 即時頻道" },
-      { key: "dc", name: "Discord", url: "https://discord.gg/M6b7UqdUY", label: "訂閱 Discord 即時頻道" },
+      // url 留空 = 尚未開放；status 對應推播平台（tg / dc），用來顯示是否暫停
+      { key: "tgpaid", status: "tg", name: "Telegram 即時（付費）", url: "", label: "訂閱 Telegram 即時頻道" },
+      { key: "tgfree", status: "tg", name: "Telegram 免費（延遲）", url: "https://t.me/+5ENZDhFB3Vo2NmJl", label: "加入 Telegram 免費頻道", delayed: true },
+      { key: "dc", status: "dc", name: "Discord", url: "https://discord.gg/M6b7UqdUY", label: "加入 Discord 伺服器" },
     ];
     const SUB_STORAGE_KEY = "bagTrackerSubscribe";
     let channelActive = {};
@@ -782,14 +786,16 @@
     function renderSubscribe() {
       const chosen = loadSubChoice();
       document.getElementById("subOptions").innerHTML = SUBSCRIBE_CHANNELS.map((c) => {
-        const paused = channelActive[c.key] === false ? '<span class="sub-note">（目前暫停推播）</span>' : "";
+        const paused = !c.url ? '<span class="sub-note">（即將開放）</span>'
+          : channelActive[c.status || c.key] === false ? '<span class="sub-note">（目前暫停推播）</span>' : "";
         const on = chosen.has(c.key);
         return `<label class="sub-option ${on ? "checked" : ""}">
           <input type="checkbox" value="${c.key}" ${on ? "checked" : ""} /> ${esc(c.name)} ${paused}
         </label>`;
       }).join("");
-      const btns = SUBSCRIBE_CHANNELS.filter((c) => chosen.has(c.key)).map((c) =>
-        `<a class="join-btn ${c.key}" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.label)} →</a>`
+      const btns = SUBSCRIBE_CHANNELS.filter((c) => chosen.has(c.key)).map((c) => c.url
+        ? `<a class="join-btn ${c.status || c.key}" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.label)} →</a>`
+        : `<span class="join-btn ${c.status || c.key}" style="opacity:.5">${esc(c.label)}（即將開放）</span>`
       );
       document.getElementById("subJoinBtns").innerHTML =
         btns.length ? btns.join("") : '<span class="notify-help">請先勾選至少一個平台。</span>';
