@@ -29,6 +29,10 @@ jobs:
           playwright install chromium
 
       - name: 執行爬蟲並更新資料（暫緩推播）
+        env:
+          NOTIFY_CHANNELS: ${{ vars.NOTIFY_CHANNELS }}
+          TG_CONFIGURED: ${{ secrets.TG_BOT_TOKEN != '' && secrets.TG_CHAT_ID != '' }}
+          DC_CONFIGURED: ${{ secrets.DC_WEBHOOK_URL != '' }}
         run: |
           python crawler.py --no-notify
 
@@ -48,5 +52,6 @@ jobs:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           DC_WEBHOOK_URL: ${{ secrets.DC_WEBHOOK_URL }}
+          NOTIFY_CHANNELS: ${{ vars.NOTIFY_CHANNELS }}
         run: |
           python crawler.py --notify-only

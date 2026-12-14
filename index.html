@@ -116,6 +116,50 @@
       font-size: 0.8rem;
     }
 
+    .notify-panel {
+      display: none;
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+    }
+
+    .notify-panel.open {
+      display: block;
+    }
+
+    .notify-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0;
+    }
+
+    .notify-chip {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      background: #fff;
+      font-weight: 600;
+    }
+
+    .notify-chip.on { background: #dcfce7; border-color: #86efac; color: #166534; }
+    .notify-chip.off { background: #f3f4f6; color: #6b7280; }
+    .notify-chip.warn { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
+
+    .notify-help {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .notify-help code {
+      background: #eef2ff;
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #3730a3;
+    }
+
     .hourly-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -359,10 +403,26 @@
           <div class="meta" id="metaInfo">載入中...</div>
         </div>
         <div class="title-actions">
+<button class="action-btn" id="notifyToggleBtn" type="button">🔔 推播設定</button>
           <button class="action-btn" id="hourlyToggleBtn" type="button">📊 24H 分時</button>
           <button class="action-btn" id="refreshBtn" type="button">↻ 重新整理</button>
         </div>
       </div>
+
+      <section class="notify-panel" id="notifyPanel">
+        <div><b>目前推播平台</b>（依最近一次自動更新時的設定）</div>
+        <div class="notify-row" id="notifyChips">載入中...</div>
+        <div class="notify-help">
+          到 GitHub 的 Variables 新增或編輯 <code>NOTIFY_CHANNELS</code>：
+          填 <code>tg</code>（只推 Telegram）、<code>dc</code>（只推 Discord）、
+          <code>tg,dc</code>（兩個都推）或 <code>none</code>（暫停推播）。
+          未設定時兩個都推，修改後下一次自動更新生效。
+        </div>
+        <div class="notify-row">
+          <a class="link-btn" id="notifySettingsLink" target="_blank" rel="noopener"
+             href="https://github.com/playhere888-cat/2ndstreet-tracker/settings/variables/actions">前往 GitHub 修改推播平台 →</a>
+        </div>
+      </section>
 
       <section class="hourly-panel" id="hourlyPanel">
         <div class="hourly-top">
@@ -594,6 +654,7 @@
         const data = await res.json();
         allItems = Array.isArray(data.items) ? data.items : [];
         hourlyStats = data.hourly_stats || null;
+        renderNotify(data.notify);
 
         const ecoCount = allItems.filter((i) => getSource(i) === "eco").length;
         const secondCount = allItems.length - ecoCount;
@@ -638,6 +699,30 @@
         }
       }
     }
+
+    function renderNotify(notify) {
+      const box = document.getElementById("notifyChips");
+      if (!notify || !Array.isArray(notify.channels)) {
+        box.innerHTML = '<span class="notify-help">尚無資料，下一次自動更新後會顯示。</span>';
+        return;
+      }
+      if (notify.settings_url) {
+        document.getElementById("notifySettingsLink").href = notify.settings_url;
+      }
+      box.innerHTML = notify.channels.map((c) => {
+        let cls = "off";
+        let label = "未推播";
+        if (c.selected && c.configured) { cls = "on"; label = "推播中"; }
+        else if (c.selected) { cls = "warn"; label = "已選擇，但尚未設定 Secret"; }
+        return `<span class="notify-chip ${cls}">${esc(c.name)}：${label}</span>`;
+      }).join("");
+    }
+
+    document.getElementById("notifyToggleBtn").addEventListener("click", () => {
+      const panel = document.getElementById("notifyPanel");
+      const isOpen = panel.classList.toggle("open");
+      document.getElementById("notifyToggleBtn").classList.toggle("active", isOpen);
+    });
 
     document.getElementById("hourlyToggleBtn").addEventListener("click", () => {
       const panel = document.getElementById("hourlyPanel");
