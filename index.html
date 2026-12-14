@@ -452,7 +452,6 @@
         </div>
         <div class="title-actions">
 <button class="action-btn" id="notifyToggleBtn" type="button">🔔 訂閱通知</button>
-          <button class="action-btn" id="hourlyToggleBtn" type="button">📊 24H 分時</button>
           <button class="action-btn" id="refreshBtn" type="button">↻ 重新整理</button>
         </div>
       </div>
@@ -475,14 +474,6 @@
                href="https://github.com/playhere888-cat/2ndstreet-tracker/settings/variables/actions">前往 GitHub 修改推播平台 →</a>
           </div>
         </details>
-      </section>
-
-      <section class="hourly-panel" id="hourlyPanel">
-        <div class="hourly-top">
-          <span id="hourlySummaryText">點選任一時段可篩選該小時首次掃到的包款</span>
-          <button class="action-btn" id="clearHourBtn" type="button" style="display: none;">清除時段篩選</button>
-        </div>
-        <div class="hourly-grid" id="hourlyGrid"></div>
       </section>
 
       <div class="controls">
@@ -521,7 +512,6 @@
   <script>
     const state = { source: "all", status: "all", brand: "", sort: "default", query: "", hour: null };
     let allItems = [];
-    let hourlyStats = null;
 
     const esc = (s) => String(s || "").replace(/"/g, "&quot;");
     const getSource = (item) => {
@@ -572,47 +562,6 @@
       return s.replace("T", " ").replace(/\+.*$/, "");
     }
 
-    function renderHourlyPanel() {
-      const gridEl = document.getElementById("hourlyGrid");
-      const summaryEl = document.getElementById("hourlySummaryText");
-      const clearBtn = document.getElementById("clearHourBtn");
-
-      const counts = {};
-      for (let h = 0; h < 24; h++) counts[h] = 0;
-
-      if (hourlyStats && hourlyStats.hourly_counts) {
-        for (let h = 0; h < 24; h++) {
-          counts[h] = Number(hourlyStats.hourly_counts[String(h)] ?? hourlyStats.hourly_counts[h] ?? 0);
-        }
-      } else {
-        for (const item of allItems) {
-          const h = getItemHour(item);
-          if (h !== null) counts[h] += 1;
-        }
-      }
-
-      const maxCnt = Math.max(1, ...Object.values(counts));
-      const peaks = Array.isArray(hourlyStats?.peak_hours) ? hourlyStats.peak_hours.map(Number) : [];
-      clearBtn.style.display = state.hour !== null ? "inline-block" : "none";
-      summaryEl.textContent = state.hour !== null
-        ? `目前篩選時段：${String(state.hour).padStart(2, "0")}:00～${String(state.hour).padStart(2, "0")}:59`
-        : "點選任一時段可篩選該小時首次掃到的包款";
-
-      gridEl.innerHTML = Array.from({ length: 24 }, (_, h) => {
-        const cnt = counts[h] || 0;
-        const pct = Math.round((cnt / maxCnt) * 100);
-        const isPeak = peaks.includes(h);
-        const isSelected = state.hour === h;
-        return `
-          <button type="button" class="hour-chip ${isPeak ? "peak" : ""} ${isSelected ? "selected" : ""}" data-hour="${h}">
-            <span class="hour-label">${String(h).padStart(2, "0")}:00</span>
-            <span class="hour-count">${cnt} 件</span>
-            <span class="hour-bar-wrap"><span class="hour-bar" style="width:${pct}%"></span></span>
-          </button>
-        `;
-      }).join("");
-    }
-
     function updateStatusCounts() {
       const sourceFiltered = allItems.filter((i) => state.source === "all" || getSource(i) === state.source);
       const totalCount = sourceFiltered.length;
@@ -637,7 +586,6 @@
       const q = state.query.toLowerCase();
 
       updateStatusCounts();
-      renderHourlyPanel();
 
       const list = allItems.filter((item) => {
         if (state.source !== "all" && getSource(item) !== state.source) return false;
@@ -708,7 +656,6 @@
         const res = await fetch(`./results.json?t=${cacheBust}`, { cache: "no-store" });
         const data = await res.json();
         allItems = Array.isArray(data.items) ? data.items : [];
-        hourlyStats = data.hourly_stats || null;
         renderNotify(data.notify);
 
         const ecoCount = allItems.filter((i) => getSource(i) === "eco").length;
@@ -720,16 +667,8 @@
           (m) => formatTaipei24h(m)
         );
 
-        let peakText = "";
-        if (hourlyStats && Array.isArray(hourlyStats.peak_hours) && hourlyStats.peak_hours.length > 0) {
-          const topHours = hourlyStats.peak_hours
-            .map((h) => `${String(h).padStart(2, "0")}:00`)
-            .join("、");
-          peakText = `｜熱門上新規律：${topHours}`;
-        }
-
         document.getElementById("metaInfo").textContent =
-          `${summary}｜共 ${allItems.length} 件（2ND: ${secondCount} / ECO: ${ecoCount}）${peakText}`;
+          `${summary}｜共 ${allItems.length} 件（2ND: ${secondCount} / ECO: ${ecoCount}）`;
 
         const prevBrand = state.brand;
         const brands = [...new Set(allItems.map((i) => (i.brand || "").trim()).filter(Boolean))].sort();
@@ -799,26 +738,6 @@
       const panel = document.getElementById("notifyPanel");
       const isOpen = panel.classList.toggle("open");
       document.getElementById("notifyToggleBtn").classList.toggle("active", isOpen);
-    });
-
-    document.getElementById("hourlyToggleBtn").addEventListener("click", () => {
-      const panel = document.getElementById("hourlyPanel");
-      const btn = document.getElementById("hourlyToggleBtn");
-      const isOpen = panel.classList.toggle("open");
-      btn.classList.toggle("active", isOpen);
-    });
-
-    document.getElementById("hourlyGrid").addEventListener("click", (e) => {
-      const chip = e.target.closest(".hour-chip");
-      if (!chip) return;
-      const clickedHour = Number(chip.dataset.hour);
-      state.hour = state.hour === clickedHour ? null : clickedHour;
-      render();
-    });
-
-    document.getElementById("clearHourBtn").addEventListener("click", () => {
-      state.hour = null;
-      render();
     });
 
     document.getElementById("refreshBtn").addEventListener("click", () => loadData(true));
