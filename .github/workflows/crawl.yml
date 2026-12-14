@@ -4,6 +4,8 @@ on:
   schedule:
     # 台灣時間 08:00 ~ 20:00（UTC 00:00 ~ 12:00），每 30 分鐘執行一次
     - cron: '*/30 0-12 * * *'
+    # 每日上新報告：台灣時間約 20:55（UTC 12:55）私訊管理者
+    - cron: '55 12 * * *'
   workflow_dispatch:
     inputs:
       test_notify:
@@ -12,6 +14,10 @@ on:
         default: false
       force_run:
         description: '不受 08:00～20:00 時段限制，立即完整掃描一次'
+        type: boolean
+        default: false
+      daily_report:
+        description: '立即私訊今日上新報告給管理者（不爬資料）'
         type: boolean
         default: false
 
@@ -65,7 +71,7 @@ jobs:
           restore-keys: crawler-db-
 
       - name: 執行爬蟲並更新資料（暫緩推播）
-        if: ${{ !inputs.test_notify }}
+        if: ${{ !inputs.test_notify && !(inputs.daily_report || github.event.schedule == '55 12 * * *') }}
         env:
           PUBLIC_DELAY_HOURS: ${{ vars.PUBLIC_DELAY_HOURS }}
           FREE_TG_DELAY_HOURS: ${{ vars.FREE_TG_DELAY_HOURS }}
@@ -81,14 +87,14 @@ jobs:
           fi
 
       - name: 保存內部即時資料
-        if: always() && !inputs.test_notify && hashFiles('data/db.json') != ''
+        if: always() && !inputs.test_notify && !(inputs.daily_report || github.event.schedule == '55 12 * * *') && hashFiles('data/db.json') != ''
         uses: actions/cache/save@v4
         with:
           path: data
           key: crawler-db-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: 提交並推送更新資料
-        if: ${{ !inputs.test_notify }}
+        if: ${{ !inputs.test_notify && !(inputs.daily_report || github.event.schedule == '55 12 * * *') }}
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
@@ -104,7 +110,7 @@ jobs:
           fi
 
       - name: 發送 Telegram / Discord 推播通知
-        if: ${{ !inputs.test_notify }}
+        if: ${{ !inputs.test_notify && !(inputs.daily_report || github.event.schedule == '55 12 * * *') }}
         env:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
@@ -117,3 +123,11 @@ jobs:
           NOTIFY_CHANNELS: ${{ vars.NOTIFY_CHANNELS }}
         run: |
           python crawler.py --notify-only
+
+      - name: 每日上新報告（私訊管理者）
+        if: ${{ !inputs.test_notify && (inputs.daily_report || github.event.schedule == '55 12 * * *') }}
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_ADMIN_CHAT_ID: ${{ secrets.TG_ADMIN_CHAT_ID }}
+        run: |
+          python crawler.py --daily-report
