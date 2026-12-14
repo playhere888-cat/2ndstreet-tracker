@@ -728,10 +728,8 @@
           peakText = `｜熱門上新規律：${topHours}`;
         }
 
-        const delayH = Number(data.public_delay_hours || 0);
-        const delayText = delayH > 0 ? `｜免費版延遲 ${delayH} 小時` : "";
         document.getElementById("metaInfo").textContent =
-          `${summary}｜共 ${allItems.length} 件（2ND: ${secondCount} / ECO: ${ecoCount}）${delayText}${peakText}`;
+          `${summary}｜共 ${allItems.length} 件（2ND: ${secondCount} / ECO: ${ecoCount}）${peakText}`;
 
         const prevBrand = state.brand;
         const brands = [...new Set(allItems.map((i) => (i.brand || "").trim()).filter(Boolean))].sort();
