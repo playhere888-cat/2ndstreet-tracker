@@ -43,6 +43,7 @@ jobs:
         env:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          TG_ADMIN_CHAT_ID: ${{ secrets.TG_ADMIN_CHAT_ID }}
           TG_FREE_CHAT_ID: ${{ secrets.TG_FREE_CHAT_ID }}
           PAID_SUBSCRIBE_URL: ${{ vars.PAID_SUBSCRIBE_URL }}
           PUBLIC_DELAY_HOURS: ${{ vars.PUBLIC_DELAY_HOURS }}
@@ -96,6 +97,7 @@ jobs:
         env:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          TG_ADMIN_CHAT_ID: ${{ secrets.TG_ADMIN_CHAT_ID }}
           TG_FREE_CHAT_ID: ${{ secrets.TG_FREE_CHAT_ID }}
           PAID_SUBSCRIBE_URL: ${{ vars.PAID_SUBSCRIBE_URL }}
           PUBLIC_DELAY_HOURS: ${{ vars.PUBLIC_DELAY_HOURS }}
