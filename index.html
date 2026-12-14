@@ -317,6 +317,8 @@
     .old-price { font-size: 0.75rem; color: var(--muted); text-decoration: line-through; }
     .drop-amt { font-size: 0.72rem; font-weight: 700; color: #dc2626; }
     .seen-at { font-size: 0.7rem; color: var(--muted); }
+    .yahoo-note { font-size: 0.7rem; font-weight: 700; color: #6d28d9; }
+    .link-btn.yahoo { background: #6d28d9; }
     .thumb img.broken { display: none; }
 
     .link-btn {
@@ -551,6 +553,7 @@
           ? '<span class="badge badge-drop">已降價</span>'
           : isNew(item) ? '<span class="badge badge-new">新上架</span>' : "";
         const seen = formatSeen(item);
+        const viaYahoo = item.buy_channel === "yahoo";
 
         return `
           <article class="card">
@@ -569,8 +572,9 @@
                   <span class="price ${drop ? "drop" : ""}">${price}</span>
                   ${oldPrice ? `<span class="old-price">NT$${oldPrice.toLocaleString("en-US")}</span><span class="drop-amt">↓${Math.round((1 - getPrice(item) / oldPrice) * 100)}%</span>` : ""}
                 </div>
+                ${viaYahoo ? `<span class="yahoo-note">🛒 Yahoo 購物中心較便宜（官網活動價 NT$${Number(item.official_price || 0).toLocaleString("en-US")}）</span>` : ""}
                 ${seen ? `<span class="seen-at">${seen}</span>` : ""}
-                <a class="link-btn" href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">查看商品 →</a>
+                <a class="link-btn ${viaYahoo ? "yahoo" : ""}" href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">${viaYahoo ? "到 Yahoo 購物中心 →" : "查看商品 →"}</a>
               </div>
             </div>
           </article>
