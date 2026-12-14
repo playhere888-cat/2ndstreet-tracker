@@ -459,9 +459,7 @@
 
       <section class="notify-panel" id="notifyPanel">
         <div><b>訂閱即時通知（付費）</b></div>
-        <div class="notify-help" id="delayNote">免費版網頁的新上架／降價資訊會延遲顯示；訂閱付費頻道，商品一上架或降價就即時通知你。</div>
-        <div class="notify-help">勾選後點下方按鈕加入付費頻道。</div>
-        <div class="sub-options" id="subOptions"></div>
+        <div class="notify-help">訂閱付費頻道，商品一上架或降價就即時通知你。</div>
         <div class="notify-row" id="subJoinBtns"></div>
 
         <details class="admin-box">
@@ -734,10 +732,6 @@
         const delayText = delayH > 0 ? `｜免費版延遲 ${delayH} 小時` : "";
         document.getElementById("metaInfo").textContent =
           `${summary}｜共 ${allItems.length} 件（2ND: ${secondCount} / ECO: ${ecoCount}）${delayText}${peakText}`;
-        if (delayH > 0) {
-          document.getElementById("delayNote").textContent =
-            `免費版網頁延遲 ${delayH} 小時顯示；訂閱付費頻道，商品一上架或降價就即時通知你。`;
-        }
 
         const prevBrand = state.brand;
         const brands = [...new Set(allItems.map((i) => (i.brand || "").trim()).filter(Boolean))].sort();
@@ -768,43 +762,16 @@
       // url 留空 = 尚未開放；status 對應推播平台（tg / dc），用來顯示是否暫停
       { key: "tgpaid", status: "tg", name: "TG 訂閱通知", url: "https://t.me/+d__71oDMY443Y2Vl", label: "訂閱 Telegram 即時頻道" },
     ];
-    const SUB_STORAGE_KEY = "bagTrackerSubscribe";
     let channelActive = {};
 
-    function loadSubChoice() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(SUB_STORAGE_KEY) || "null");
-        if (Array.isArray(saved)) return new Set(saved);
-      } catch {}
-      return new Set();
-    }
-
     function renderSubscribe() {
-      const chosen = loadSubChoice();
-      document.getElementById("subOptions").innerHTML = SUBSCRIBE_CHANNELS.map((c) => {
-        const paused = !c.url ? '<span class="sub-note">（即將開放）</span>'
-          : channelActive[c.status || c.key] === false ? '<span class="sub-note">（目前暫停推播）</span>' : "";
-        const on = chosen.has(c.key);
-        return `<label class="sub-option ${on ? "checked" : ""}">
-          <input type="checkbox" value="${c.key}" ${on ? "checked" : ""} /> ${esc(c.name)} ${paused}
-        </label>`;
+      document.getElementById("subJoinBtns").innerHTML = SUBSCRIBE_CHANNELS.map((c) => {
+        const paused = channelActive[c.status || c.key] === false ? '<span class="sub-note">（目前暫停推播）</span>' : "";
+        return c.url
+          ? `<a class="join-btn ${c.status || c.key}" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.label)} →</a>${paused}`
+          : `<span class="join-btn ${c.status || c.key}" style="opacity:.5">${esc(c.label)}（即將開放）</span>`;
       }).join("");
-      const btns = SUBSCRIBE_CHANNELS.filter((c) => chosen.has(c.key)).map((c) => c.url
-        ? `<a class="join-btn ${c.status || c.key}" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.label)} →</a>`
-        : `<span class="join-btn ${c.status || c.key}" style="opacity:.5">${esc(c.label)}（即將開放）</span>`
-      );
-      document.getElementById("subJoinBtns").innerHTML =
-        btns.length ? btns.join("") : '<span class="notify-help">請先勾選至少一個平台。</span>';
     }
-
-    document.getElementById("subOptions").addEventListener("change", (e) => {
-      if (e.target.type !== "checkbox") return;
-      const chosen = loadSubChoice();
-      if (e.target.checked) chosen.add(e.target.value);
-      else chosen.delete(e.target.value);
-      try { localStorage.setItem(SUB_STORAGE_KEY, JSON.stringify([...chosen])); } catch {}
-      renderSubscribe();
-    });
 
     renderSubscribe();
 
