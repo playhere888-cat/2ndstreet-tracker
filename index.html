@@ -458,9 +458,9 @@
       </div>
 
       <section class="notify-panel" id="notifyPanel">
-        <div><b>訂閱上架／降價通知</b></div>
-        <div class="notify-help" id="delayNote">免費版網頁與免費頻道的新上架／降價資訊會延遲；訂閱付費頻道，商品一上架或降價就即時通知你。</div>
-        <div class="notify-help">勾選想接收通知的平台，再點下方按鈕加入。</div>
+        <div><b>訂閱即時通知（付費）</b></div>
+        <div class="notify-help" id="delayNote">免費版網頁的新上架／降價資訊會延遲顯示；訂閱付費頻道，商品一上架或降價就即時通知你。</div>
+        <div class="notify-help">勾選後點下方按鈕加入付費頻道。</div>
         <div class="sub-options" id="subOptions"></div>
         <div class="notify-row" id="subJoinBtns"></div>
 
@@ -735,10 +735,8 @@
         document.getElementById("metaInfo").textContent =
           `${summary}｜共 ${allItems.length} 件（2ND: ${secondCount} / ECO: ${ecoCount}）${delayText}${peakText}`;
         if (delayH > 0) {
-          SUBSCRIBE_CHANNELS.forEach((c) => { if (c.delayed) c.name = `Telegram 免費（延遲 ${delayH} 小時）`; });
-          renderSubscribe();
           document.getElementById("delayNote").textContent =
-            `免費版網頁與免費頻道延遲 ${delayH} 小時；訂閱付費頻道，商品一上架或降價就即時通知你。`;
+            `免費版網頁延遲 ${delayH} 小時顯示；訂閱付費頻道，商品一上架或降價就即時通知你。`;
         }
 
         const prevBrand = state.brand;
@@ -769,8 +767,6 @@
     const SUBSCRIBE_CHANNELS = [
       // url 留空 = 尚未開放；status 對應推播平台（tg / dc），用來顯示是否暫停
       { key: "tgpaid", status: "tg", name: "Telegram 即時（付費）", url: "https://t.me/+d__71oDMY443Y2Vl", label: "訂閱 Telegram 即時頻道" },
-      { key: "tgfree", status: "tg", name: "Telegram 免費（延遲）", url: "https://t.me/+5ENZDhFB3Vo2NmJl", label: "加入 Telegram 免費頻道", delayed: true },
-      { key: "dc", status: "dc", name: "Discord", url: "https://discord.gg/M6b7UqdUY", label: "加入 Discord 伺服器" },
     ];
     const SUB_STORAGE_KEY = "bagTrackerSubscribe";
     let channelActive = {};
