@@ -94,28 +94,6 @@
       background: #f3f4f6;
     }
 
-    .hourly-panel {
-      display: none;
-      background: #fafafa;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
-
-    .hourly-panel.open {
-      display: block;
-    }
-
-    .hourly-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-      font-size: 0.8rem;
-    }
-
     .notify-panel {
       display: none;
       background: #fafafa;
@@ -160,30 +138,6 @@
       color: #3730a3;
     }
 
-    .sub-options {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 10px 0 4px;
-    }
-
-    .sub-option {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      background: #fff;
-      cursor: pointer;
-      font-weight: 600;
-      user-select: none;
-    }
-
-    .sub-option input { width: 18px; height: 18px; accent-color: var(--accent); }
-    .sub-option.checked { border-color: var(--accent); background: #f3f4f6; }
-    .sub-option .sub-note { font-weight: 400; color: var(--muted); font-size: 0.75rem; }
-
     .join-btn {
       text-decoration: none;
       color: #fff;
@@ -194,6 +148,9 @@
     }
 
     .join-btn.tg { background: #229ed9; }
+    .sub-note { color: var(--muted); font-size: 0.75rem; margin-left: 6px; align-self: center; }
+    .admin-box { display: none; }
+    body.admin .admin-box { display: block; }
     .join-btn.dc { background: #5865f2; }
 
     .admin-box {
@@ -206,78 +163,6 @@
       cursor: pointer;
       color: var(--muted);
       font-size: 0.78rem;
-    }
-
-    .hourly-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-
-    @media (min-width: 640px) {
-      .hourly-grid {
-        grid-template-columns: repeat(8, 1fr);
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .hourly-grid {
-        grid-template-columns: repeat(12, 1fr);
-      }
-    }
-
-    .hour-chip {
-      border: 1px solid var(--border);
-      background: #fff;
-      border-radius: 8px;
-      padding: 6px 6px;
-      text-align: center;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .hour-chip.peak {
-      border-color: #f59e0b;
-      background: #fffbeb;
-    }
-
-    .hour-chip.selected {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    .hour-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-    }
-
-    .hour-count {
-      font-size: 0.75rem;
-      font-weight: 800;
-    }
-
-    .hour-bar-wrap {
-      width: 100%;
-      height: 4px;
-      background: #e5e7eb;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .hour-bar {
-      height: 100%;
-      background: #2563eb;
-    }
-
-    .hour-chip.selected .hour-bar-wrap {
-      background: rgba(255, 255, 255, 0.25);
-    }
-
-    .hour-chip.selected .hour-bar {
-      background: #fff;
     }
 
     .controls {
@@ -424,6 +309,13 @@
       font-weight: 800;
     }
 
+    .price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+    .price.drop { color: #dc2626; }
+    .old-price { font-size: 0.75rem; color: var(--muted); text-decoration: line-through; }
+    .drop-amt { font-size: 0.72rem; font-weight: 700; color: #dc2626; }
+    .seen-at { font-size: 0.7rem; color: var(--muted); }
+    .thumb img.broken { display: none; }
+
     .link-btn {
       text-decoration: none;
       background: var(--accent);
@@ -451,7 +343,7 @@
           <div class="meta" id="metaInfo">載入中...</div>
         </div>
         <div class="title-actions">
-<button class="action-btn" id="notifyToggleBtn" type="button">🔔 訂閱通知</button>
+          <button class="action-btn" id="notifyToggleBtn" type="button">🔔 訂閱通知</button>
           <button class="action-btn" id="refreshBtn" type="button">↻ 重新整理</button>
         </div>
       </div>
@@ -510,10 +402,16 @@
   </main>
 
   <script>
-    const state = { source: "all", status: "all", brand: "", sort: "default", query: "", hour: null };
+    const state = { source: "all", status: "all", brand: "", sort: "default", query: "" };
     let allItems = [];
+    let lastUpdated = "";
+    const AUTO_REFRESH_MS = 5 * 60 * 1000;
 
-    const esc = (s) => String(s || "").replace(/"/g, "&quot;");
+    // 管理者推播狀態只在網址加上 ?admin 時顯示
+    if (/[?&#]admin\b/.test(location.search + location.hash)) document.body.classList.add("admin");
+
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const safeUrl = (u) => (/^https?:\/\//i.test(String(u || "")) ? String(u) : "#");
     const getSource = (item) => {
       const s = String(item.source || "").toLowerCase();
       return (s === "eco" || s === "ecoring" || s === "eco-ring" || item.tags?.includes("eco")) ? "eco" : "2ndstreet";
@@ -523,19 +421,10 @@
     const isFresh = (item) => Boolean(item.is_fresh_scan);
     const getPrice = (item) => Number(item.price || 0);
 
-    function getItemHour(item) {
-      const raw = item.first_seen;
-      if (!raw || String(raw).startsWith("1970")) return null;
-      const m = String(raw).match(/\b(\d{2}):\d{2}:\d{2}\b/);
-      if (m) return Number(m[1]);
-      const d = new Date(String(raw).trim().replace(" ", "T"));
-      return isNaN(d.getTime()) ? null : d.getHours();
-    }
-
     function getTimeStamp(item) {
       if (!item.first_seen) return 0;
       const t = String(item.first_seen).trim().replace(" ", "T");
-      const dt = new Date(t);
+      const dt = new Date(/[zZ]|[+-]\d{2}:\d{2}$/.test(t) ? t : `${t}+08:00`);
       return isNaN(dt.getTime()) ? 0 : dt.getTime();
     }
 
@@ -560,6 +449,23 @@
         return `${map.year}-${map.month}-${map.day} ${map.hour}:${map.minute}:${map.second}`;
       }
       return s.replace("T", " ").replace(/\+.*$/, "");
+    }
+
+    // 降價前的價格：優先用網站標示的原價，否則用價格紀錄裡較高的舊價格
+    function getOldPrice(item) {
+      const p = getPrice(item);
+      const orig = Number(item.orig_price || 0);
+      if (orig > p) return orig;
+      const hist = Array.isArray(item.price_history) ? item.price_history.map((h) => Number(h?.p || 0)) : [];
+      const prevMax = Math.max(0, ...hist.slice(0, -1));
+      return prevMax > p ? prevMax : 0;
+    }
+
+    function formatSeen(item) {
+      const raw = String(item.first_seen || "");
+      if (!raw || raw.startsWith("1970")) return "";
+      const m = raw.match(/^\d{4}-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+      return m ? `首次掃到 ${m[1]}/${m[2]} ${m[3]}:${m[4]}` : "";
     }
 
     function updateStatusCounts() {
@@ -591,7 +497,6 @@
         if (state.source !== "all" && getSource(item) !== state.source) return false;
         if (state.status === "drop" && !isDrop(item)) return false;
         if (state.status === "new" && !isNew(item)) return false;
-        if (state.hour !== null && getItemHour(item) !== state.hour) return false;
         if (state.brand && (item.brand || "").trim() !== state.brand) return false;
         if (q && !`${item.brand || ""} ${item.name || item.title || ""}`.toLowerCase().includes(q)) return false;
         return true;
@@ -622,22 +527,31 @@
         const name = item.name || item.title || "未命名商品";
         const img = item.image || item.img || "";
         const price = "NT$" + getPrice(item).toLocaleString("en-US");
+        const oldPrice = drop ? getOldPrice(item) : 0;
+        const statusBadge = drop
+          ? '<span class="badge badge-drop">已降價</span>'
+          : isNew(item) ? '<span class="badge badge-new">新上架</span>' : "";
+        const seen = formatSeen(item);
 
         return `
           <article class="card">
             <div class="thumb">
-              ${img ? `<img src="${esc(img)}" alt="${esc(name)}" loading="lazy" />` : ""}
+              ${img ? `<img src="${esc(img)}" alt="${esc(name)}" loading="lazy" decoding="async" onerror="this.classList.add('broken')" />` : ""}
               <div class="badges">
                 <span class="badge ${eco ? "badge-eco" : "badge-2nd"}">${eco ? "ECO" : "2ND STREET"}</span>
-                <span class="badge ${drop ? "badge-drop" : "badge-new"}">${drop ? "已降價" : "新上架"}</span>
+                ${statusBadge}
               </div>
             </div>
             <div class="body">
-              <div class="brand">${item.brand || "其他"}</div>
-              <div class="name">${name}</div>
+              <div class="brand">${esc(item.brand || "其他")}</div>
+              <div class="name" title="${esc(name)}">${esc(name)}</div>
               <div class="footer">
-                <span class="price">${price}</span>
-                <a class="link-btn" href="${esc(item.url || "#")}" target="_blank" rel="noopener noreferrer">查看商品 →</a>
+                <div class="price-row">
+                  <span class="price ${drop ? "drop" : ""}">${price}</span>
+                  ${oldPrice ? `<span class="old-price">NT$${oldPrice.toLocaleString("en-US")}</span><span class="drop-amt">↓${Math.round((1 - getPrice(item) / oldPrice) * 100)}%</span>` : ""}
+                </div>
+                ${seen ? `<span class="seen-at">${seen}</span>` : ""}
+                <a class="link-btn" href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">查看商品 →</a>
               </div>
             </div>
           </article>
@@ -654,8 +568,14 @@
       try {
         const cacheBust = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
         const res = await fetch(`./results.json?t=${cacheBust}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
+        const updated = String(data.updated || "");
+        // 自動重新整理時，資料沒變就不重畫，避免畫面跳動
+        if (!isManual && updated && updated === lastUpdated) return;
+        lastUpdated = updated;
         allItems = Array.isArray(data.items) ? data.items : [];
+        document.getElementById("emptyState").textContent = "沒有符合條件的包款";
         renderNotify(data.notify);
 
         const ecoCount = allItems.filter((i) => getSource(i) === "eco").length;
@@ -674,7 +594,7 @@
         const brands = [...new Set(allItems.map((i) => (i.brand || "").trim()).filter(Boolean))].sort();
         const selectEl = document.getElementById("brandFilter");
         selectEl.innerHTML =
-          '<option value="">全部品牌</option>' + brands.map((b) => `<option value="${esc(b)}">${b}</option>`).join("");
+          '<option value="">全部品牌</option>' + brands.map((b) => `<option value="${esc(b)}">${esc(b)}</option>`).join("");
         if (prevBrand && brands.includes(prevBrand)) {
           selectEl.value = prevBrand;
         } else {
@@ -682,7 +602,9 @@
         }
 
         render();
-      } catch {
+      } catch (err) {
+        console.error("results.json 載入失敗", err);
+        if (allItems.length) return; // 已有資料時保留畫面，下次再試
         document.getElementById("metaInfo").textContent = "資料載入失敗";
         document.getElementById("emptyState").textContent = "無法讀取 results.json";
         document.getElementById("emptyState").style.display = "block";
@@ -763,12 +685,18 @@
       render();
     });
 
+    let searchTimer = null;
     document.getElementById("searchInput").addEventListener("input", (e) => {
-      state.query = e.target.value.trim();
-      render();
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        state.query = e.target.value.trim();
+        render();
+      }, 200);
     });
 
     loadData(false);
+    setInterval(() => { if (!document.hidden) loadData(false); }, AUTO_REFRESH_MS);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) loadData(false); });
   </script>
 </body>
 </html>
