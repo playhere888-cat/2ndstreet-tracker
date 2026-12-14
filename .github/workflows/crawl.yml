@@ -47,6 +47,7 @@ jobs:
           TG_FREE_CHAT_ID: ${{ secrets.TG_FREE_CHAT_ID }}
           PAID_SUBSCRIBE_URL: ${{ vars.PAID_SUBSCRIBE_URL }}
           PUBLIC_DELAY_HOURS: ${{ vars.PUBLIC_DELAY_HOURS }}
+          FREE_TG_DELAY_HOURS: ${{ vars.FREE_TG_DELAY_HOURS }}
         run: |
           python crawler.py --test-tg
 
@@ -63,6 +64,7 @@ jobs:
         if: ${{ !inputs.test_notify }}
         env:
           PUBLIC_DELAY_HOURS: ${{ vars.PUBLIC_DELAY_HOURS }}
+          FREE_TG_DELAY_HOURS: ${{ vars.FREE_TG_DELAY_HOURS }}
           NOTIFY_CHANNELS: ${{ vars.NOTIFY_CHANNELS }}
           TG_CONFIGURED: ${{ secrets.TG_BOT_TOKEN != '' && secrets.TG_CHAT_ID != '' }}
           DC_CONFIGURED: ${{ secrets.DC_WEBHOOK_URL != '' }}
@@ -101,6 +103,7 @@ jobs:
           TG_FREE_CHAT_ID: ${{ secrets.TG_FREE_CHAT_ID }}
           PAID_SUBSCRIBE_URL: ${{ vars.PAID_SUBSCRIBE_URL }}
           PUBLIC_DELAY_HOURS: ${{ vars.PUBLIC_DELAY_HOURS }}
+          FREE_TG_DELAY_HOURS: ${{ vars.FREE_TG_DELAY_HOURS }}
           DC_WEBHOOK_URL: ${{ secrets.DC_WEBHOOK_URL }}
           NOTIFY_CHANNELS: ${{ vars.NOTIFY_CHANNELS }}
         run: |
