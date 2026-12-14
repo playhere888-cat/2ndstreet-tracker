@@ -458,8 +458,9 @@
       </div>
 
       <section class="notify-panel" id="notifyPanel">
-        <div><b>訂閱新上架／降價通知</b></div>
-        <div class="notify-help">勾選想接收通知的平台，再點下方按鈕加入。加入後，有新上架或降價的包款時會自動通知你。</div>
+        <div><b>訂閱即時通知（付費）</b></div>
+        <div class="notify-help" id="delayNote">免費版網頁的新上架／降價資訊會延遲顯示；訂閱付費頻道，商品一上架或降價就即時通知你。</div>
+        <div class="notify-help">勾選想接收通知的平台，再點下方按鈕加入。</div>
         <div class="sub-options" id="subOptions"></div>
         <div class="notify-row" id="subJoinBtns"></div>
 
@@ -729,8 +730,14 @@
           peakText = `｜熱門上新規律：${topHours}`;
         }
 
+        const delayH = Number(data.public_delay_hours || 0);
+        const delayText = delayH > 0 ? `｜免費版延遲 ${delayH} 小時` : "";
         document.getElementById("metaInfo").textContent =
-          `${summary}｜共 ${allItems.length} 件（2ND: ${secondCount} / ECO: ${ecoCount}）${peakText}`;
+          `${summary}｜共 ${allItems.length} 件（2ND: ${secondCount} / ECO: ${ecoCount}）${delayText}${peakText}`;
+        if (delayH > 0) {
+          document.getElementById("delayNote").textContent =
+            `免費版網頁的新上架／降價資訊延遲 ${delayH} 小時才顯示；訂閱付費頻道，商品一上架或降價就即時通知你。`;
+        }
 
         const prevBrand = state.brand;
         const brands = [...new Set(allItems.map((i) => (i.brand || "").trim()).filter(Boolean))].sort();
@@ -758,8 +765,8 @@
 
     // 公開訂閱連結：要換頻道時改這裡
     const SUBSCRIBE_CHANNELS = [
-      { key: "tg", name: "Telegram", url: "https://t.me/+5ENZDhFB3Vo2NmJl", label: "加入 Telegram 頻道" },
-      { key: "dc", name: "Discord", url: "https://discord.gg/M6b7UqdUY", label: "加入 Discord 伺服器" },
+      { key: "tg", name: "Telegram", url: "https://t.me/+5ENZDhFB3Vo2NmJl", label: "訂閱 Telegram 即時頻道" },
+      { key: "dc", name: "Discord", url: "https://discord.gg/M6b7UqdUY", label: "訂閱 Discord 即時頻道" },
     ];
     const SUB_STORAGE_KEY = "bagTrackerSubscribe";
     let channelActive = {};

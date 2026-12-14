@@ -33,20 +33,39 @@ jobs:
           pip install playwright
           playwright install chromium
 
+      # 即時資料放在 Actions cache（不公開）；公開 repo 只放延遲後的 results.json
+      - name: 還原內部即時資料
+        uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: crawler-db-${{ github.run_id }}
+          restore-keys: crawler-db-
+
       - name: 執行爬蟲並更新資料（暫緩推播）
         env:
+          PUBLIC_DELAY_HOURS: ${{ vars.PUBLIC_DELAY_HOURS }}
           NOTIFY_CHANNELS: ${{ vars.NOTIFY_CHANNELS }}
           TG_CONFIGURED: ${{ secrets.TG_BOT_TOKEN != '' && secrets.TG_CHAT_ID != '' }}
           DC_CONFIGURED: ${{ secrets.DC_WEBHOOK_URL != '' }}
         run: |
           python crawler.py --no-notify
 
+      - name: 保存內部即時資料
+        if: always() && hashFiles('data/db.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: data
+          key: crawler-db-${{ github.run_id }}-${{ github.run_attempt }}
+
       - name: 提交並推送更新資料
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git add results.json
-          if [ -f seen_history.json ]; then git add seen_history.json; fi
+          # 商品紀錄已改存在內部資料，移除 repo 裡的舊即時紀錄
+          if [ -f data/seen_history.json ] && git ls-files --error-unmatch seen_history.json >/dev/null 2>&1; then
+            git rm -q --cached seen_history.json
+          fi
           if ! git diff --quiet || ! git diff --staged --quiet; then
             git commit -m "auto: 自動更新商品圖鑑 (08:00-20:00 每30分鐘)"
             git pull --rebase --autostash origin main
