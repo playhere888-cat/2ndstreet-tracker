@@ -1,3 +1,4 @@
 data/
 pending_notify.json
 __pycache__/
+core/

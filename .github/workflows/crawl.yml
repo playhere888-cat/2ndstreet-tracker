@@ -37,6 +37,15 @@ jobs:
       - name: 檢出程式碼
         uses: actions/checkout@v5
 
+      # 爬蟲主程式放在私人專案，執行時用唯讀金鑰暫時取得（不會存進這個公開專案）
+      - name: 取得爬蟲主程式（私人專案）
+        uses: actions/checkout@v5
+        with:
+          repository: playhere888-cat/2ndstreet-tracker-core
+          token: ${{ secrets.CORE_REPO_TOKEN }}
+          path: core
+          persist-credentials: false
+
       - name: 設定 Python 環境
         uses: actions/setup-python@v6
         with:
@@ -59,7 +68,7 @@ jobs:
           PUBLIC_DELAY_HOURS: ${{ vars.PUBLIC_DELAY_HOURS }}
           FREE_TG_DELAY_HOURS: ${{ vars.FREE_TG_DELAY_HOURS }}
         run: |
-          python crawler.py --test-tg
+          python core/crawler.py --test-tg
 
       # 即時資料放在 Actions cache（不公開）；公開 repo 只放延遲後的 results.json
       - name: 還原內部即時資料
@@ -81,9 +90,9 @@ jobs:
           FORCE_RUN: ${{ inputs.force_run }}
         run: |
           if [ "$FORCE_RUN" = "true" ]; then
-            python crawler.py --no-notify --force-time --force-full-scan
+            python core/crawler.py --no-notify --force-time --force-full-scan
           else
-            python crawler.py --no-notify
+            python core/crawler.py --no-notify
           fi
 
       - name: 保存內部即時資料
@@ -122,7 +131,7 @@ jobs:
           DC_WEBHOOK_URL: ${{ secrets.DC_WEBHOOK_URL }}
           NOTIFY_CHANNELS: ${{ vars.NOTIFY_CHANNELS }}
         run: |
-          python crawler.py --notify-only
+          python core/crawler.py --notify-only
 
       - name: 每日上新報告（私訊管理者）
         if: ${{ !inputs.test_notify && (inputs.daily_report || github.event.schedule == '55 12 * * *') }}
@@ -130,4 +139,4 @@ jobs:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_ADMIN_CHAT_ID: ${{ secrets.TG_ADMIN_CHAT_ID }}
         run: |
-          python crawler.py --daily-report
+          python core/crawler.py --daily-report
