@@ -570,6 +570,7 @@
     }
 
     function defaultPriorityRank(item) {
+      if (isFresh(item) && isBargain(item)) return 0;
       if (isFresh(item) && isNew(item)) return 0;
       if (isFresh(item)) return 1;
       if (isNew(item)) return 2;
@@ -604,7 +605,7 @@
       } else if (state.sort === "price_desc") {
         list.sort((a, b) => getPrice(b) - getPrice(a));
       } else if (state.sort === "bargain") {
-        list.sort((a, b) => (b.discount_pct ?? -999) - (a.discount_pct ?? -999));
+        list.sort((a, b) => ((b.discount_pct ?? -999) - (a.discount_pct ?? -999)) || (getPrice(a) - getPrice(b)));
       }
 
       const moreWrap = document.getElementById("moreWrap");
@@ -631,8 +632,9 @@
           : isNew(item) ? '<span class="badge badge-new">新上架</span>' : "";
         const bargainBadge = isBargain(item)
           ? `<span class="badge badge-bargain">🔥 -${Math.round(item.discount_pct)}%</span>` : "";
+        const conditionRisk = /vintage|舊版|瑕疵|損傷|破損|掉色|泛黃/i.test(name);
         const bargainNote = (item.discount_pct || 0) >= 20
-          ? `<span class="bargain-note">${item.bargain_label} -${Math.round(item.discount_pct)}%（同款中位 NT$${Number(item.market_median).toLocaleString("en-US")}）</span>` : "";
+          ? `<span class="bargain-note">${item.bargain_label} -${Math.round(item.discount_pct)}%（同款中位 NT$${Number(item.market_median).toLocaleString("en-US")}）${conditionRisk || item.discount_pct >= 65 ? "・品相請先確認" : ""}</span>` : "";
         const seen = formatSeen(item);
         const viaYahoo = item.buy_channel === "yahoo";
 
@@ -665,15 +667,21 @@
       }).join("");
     }
 
+    let loadInFlight = false;
     async function loadData(isManual = false) {
+      if (loadInFlight) return;
+      loadInFlight = true;
       const btn = document.getElementById("refreshBtn");
       if (isManual && btn) {
         btn.disabled = true;
         btn.textContent = "更新中...";
       }
       try {
-        const cacheBust = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-        const res = await fetch(`./results.json?t=${cacheBust}`, { cache: "no-store" });
+        // 手動刷新才破快取；自動刷新走 ETag 驗證，資料沒變回 304，不重抓整包
+        const res = isManual
+          ? await fetch(`./results.json?t=${Date.now()}`, { cache: "no-store" })
+          : await fetch("./results.json", { cache: "no-cache" });
+        if (res.status === 304) return;
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         const updated = String(data.updated || "");
@@ -720,6 +728,7 @@
         document.getElementById("emptyState").textContent = "無法讀取 results.json";
         document.getElementById("emptyState").style.display = "block";
       } finally {
+        loadInFlight = false;
         if (isManual && btn) {
           btn.disabled = false;
           btn.textContent = "↻ 重新整理";
