@@ -1,0 +1,7 @@
+name = "2ndstreet-tracker-trigger"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# 每 5 分鐘觸發檢查（worker 內部再擋台北 08:00-20:00 以外時段）
+[triggers]
+crons = ["*/5 * * * *"]
