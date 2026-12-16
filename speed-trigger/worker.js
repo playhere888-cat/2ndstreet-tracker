@@ -17,6 +17,7 @@ async function gh(env, path, init = {}) {
     headers: {
       Authorization: `Bearer ${env.GH_TOKEN}`,
       Accept: "application/vnd.github+json",
+      "Content-Type": "application/json",
       "X-GitHub-Api-Version": "2022-11-28",
       "User-Agent": "2ndstreet-tracker-trigger",
       ...(init.headers || {}),

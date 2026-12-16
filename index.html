@@ -478,8 +478,8 @@
       const bargainBadge = isBargain(item)
         ? `<span class="badge badge-bargain">🔥 -${Math.round(item.discount_pct)}%</span>` : "";
       const conditionRisk = /vintage|舊版|瑕疵|損傷|破損|掉色|泛黃/i.test(name);
-      const bargainNote = (item.discount_pct || 0) >= 20
-        ? `<span class="bargain-note">${item.bargain_label} -${Math.round(item.discount_pct)}%（同款中位 NT$${Number(item.market_median).toLocaleString("en-US")}）${conditionRisk || item.discount_pct >= 65 ? "・品相請先確認" : ""}</span>` : "";
+      const bargainNote = (item.discount_pct || 0) >= 20 && item.bargain_label && item.market_median
+        ? `<span class="bargain-note">${esc(item.bargain_label)} -${Math.round(item.discount_pct)}%（同款中位 NT$${Number(item.market_median).toLocaleString("en-US")}）${conditionRisk || item.discount_pct >= 65 ? "・品相請先確認" : ""}</span>` : "";
       const seen = formatSeen(item);
       const viaYahoo = item.buy_channel === "yahoo";
       return `

@@ -46,6 +46,9 @@ function subscribeLine(env) {
 }
 
 async function handleTrialRequest(env, user) {
+  if (String(user.id) === String(env.ADMIN_ID)) {
+    return dm(env, user.id, "你是管理者，不需要領試用。/stats 看統計、/sweep 手動掃描到期者。");
+  }
   const rec = await load(env, user.id);
   const now = Math.floor(Date.now() / 1000);
   if (rec?.status === "paid") {
@@ -81,6 +84,7 @@ async function handleChatMember(env, update) {
   const joined = cm.new_chat_member?.status === "member" &&
                  cm.old_chat_member?.status !== "member";
   if (!user || user.is_bot || !joined) return;
+  if (String(user.id) === String(env.ADMIN_ID)) return; // 管理者永遠不算試用、不踢
   const linkName = cm.invite_link?.name || "";
   const rec = await load(env, user.id);
   // 只處理試用連結加入的人；付費/管理者手動加入的不動
@@ -147,6 +151,9 @@ async function handleAdmin(env, msg) {
   if (cmd === "/grant" && arg1) {
     // /grant <user_id> <days>：手動開通付費（人工收款驗證期用）
     const days = Number(arg2 || 30);
+    if (!Number.isFinite(days) || days <= 0 || days > 3650) {
+      return dm(env, msg.chat.id, "天數不正確，用法：/grant <user_id> <days>（1-3650）");
+    }
     const now = Math.floor(Date.now() / 1000);
     const rec = (await load(env, arg1)) || {};
     await save(env, arg1, { ...rec, status: "paid", trial_used: true,
