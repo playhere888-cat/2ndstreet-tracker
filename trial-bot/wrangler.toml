@@ -1,0 +1,10 @@
+name = "2ndstreet-trial-bot"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[triggers]
+crons = ["0 * * * *"]
+
+[[kv_namespaces]]
+binding = "TRIALS"
+id = "b227665fceb74901b4730c0bd5ab28e4"
