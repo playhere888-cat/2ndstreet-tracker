@@ -4,413 +4,240 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>精品包即時圖鑑｜2nd STREET & ECO</title>
+  <meta name="description" content="2nd STREET、ECO Ring、BRAND OFF 精品包即時上架與降價圖鑑，附撿漏行情評分。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f7f9;
-      --card: #ffffff;
-      --text: #18181b;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --accent: #111827;
+      --bg: #faf8f4;
+      --surface: #fffdf9;
+      --ink: #1c1917;
+      --muted: #8a7f72;
+      --hairline: #e7dfd3;
+      --gold: #a98548;
+      --gold-soft: #f3ead9;
+      --drop: #b3402e;
+      --thumb-bg: #f1ece3;
+      --serif: "Cormorant Garamond", "Noto Serif TC", "Songti TC", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
     }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 14px;
-    }
-
-    .header-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .title-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .title-left {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 8px;
-    }
-
-    .title-actions {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: 1.15rem;
-      font-weight: 700;
-    }
-
-    .meta {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .action-btn {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      padding: 5px 10px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .action-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    .action-btn:active {
-      background: #f3f4f6;
-    }
-
-    .notify-panel {
-      display: none;
-      background: #fafafa;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.82rem;
-    }
-
-    .notify-panel.open {
-      display: block;
-    }
-
-    .notify-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 8px 0;
-    }
-
-    .notify-chip {
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px 10px;
-      background: #fff;
-      font-weight: 600;
-    }
-
-    .notify-chip.on { background: #dcfce7; border-color: #86efac; color: #166534; }
-    .notify-chip.off { background: #f3f4f6; color: #6b7280; }
-    .notify-chip.warn { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
-
-    .notify-help {
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .notify-help code {
-      background: #eef2ff;
-      padding: 1px 5px;
-      border-radius: 4px;
-      color: #3730a3;
-    }
-
-    .join-btn {
-      text-decoration: none;
-      color: #fff;
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 8px 14px;
-      border-radius: 8px;
-    }
-
-    .join-btn.tg { background: #229ed9; }
-    .sub-note { color: var(--muted); font-size: 0.75rem; margin-left: 6px; align-self: center; }
-    .admin-box { display: none; }
-    body.admin .admin-box { display: block; }
-    .join-btn.dc { background: #5865f2; }
-
-    .admin-box {
-      margin-top: 10px;
-      border-top: 1px dashed var(--border);
-      padding-top: 8px;
-    }
-
-    .admin-box summary {
-      cursor: pointer;
-      color: var(--muted);
-      font-size: 0.78rem;
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .tab-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .tab-btn {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-      font-weight: 600;
-    }
-
-    .select-control, .search-input {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-    }
-
-    .search-input {
-      min-width: 160px;
-      flex: 1;
-    }
-
-    main {
-      max-width: 1200px;
-      margin: 14px auto 40px;
-      padding: 0 10px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    @media (min-width: 768px) {
-      .grid {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 14px;
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141210;
+        --surface: #1d1a17;
+        --ink: #f0e9dd;
+        --muted: #a3988a;
+        --hairline: #38312a;
+        --gold: #c9a45c;
+        --gold-soft: #2e2718;
+        --drop: #e08a76;
+        --thumb-bg: #26221e;
       }
     }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    button, select, input { font: inherit; color: inherit; }
+    :focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
 
+    /* ---------- Masthead ---------- */
+    .masthead { position: relative; text-align: center; padding: 34px 16px 20px; }
+    .eyebrow { font-size: .68rem; letter-spacing: .42em; text-indent: .42em; color: var(--gold); text-transform: uppercase; }
+    h1 { margin: 10px 0 6px; font-family: var(--serif); font-size: clamp(1.9rem, 6vw, 2.7rem); font-weight: 600; letter-spacing: .14em; text-indent: .14em; }
+    .rule { display: flex; align-items: center; gap: 12px; max-width: 340px; margin: 14px auto 12px; color: var(--gold); font-size: .6rem; }
+    .rule::before, .rule::after { content: ""; flex: 1; border-top: 1px solid var(--hairline); }
+    .meta { font-size: .74rem; letter-spacing: .08em; color: var(--muted); }
+    .title-actions { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
+    @media (min-width: 900px) {
+      .title-actions { position: absolute; top: 34px; right: 28px; margin-top: 0; }
+    }
+    .action-btn {
+      background: transparent; border: 1px solid var(--hairline); border-radius: 999px;
+      padding: 7px 16px; font-size: .78rem; letter-spacing: .12em; cursor: pointer;
+      transition: border-color .2s, color .2s, background .2s;
+    }
+    .action-btn:hover, .action-btn.active { border-color: var(--gold); color: var(--gold); }
+    .action-btn:disabled { opacity: .5; cursor: default; }
+
+    /* ---------- Notify panel ---------- */
+    .notify-panel {
+      display: none; max-width: 760px; margin: 4px auto 18px; padding: 18px 20px;
+      background: var(--surface); border: 1px solid var(--hairline); text-align: center;
+    }
+    .notify-panel.open { display: block; }
+    .notify-panel .panel-title { font-family: var(--serif); font-size: 1.15rem; letter-spacing: .18em; }
+    .notify-help { color: var(--muted); font-size: .8rem; line-height: 1.7; margin-top: 6px; }
+    .notify-help code { background: var(--gold-soft); padding: 1px 6px; border-radius: 3px; color: var(--gold); }
+    .notify-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 12px 0 4px; }
+    .notify-chip { border: 1px solid var(--hairline); border-radius: 999px; padding: 4px 12px; font-size: .75rem; }
+    .notify-chip.on { border-color: var(--gold); color: var(--gold); }
+    .notify-chip.off { color: var(--muted); }
+    .notify-chip.warn { border-color: var(--drop); color: var(--drop); }
+    .join-btn {
+      text-decoration: none; background: var(--ink); color: var(--bg);
+      font-size: .82rem; letter-spacing: .14em; padding: 10px 22px; border-radius: 999px;
+      transition: opacity .2s;
+    }
+    .join-btn:hover { opacity: .85; }
+    .sub-note { color: var(--muted); font-size: .75rem; align-self: center; }
+    .admin-box { display: none; margin-top: 14px; border-top: 1px solid var(--hairline); padding-top: 10px; text-align: left; }
+    body.admin .admin-box { display: block; }
+    .admin-box summary { cursor: pointer; color: var(--muted); font-size: .78rem; letter-spacing: .1em; }
+
+    /* ---------- Controls ---------- */
+    .controls-bar {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline);
+    }
+    .controls {
+      max-width: 1240px; margin: 0 auto; padding: 12px 16px;
+      display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: center;
+    }
+    .tab-group { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    .tab-btn {
+      background: transparent; border: 1px solid var(--hairline); border-radius: 999px;
+      padding: 6px 14px; font-size: .8rem; letter-spacing: .06em; cursor: pointer;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .tab-btn:hover { border-color: var(--gold); }
+    .tab-btn.active { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+    .select-control, .search-input {
+      background: transparent; border: none; border-bottom: 1px solid var(--hairline);
+      border-radius: 0; padding: 7px 4px; font-size: .82rem; letter-spacing: .04em;
+    }
+    .search-input { min-width: 170px; }
+    .search-input::placeholder { color: var(--muted); letter-spacing: .1em; }
+    .select-control:focus, .search-input:focus { outline: none; border-bottom-color: var(--gold); }
+
+    /* ---------- Grid & cards ---------- */
+    main { max-width: 1240px; margin: 0 auto; padding: 26px 16px 10px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (min-width: 768px) { .grid { grid-template-columns: repeat(4, 1fr); gap: 22px; } }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      background: var(--surface); border: 1px solid var(--hairline);
+      display: flex; flex-direction: column; overflow: hidden;
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
     }
-
-    .thumb {
-      position: relative;
-      aspect-ratio: 1 / 1;
-      background: #f3f4f6;
-      overflow: hidden;
-    }
-
-    .thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .badges {
-      position: absolute;
-      top: 6px;
-      left: 6px;
-      display: flex;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 5px;
-    }
-
-    .badge-eco { background: #fef3c7; color: #92400e; }
-    .badge-2nd { background: #e0e7ff; color: #3730a3; }
-    .badge-bo { background: #fce7f3; color: #9d174d; }
-    .more-wrap { text-align: center; padding: 8px 16px 32px; }
-    .more-btn { border: 1px solid var(--border); background: #fff; border-radius: 999px; padding: 8px 22px; font-weight: 700; cursor: pointer; }
-    .badge-new { background: #dcfce7; color: #166534; }
-    .badge-drop { background: #fee2e2; color: #991b1b; }
-    .badge-bargain { background: #ffedd5; color: #9a3412; font-weight: 700; }
-    .bargain-note { display: block; font-size: 12px; color: #c2410c; font-weight: 600; margin-top: 2px; }
-
-    .body {
-      padding: 8px 10px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      flex: 1;
-    }
-
-    .brand {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .name {
-      font-size: 0.85rem;
-      line-height: 1.35;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      flex: 1;
-    }
-
-    .footer {
-      display: flex;
-      flex-direction: column;
-      padding-top: 6px;
-      border-top: 1px solid #f1f5f9;
-      gap: 4px;
-    }
-
-    .price {
-      font-size: 0.95rem;
-      font-weight: 800;
-    }
-
-    .price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
-    .price.drop { color: #dc2626; }
-    .old-price { font-size: 0.75rem; color: var(--muted); text-decoration: line-through; }
-    .drop-amt { font-size: 0.72rem; font-weight: 700; color: #dc2626; }
-    .seen-at { font-size: 0.7rem; color: var(--muted); }
-    .yahoo-note { font-size: 0.7rem; font-weight: 700; color: #6d28d9; }
-    .link-btn.yahoo { background: #6d28d9; }
+    .card:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: 0 14px 34px rgba(60, 48, 28, .12); }
+    @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+    .thumb { position: relative; aspect-ratio: 1 / 1; background: var(--thumb-bg); overflow: hidden; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+    .card:hover .thumb img { transform: scale(1.04); }
+    @media (prefers-reduced-motion: reduce) { .thumb img { transition: none; } }
     .thumb img.broken { display: none; }
-
-    .link-btn {
-      text-decoration: none;
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 5px 8px;
-      border-radius: 6px;
-      text-align: center;
+    .badges { position: absolute; top: 10px; left: 10px; display: flex; gap: 5px; flex-wrap: wrap; }
+    .badge {
+      font-size: .62rem; letter-spacing: .14em; padding: 3px 8px;
+      background: color-mix(in srgb, var(--surface) 88%, transparent); color: var(--ink);
+      border: 1px solid var(--hairline); backdrop-filter: blur(4px);
     }
-
-    .empty {
-      text-align: center;
-      padding: 48px 16px;
-      color: var(--muted);
+    .badge-bargain { background: var(--gold); border-color: var(--gold); color: #fff; font-weight: 700; }
+    .badge-drop { color: var(--drop); border-color: var(--drop); }
+    .body { padding: 14px 14px 16px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+    .brand { font-size: .68rem; font-weight: 700; letter-spacing: .24em; color: var(--gold); text-transform: uppercase; }
+    .name {
+      font-size: .86rem; line-height: 1.45; flex: 1;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .footer { border-top: 1px solid var(--hairline); padding-top: 10px; display: flex; flex-direction: column; gap: 5px; }
+    .price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+    .price { font-family: var(--serif); font-size: 1.22rem; font-weight: 700; letter-spacing: .04em; }
+    .price.drop { color: var(--drop); }
+    .old-price { font-size: .74rem; color: var(--muted); text-decoration: line-through; }
+    .drop-amt { font-size: .72rem; font-weight: 700; color: var(--drop); letter-spacing: .06em; }
+    .bargain-note { font-size: .74rem; color: var(--gold); font-weight: 600; letter-spacing: .03em; }
+    .yahoo-note { font-size: .72rem; color: #7c5cbf; }
+    .seen-at { font-size: .7rem; color: var(--muted); letter-spacing: .06em; }
+    .link-btn {
+      margin-top: 6px; text-align: center; text-decoration: none;
+      border: 1px solid var(--ink); color: var(--ink);
+      font-size: .78rem; letter-spacing: .22em; text-indent: .22em; padding: 9px 10px;
+      transition: background .2s, color .2s;
+    }
+    .link-btn:hover { background: var(--ink); color: var(--bg); }
+    .link-btn.yahoo { border-color: #7c5cbf; color: #7c5cbf; }
+    .link-btn.yahoo:hover { background: #7c5cbf; color: #fff; }
+    .empty { text-align: center; padding: 70px 16px; color: var(--muted); font-family: var(--serif); font-size: 1.1rem; letter-spacing: .2em; }
+    .more-wrap { text-align: center; padding: 34px 16px 44px; }
+    .more-btn {
+      background: transparent; border: 1px solid var(--hairline); border-radius: 999px;
+      padding: 11px 34px; font-size: .82rem; letter-spacing: .24em; text-indent: .24em; cursor: pointer;
+      transition: border-color .2s, color .2s;
+    }
+    .more-btn:hover { border-color: var(--gold); color: var(--gold); }
+    footer.site-foot {
+      text-align: center; padding: 10px 16px 44px; color: var(--muted);
+      font-size: .7rem; letter-spacing: .28em; text-indent: .28em; text-transform: uppercase;
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <div class="title-row">
-        <div class="title-left">
-          <h1>精品包即時圖鑑</h1>
-          <div class="meta" id="metaInfo">載入中...</div>
-        </div>
-        <div class="title-actions">
-          <button class="action-btn" id="notifyToggleBtn" type="button">🔔 訂閱通知</button>
-          <button class="action-btn" id="refreshBtn" type="button">↻ 重新整理</button>
-        </div>
-      </div>
-
-      <section class="notify-panel" id="notifyPanel">
-        <div><b>訂閱即時通知（付費）</b></div>
-        <div class="notify-help">訂閱付費頻道，商品一上架或降價就即時通知你。</div>
-        <div class="notify-row" id="subJoinBtns"></div>
-
-        <details class="admin-box">
-          <summary>管理者：目前推播狀態</summary>
-          <div class="notify-row" id="notifyChips">載入中...</div>
-          <div class="notify-help">
-            到 GitHub 的 Variables 編輯 <code>NOTIFY_CHANNELS</code>：
-            <code>tg</code>（只推 Telegram）、<code>dc</code>（只推 Discord）、
-            <code>tg,dc</code>（兩個都推）或 <code>none</code>（暫停推播）。修改後下一次自動更新生效。
-          </div>
-          <div class="notify-row">
-            <a class="link-btn" id="notifySettingsLink" target="_blank" rel="noopener"
-               href="https://github.com/playhere888-cat/2ndstreet-tracker/settings/variables/actions">前往 GitHub 修改推播平台 →</a>
-          </div>
-        </details>
-      </section>
-
-      <div class="controls">
-        <div class="tab-group" data-filter="source">
-          <button class="tab-btn active" data-value="all">全部</button>
-          <button class="tab-btn" data-value="2ndstreet">2nd STREET</button>
-          <button class="tab-btn" data-value="eco">ECO</button>
-          <button class="tab-btn" data-value="brandoff">BRAND OFF</button>
-        </div>
-
-        <div class="tab-group" data-filter="status">
-          <button class="tab-btn active" data-value="all" id="btnStatusAll">全部狀態</button>
-          <button class="tab-btn" data-value="new" id="btnStatusNew">新上架</button>
-          <button class="tab-btn" data-value="drop" id="btnStatusDrop">已降價</button>
-          <button class="tab-btn" data-value="bargain" id="btnStatusBargain">🔥 撿漏</button>
-        </div>
-
-        <select class="select-control" id="brandFilter">
-          <option value="">全部品牌</option>
-        </select>
-
-        <select class="select-control" id="sortFilter">
-          <option value="default">時間排序：最新上架優先</option>
-          <option value="price_asc">金額由低到高</option>
-          <option value="price_desc">金額由高到低</option>
-          <option value="bargain">撿漏優先：低於行情最多</option>
-        </select>
-
-        <input class="search-input" id="searchInput" type="search" placeholder="搜尋包款關鍵字..." />
-      </div>
+  <header class="masthead">
+    <div class="eyebrow">Maison Selection · Taipei</div>
+    <h1>精品包即時圖鑑</h1>
+    <div class="rule" aria-hidden="true">◆</div>
+    <div class="meta" id="metaInfo">載入中…</div>
+    <div class="title-actions">
+      <button class="action-btn" id="notifyToggleBtn" type="button">訂閱通知</button>
+      <button class="action-btn" id="refreshBtn" type="button">重新整理</button>
     </div>
   </header>
+
+  <section class="notify-panel" id="notifyPanel">
+    <div class="panel-title">訂閱即時通知</div>
+    <div class="notify-help">訂閱付費頻道，商品一上架或降價就即時通知你。</div>
+    <div class="notify-row" id="subJoinBtns"></div>
+    <details class="admin-box">
+      <summary>管理者：目前推播狀態</summary>
+      <div class="notify-row" id="notifyChips">載入中…</div>
+      <div class="notify-help">
+        到 GitHub 的 Variables 編輯 <code>NOTIFY_CHANNELS</code>：
+        <code>tg</code>（只推 Telegram）、<code>dc</code>（只推 Discord）、
+        <code>tg,dc</code>（兩個都推）或 <code>none</code>（暫停推播）。修改後下一次自動更新生效。
+      </div>
+      <div class="notify-row">
+        <a class="link-btn" id="notifySettingsLink" target="_blank" rel="noopener"
+           href="https://github.com/playhere888-cat/2ndstreet-tracker/settings/variables/actions">前往 GitHub 修改推播平台</a>
+      </div>
+    </details>
+  </section>
+
+  <div class="controls-bar">
+    <div class="controls">
+      <div class="tab-group" data-filter="source">
+        <button class="tab-btn active" data-value="all">全部</button>
+        <button class="tab-btn" data-value="2ndstreet">2nd STREET</button>
+        <button class="tab-btn" data-value="eco">ECO</button>
+        <button class="tab-btn" data-value="brandoff">BRAND OFF</button>
+      </div>
+      <div class="tab-group" data-filter="status">
+        <button class="tab-btn active" data-value="all" id="btnStatusAll">全部狀態</button>
+        <button class="tab-btn" data-value="new" id="btnStatusNew">新上架</button>
+        <button class="tab-btn" data-value="drop" id="btnStatusDrop">已降價</button>
+        <button class="tab-btn" data-value="bargain" id="btnStatusBargain">🔥 撿漏</button>
+      </div>
+      <select class="select-control" id="brandFilter" aria-label="品牌">
+        <option value="">全部品牌</option>
+      </select>
+      <select class="select-control" id="sortFilter" aria-label="排序">
+        <option value="default">最新上架優先</option>
+        <option value="price_asc">金額由低到高</option>
+        <option value="price_desc">金額由高到低</option>
+        <option value="bargain">撿漏優先</option>
+      </select>
+      <input class="search-input" id="searchInput" type="search" placeholder="搜尋包款" aria-label="搜尋包款" />
+    </div>
+  </div>
 
   <main>
     <div class="grid" id="grid"></div>
     <div class="empty" id="emptyState" style="display: none;">沒有符合條件的包款</div>
     <div class="more-wrap" id="moreWrap" style="display: none;"><button class="more-btn" id="moreBtn" type="button">顯示更多</button></div>
   </main>
+
+  <footer class="site-foot">2nd Street · Eco Ring · Brand Off</footer>
 
   <script>
     const state = { source: "all", status: "all", brand: "", sort: "default", query: "" };
@@ -594,6 +421,44 @@
       return 3;
     }
 
+    function cardHtml(item) {
+      const src = SOURCE_INFO[getSource(item)];
+      const drop = isDrop(item);
+      const name = item.name || item.title || "未命名商品";
+      const img = item.image || item.img || "";
+      const oldPrice = drop ? getOldPrice(item) : 0;
+      const statusBadge = drop ? '<span class="badge badge-drop">已降價</span>'
+        : isNew(item) ? '<span class="badge badge-new">新上架</span>' : "";
+      const bargainBadge = isBargain(item)
+        ? `<span class="badge badge-bargain">🔥 -${Math.round(item.discount_pct)}%</span>` : "";
+      const conditionRisk = /vintage|舊版|瑕疵|損傷|破損|掉色|泛黃/i.test(name);
+      const bargainNote = (item.discount_pct || 0) >= 20
+        ? `<span class="bargain-note">${item.bargain_label} -${Math.round(item.discount_pct)}%（同款中位 NT$${Number(item.market_median).toLocaleString("en-US")}）${conditionRisk || item.discount_pct >= 65 ? "・品相請先確認" : ""}</span>` : "";
+      const seen = formatSeen(item);
+      const viaYahoo = item.buy_channel === "yahoo";
+      return `
+        <article class="card">
+          <div class="thumb">
+            ${img ? `<img src="${esc(img)}" alt="${esc(name)}" loading="lazy" decoding="async" onerror="this.classList.add('broken')" />` : ""}
+            <div class="badges"><span class="badge">${src.label}</span>${statusBadge}${bargainBadge}</div>
+          </div>
+          <div class="body">
+            <div class="brand">${esc(item.brand || "其他")}</div>
+            <div class="name" title="${esc(name)}">${esc(name)}</div>
+            <div class="footer">
+              <div class="price-row">
+                <span class="price ${drop ? "drop" : ""}">NT$${getPrice(item).toLocaleString("en-US")}</span>
+                ${oldPrice ? `<span class="old-price">NT$${oldPrice.toLocaleString("en-US")}</span><span class="drop-amt">↓${Math.round((1 - getPrice(item) / oldPrice) * 100)}%</span>` : ""}
+              </div>
+              ${bargainNote}
+              ${viaYahoo ? `<span class="yahoo-note">Yahoo 購物中心較便宜（官網活動價 NT$${Number(item.official_price || 0).toLocaleString("en-US")}）</span>` : ""}
+              ${seen ? `<span class="seen-at">${seen}</span>` : ""}
+              <a class="link-btn ${viaYahoo ? "yahoo" : ""}" href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">${viaYahoo ? "到 Yahoo 購物中心" : "查看商品"}</a>
+            </div>
+          </div>
+        </article>`;
+    }
+
     function render() {
       const grid = document.getElementById("grid");
       const empty = document.getElementById("emptyState");
@@ -637,51 +502,7 @@
       const remaining = list.length - shownCount;
       moreWrap.style.display = remaining > 0 ? "block" : "none";
       document.getElementById("moreBtn").textContent = `顯示更多（還有 ${remaining} 件）`;
-      grid.innerHTML = list.slice(0, shownCount).map((item) => {
-        const src = SOURCE_INFO[getSource(item)];
-        const drop = isDrop(item);
-        const name = item.name || item.title || "未命名商品";
-        const img = item.image || item.img || "";
-        const price = "NT$" + getPrice(item).toLocaleString("en-US");
-        const oldPrice = drop ? getOldPrice(item) : 0;
-        const statusBadge = drop
-          ? '<span class="badge badge-drop">已降價</span>'
-          : isNew(item) ? '<span class="badge badge-new">新上架</span>' : "";
-        const bargainBadge = isBargain(item)
-          ? `<span class="badge badge-bargain">🔥 -${Math.round(item.discount_pct)}%</span>` : "";
-        const conditionRisk = /vintage|舊版|瑕疵|損傷|破損|掉色|泛黃/i.test(name);
-        const bargainNote = (item.discount_pct || 0) >= 20
-          ? `<span class="bargain-note">${item.bargain_label} -${Math.round(item.discount_pct)}%（同款中位 NT$${Number(item.market_median).toLocaleString("en-US")}）${conditionRisk || item.discount_pct >= 65 ? "・品相請先確認" : ""}</span>` : "";
-        const seen = formatSeen(item);
-        const viaYahoo = item.buy_channel === "yahoo";
-
-        return `
-          <article class="card">
-            <div class="thumb">
-              ${img ? `<img src="${esc(img)}" alt="${esc(name)}" loading="lazy" decoding="async" onerror="this.classList.add('broken')" />` : ""}
-              <div class="badges">
-                <span class="badge ${src.badge}">${src.label}</span>
-                ${statusBadge}
-                ${bargainBadge}
-              </div>
-            </div>
-            <div class="body">
-              <div class="brand">${esc(item.brand || "其他")}</div>
-              <div class="name" title="${esc(name)}">${esc(name)}</div>
-              <div class="footer">
-                <div class="price-row">
-                  <span class="price ${drop ? "drop" : ""}">${price}</span>
-                  ${oldPrice ? `<span class="old-price">NT$${oldPrice.toLocaleString("en-US")}</span><span class="drop-amt">↓${Math.round((1 - getPrice(item) / oldPrice) * 100)}%</span>` : ""}
-                </div>
-                ${bargainNote}
-                ${viaYahoo ? `<span class="yahoo-note">🛒 Yahoo 購物中心較便宜（官網活動價 NT$${Number(item.official_price || 0).toLocaleString("en-US")}）</span>` : ""}
-                ${seen ? `<span class="seen-at">${seen}</span>` : ""}
-                <a class="link-btn ${viaYahoo ? "yahoo" : ""}" href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">${viaYahoo ? "到 Yahoo 購物中心 →" : "查看商品 →"}</a>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
+      grid.innerHTML = list.slice(0, shownCount).map(cardHtml).join("");
     }
 
     let loadInFlight = false;
@@ -691,7 +512,7 @@
       const btn = document.getElementById("refreshBtn");
       if (isManual && btn) {
         btn.disabled = true;
-        btn.textContent = "更新中...";
+        btn.textContent = "更新中…";
       }
       try {
         // 手動刷新才破快取；自動刷新走 ETag 驗證，資料沒變回 304，不重抓整包
@@ -748,7 +569,7 @@
         loadInFlight = false;
         if (isManual && btn) {
           btn.disabled = false;
-          btn.textContent = "↻ 重新整理";
+          btn.textContent = "重新整理";
         }
       }
     }
