@@ -22,29 +22,37 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #faf8f4;
-      --surface: #fffdf9;
-      --ink: #1c1917;
-      --muted: #8a7f72;
-      --hairline: #e7dfd3;
-      --gold: #a98548;
-      --gold-soft: #f3ead9;
+      --bg: #f3eee1;
+      --surface: #fbf8ef;
+      --ink: #0d2b23;
+      --muted: #6e7a6c;
+      --hairline: #d9d2ba;
+      --gold: #a8823f;
+      --gold-soft: #ece1c6;
       --drop: #b3402e;
-      --thumb-bg: #f1ece3;
+      --thumb-bg: #e8e2cd;
+      --emerald: #0d2b23;
+      --emerald-deep: #08201a;
+      --champagne: #d3af6a;
+      --sand: #efe6cf;
       --serif: "Cormorant Garamond", "Noto Serif TC", "Songti TC", serif;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #141210;
-        --surface: #1d1a17;
-        --ink: #f0e9dd;
-        --muted: #a3988a;
-        --hairline: #38312a;
-        --gold: #c9a45c;
-        --gold-soft: #2e2718;
+        --bg: #081a15;
+        --surface: #0e2a21;
+        --ink: #efe8d5;
+        --muted: #a9b3a2;
+        --hairline: #24463a;
+        --gold: #d3af6a;
+        --gold-soft: #1d3a2e;
         --drop: #e08a76;
-        --thumb-bg: #26221e;
+        --thumb-bg: #123329;
+        --emerald: #0e2a21;
+        --emerald-deep: #05120e;
+        --champagne: #d3af6a;
+        --sand: #efe6cf;
       }
     }
     * { box-sizing: border-box; }
@@ -53,22 +61,22 @@
     :focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
 
     /* ---------- Masthead ---------- */
-    .masthead { position: relative; text-align: center; padding: 34px 16px 20px; }
-    .eyebrow { font-size: .68rem; letter-spacing: .42em; text-indent: .42em; color: var(--gold); text-transform: uppercase; }
+    .masthead { position: relative; text-align: center; padding: 38px 16px 26px; background: linear-gradient(180deg, var(--emerald) 0%, var(--emerald-deep) 100%); color: var(--sand); border-bottom: 2px solid var(--champagne); }
+    .eyebrow { font-size: .68rem; letter-spacing: .42em; text-indent: .42em; color: var(--champagne); text-transform: uppercase; }
     h1 { margin: 10px 0 6px; font-family: var(--serif); font-size: clamp(1.9rem, 6vw, 2.7rem); font-weight: 600; letter-spacing: .14em; text-indent: .14em; }
-    .rule { display: flex; align-items: center; gap: 12px; max-width: 340px; margin: 14px auto 12px; color: var(--gold); font-size: .6rem; }
-    .rule::before, .rule::after { content: ""; flex: 1; border-top: 1px solid var(--hairline); }
-    .meta { font-size: .74rem; letter-spacing: .08em; color: var(--muted); }
+    .rule { display: flex; align-items: center; gap: 12px; max-width: 340px; margin: 14px auto 12px; color: var(--champagne); font-size: .6rem; }
+    .rule::before, .rule::after { content: ""; flex: 1; border-top: 1px solid color-mix(in srgb, var(--champagne) 55%, transparent); }
+    .meta { font-size: .74rem; letter-spacing: .08em; color: color-mix(in srgb, var(--sand) 78%, transparent); }
     .title-actions { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
     @media (min-width: 900px) {
       .title-actions { position: absolute; top: 34px; right: 28px; margin-top: 0; }
     }
     .action-btn {
-      background: transparent; border: 1px solid var(--hairline); border-radius: 999px;
+      background: transparent; border: 1px solid color-mix(in srgb, var(--champagne) 60%, transparent); color: var(--sand); border-radius: 999px;
       padding: 7px 16px; font-size: .78rem; letter-spacing: .12em; cursor: pointer;
       transition: border-color .2s, color .2s, background .2s;
     }
-    .action-btn:hover, .action-btn.active { border-color: var(--gold); color: var(--gold); }
+    .action-btn:hover, .action-btn.active { border-color: var(--champagne); color: var(--champagne); }
     .action-btn:disabled { opacity: .5; cursor: default; }
 
     /* ---------- Notify panel ---------- */
@@ -132,7 +140,7 @@
       display: flex; flex-direction: column; overflow: hidden;
       transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
     }
-    .card:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: 0 14px 34px rgba(60, 48, 28, .12); }
+    .card:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: 0 14px 34px rgba(13, 43, 35, .18); }
     @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
     .thumb { position: relative; aspect-ratio: 1 / 1; background: var(--thumb-bg); overflow: hidden; }
     .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
@@ -180,9 +188,24 @@
     }
     .more-btn:hover { border-color: var(--gold); color: var(--gold); }
     footer.site-foot {
-      text-align: center; padding: 10px 16px 44px; color: var(--muted);
-      font-size: .7rem; letter-spacing: .28em; text-indent: .28em; text-transform: uppercase;
+      margin-top: 26px; padding: 30px 20px 40px; text-align: center;
+      background: linear-gradient(180deg, var(--emerald) 0%, var(--emerald-deep) 100%);
+      border-top: 2px solid var(--champagne); color: var(--sand);
     }
+    .foot-sources {
+      font-size: .7rem; letter-spacing: .28em; text-indent: .28em; text-transform: uppercase;
+      color: var(--champagne); margin-bottom: 18px;
+    }
+    .legal-note {
+      max-width: 760px; margin: 0 auto; text-align: left;
+      font-size: .72rem; line-height: 1.9; letter-spacing: .02em;
+      color: color-mix(in srgb, var(--sand) 82%, transparent);
+    }
+    .legal-note .legal-title {
+      display: block; text-align: center; margin-bottom: 8px;
+      font-size: .74rem; letter-spacing: .3em; text-indent: .3em; color: var(--champagne);
+    }
+    .legal-note p { margin: 0 0 6px; }
   </style>
 </head>
 <body>
@@ -249,7 +272,18 @@
     <div class="more-wrap" id="moreWrap" style="display: none;"><button class="more-btn" id="moreBtn" type="button">顯示更多</button></div>
   </main>
 
-  <footer class="site-foot">2nd Street · Eco Ring · Brand Off</footer>
+  <footer class="site-foot">
+    <div class="foot-sources">2nd Street · Eco Ring · Brand Off</div>
+    <div class="legal-note">
+      <span class="legal-title">免責聲明</span>
+      <p>本站為第三方資訊整理工具，非 2nd STREET、ECO Ring、BRAND OFF 及各精品品牌之官方網站，與上述業者及品牌之間亦無合作、代理或授權關係。</p>
+      <p>本站所載品牌名稱、商標與商品圖片，其權利均屬原權利人所有，僅供商品資訊識別之用。</p>
+      <p>商品價格、庫存與品相狀態以原銷售網站之即時資訊為準；本站不保證所載資訊之即時性與正確性，實際內容如有出入，概以原網站為準。</p>
+      <p>本站不販售商品、不經手任何交易，亦不保證商品之真偽與品相。購買、付款、退換貨及相關糾紛，請逕洽原銷售業者處理。</p>
+      <p>本站之「撿漏」評分與行情比較僅供參考，不構成購買建議；購買前請自行確認商品狀況與交易條件。</p>
+      <p>如權利人認為本站內容有侵害其權利之虞，請與本站聯繫，本站將儘速查證並移除相關內容。</p>
+    </div>
+  </footer>
 
   <script>
     const state = { source: "all", status: "all", brand: "", sort: "default", query: "" };
