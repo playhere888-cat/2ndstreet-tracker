@@ -93,12 +93,12 @@
     }
     .controls {
       max-width: 1240px; margin: 0 auto; padding: 12px 16px;
-      display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: center;
+      display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; justify-content: center;
     }
     .tab-group { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
     .tab-btn {
       background: transparent; border: 1px solid var(--hairline); border-radius: 999px;
-      padding: 6px 14px; font-size: .8rem; letter-spacing: .06em; cursor: pointer;
+      padding: 6px 11px; font-size: .78rem; letter-spacing: .06em; cursor: pointer;
       transition: background .2s, color .2s, border-color .2s;
     }
     .tab-btn:hover { border-color: var(--gold); }
@@ -107,8 +107,8 @@
       background: transparent; border: none; border-bottom: 1px solid var(--hairline);
       border-radius: 0; padding: 7px 4px; font-size: .82rem; letter-spacing: .04em;
     }
-    .search-input { min-width: 170px; }
-    .search-input::placeholder { color: var(--muted); letter-spacing: .1em; }
+    .search-input { min-width: 128px; flex: 0 1 170px; }
+    .search-input::placeholder { color: color-mix(in srgb, var(--ink) 55%, transparent); letter-spacing: .1em; }
     .select-control:focus, .search-input:focus { outline: none; border-bottom-color: var(--gold); }
 
     /* ---------- Grid & cards ---------- */
