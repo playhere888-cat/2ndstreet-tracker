@@ -439,60 +439,77 @@
     const isDrop = (item) => Boolean(item.price_dropped || item.is_price_drop || item.tags?.some((t) => t === "sale" || t === "bargain-sale"));
     const isNew = (item) => !isDrop(item) && Boolean(item.is_new || item.tags?.includes("new"));
 
-    // ---- 撿漏評分（與 core 的 bargain_score.py 同邏輯；資料已有欄位就用資料的）----
+    // ---- 撿漏評分（與 core 的 bargain_score.py 同邏輯；資料已有欄位就完全用資料的）----
     const MODEL_DICT = {
-      "LOUIS VUITTON": ["SPEEDY","NEVERFULL","ALMA","MULTI POCHETTE","POCHETTE ACCESSOIRES","POCHETTE","ON THE GO","ONTHEGO","DAUPHINE","TWIST","PETITE MALLE","KEEPALL","NOE","BUCKET","FELICIE","EASY POUCH","GRACEFUL","ARTSY","FAVORITE","CROISETTE","PASSY","VAVIN","LOCKME","CAPUCINES","CITY STEAMER"],
-      "CHANEL": ["CLASSIC FLAP","FLAP","BOY","WALLET ON CHAIN","WOC","GABRIELLE","19 BAG","22 BAG","DEAUVILLE","COCO HANDLE","TRENDY CC","VANITY","MINI SQUARE","CAMERA","HOBO","GRAND SHOPPING"],
-      "HERMES": ["BIRKIN","KELLY","CONSTANCE","GARDEN PARTY","PICOTIN","EVELYNE","LINDY","BOLIDE","HERBAG","ROULIS","HALZAN","GETA","TOOLBOX","CABAG","VICTORIA","PLUME","TRIM"],
-      "GUCCI": ["OPHIDIA","MARMONT","DIONYSUS","JACKIE","HORSEBIT","BLONDIE","BAMBOO","PADLOCK","SYLVIE","RAJAH","ZUMI","DIANA","ATTACHE"],
-      "CHRISTIAN DIOR": ["SADDLE","BOOK TOTE","LADY DIOR","DIORAMA","MONTAIGNE","CARO","BOBBY","DIORISSIMO","MISS DIOR","DIOR ADDICT"],
-      "CELINE": ["TEEN TRIOMPHE","TRIOMPHE","LUGGAGE","BELT BAG","AVA","16 BAG","CABAS","PHANTOM","TRAPEZE","CLASSIC BOX","BOX BAG"],
-      "PRADA": ["RE-EDITION","RE EDITION","CLEO","GALLERIA","SAFFIANO","NYLON","HOBO","BUCKET","SYMBOLE","MOON"],
-      "BOTTEGA VENETA": ["CASSETTE","MINI JODIE","JODIE","ANDIAMO","ARCO","POUCH","LOOP","SARDINE","KNOT"],
-      "SAINT LAURENT": ["LOULOU","NIKI","SUNSET","KATE","COLLEGE","SAC DE JOUR","PUFFER","LE 5 A 7","ICARE","SOLFERINO"],
-      "BALENCIAGA": ["HOURGLASS","LE CAGOLE","CAGOLE","NEO CLASSIC","CITY","VILLIE","DOWNTOWN","CRUSH","RODEO","BEL AIR"],
-      "LOEWE": ["PUZZLE","HAMMOCK","GATE","BALLOON","FLAMENCO","AMAZONA","BRACELET POUCH","LUNA","PASEO"],
-      "FENDI": ["BAGUETTE","PEEKABOO","SUNSHINE","MON TRESOR","FIRST","KAN I","BY THE WAY"],
-      "BURBERRY": ["LOLA","POCKET","TB BAG","NOTE","FREYA"],
+      "LOUIS VUITTON": ["SPEEDY","NEVERFULL","ALMA","MULTI POCHETTE","POCHETTE ACCESSOIRES","POCHETTE","ON THE GO","ONTHEGO","DAUPHINE","TWIST","PETITE MALLE","KEEPALL","NOE","BUCKET","FELICIE","EASY POUCH","GRACEFUL","ARTSY","FAVORITE","CROISETTE","PASSY","VAVIN","LOCKME","CAPUCINES","CITY STEAMER","NEONOE","PALM SPRINGS","MUSETTE","MONTSOURIS","CHRISTOPHER","CITE"],
+      "CHANEL": ["CLASSIC FLAP","FLAP","BOY","WALLET ON CHAIN","WOC","GABRIELLE","19 BAG","22 BAG","DEAUVILLE","COCO HANDLE","TRENDY CC","VANITY","MINI SQUARE","CAMERA","HOBO","GRAND SHOPPING","BIARRITZ","MEDALLION"],
+      "HERMES": ["BIRKIN","KELLY","CONSTANCE","GARDEN PARTY","PICOTIN","EVELYNE","LINDY","BOLIDE","HERBAG","ROULIS","HALZAN","GETA","TOOLBOX","CABAG","VICTORIA","PLUME","TRIM","ZIPENGO","IN-THE-LOOP","FOURBI"],
+      "GUCCI": ["OPHIDIA","MARMONT","DIONYSUS","JACKIE","HORSEBIT","BLONDIE","BAMBOO","PADLOCK","SYLVIE","RAJAH","ZUMI","DIANA","ATTACHE","SAVOY","EMBLEM"],
+      "CHRISTIAN DIOR": ["SADDLE","BOOK TOTE","LADY DIOR","DIORAMA","MONTAIGNE","CARO","BOBBY","DIORISSIMO","MISS DIOR","DIOR ADDICT","TOUJOURS"],
+      "CELINE": ["TEEN TRIOMPHE","TRIOMPHE","LUGGAGE","BELT BAG","AVA","16 BAG","CABAS","PHANTOM","TRAPEZE","CLASSIC BOX","BOX BAG","BOOGIE","CLAUDE","BESACE"],
+      "PRADA": ["RE-EDITION","RE EDITION","CLEO","GALLERIA","SAFFIANO","NYLON","HOBO","BUCKET","SYMBOLE","MOON","TRIANGLE"],
+      "BOTTEGA VENETA": ["CASSETTE","MINI JODIE","JODIE","ANDIAMO","ARCO","POUCH","LOOP","SARDINE","KNOT","POINT"],
+      "SAINT LAURENT": ["LOULOU","NIKI","SUNSET","KATE","COLLEGE","SAC DE JOUR","PUFFER","LE 5 A 7","ICARE","SOLFERINO","CASSANDRE","MANHATTAN","JAMIE"],
+      "BALENCIAGA": ["HOURGLASS","LE CAGOLE","CAGOLE","NEO CLASSIC","CITY","VILLIE","DOWNTOWN","CRUSH","RODEO","BEL AIR","VILLE"],
+      "LOEWE": ["PUZZLE","HAMMOCK","GATE","BALLOON","FLAMENCO","AMAZONA","BRACELET POUCH","LUNA","PASEO","GOYA"],
+      "FENDI": ["BAGUETTE","PEEKABOO","SUNSHINE","MON TRESOR","FIRST","KAN I","BY THE WAY","ZUCCHINO","ZUCCA"],
+      "BURBERRY": ["LOLA","POCKET","TB BAG","NOTE","FREYA","OLYMPIA","BANNER"],
       "GOYARD": ["SAINT LOUIS","ARTOIS","ANJOU","BELLECHASSE"]
     };
+    const BRAND_ALIASES = {"YVES SAINT LAURENT":"SAINT LAURENT","BURBERRY LONDON":"BURBERRY"};
     const CN_ALIASES = {"花園派對":"GARDEN PARTY","柏金":"BIRKIN","凱莉":"KELLY","康康":"CONSTANCE","菜籃子":"PICOTIN","馬鞍":"SADDLE","貝殼":"ALMA","凱旋門":"TRIOMPHE","笑臉":"LUGGAGE","雲朵":"POUCH","編織":"CASSETTE","沙漏":"HOURGLASS","機車":"CITY","法棍":"BAGUETTE"};
     function extractModel(brand, title) {
       const raw = title || "";
       const t = raw.toUpperCase().replace(/CITYLINK/g, " ").replace(/【[^】]*店】/g, " ");
-      const cands = MODEL_DICT[(brand || "").toUpperCase()] || [];
+      const brandKey = BRAND_ALIASES[(brand || "").toUpperCase()] || (brand || "").toUpperCase();
+      const cands = MODEL_DICT[brandKey] || [];
+      const sizeMatch = t.match(/\b(1[5-9]|2[0-9]|3[0-9]|4[0-5])\b/);
+      const size = sizeMatch ? sizeMatch[1] : "";
       for (const [cn, en] of Object.entries(CN_ALIASES)) {
-        if (raw.includes(cn) && cands.includes(en)) return en;
+        if (raw.includes(cn) && cands.includes(en)) return { model: en, size, brandKey };
       }
       for (const m of [...cands].sort((a, b) => b.length - a.length)) {
-        if (t.includes(m)) return m;
+        if (t.includes(m)) return { model: m, size, brandKey };
       }
-      return null;
+      return { model: null, size, brandKey };
     }
     function computeBargainScores(items) {
+      // core 已寫入撿漏欄位（即使值是 null）就完全信任 core，不在前端重算，
+      // 避免兩邊邏輯漂移、或公開延遲拿掉欄位的商品被前端算回來
+      if (items.some((it) => "bargain_score" in it)) return;
       const groups = new Map();
+      const sizedGroups = new Map();
+      const addTo = (map, key, it) => {
+        if (!map.has(key)) map.set(key, []);
+        map.get(key).push(it);
+      };
       for (const it of items) {
-        if (it.bargain_score != null) continue; // core 已算好就尊重資料
-        const brand = (it.brand || "").toUpperCase();
-        const model = extractModel(brand, it.title || it.name || "");
+        const { model, size, brandKey } = extractModel(it.brand, it.title || it.name || "");
         const price = Number(it.price || 0);
-        it._modelKey = model ? `${brand}|${model}` : null;
+        it._modelKey = model ? `${brandKey}|${model}` : null;
+        it._sizedKey = model && size ? `${it._modelKey}|${size}` : null;
         if (it._modelKey && price >= 3000) {
-          if (!groups.has(it._modelKey)) groups.set(it._modelKey, []);
-          groups.get(it._modelKey).push(it);
+          addTo(groups, it._modelKey, it);
+          if (it._sizedKey) addTo(sizedGroups, it._sizedKey, it);
         }
       }
-      const stats = new Map();
-      for (const [key, g] of groups) {
-        if (g.length < 5) continue;
-        const prices = g.map((x) => Number(x.price)).sort((a, b) => a - b);
-        const mid = Math.floor(prices.length / 2);
-        const median = prices.length % 2 ? prices[mid] : (prices[mid - 1] + prices[mid]) / 2;
-        stats.set(key, { median, n: g.length });
-      }
+      const statsOf = (map) => {
+        const stats = new Map();
+        for (const [key, g] of map) {
+          if (g.length < 5) continue;
+          const prices = g.map((x) => Number(x.price)).sort((a, b) => a - b);
+          const mid = Math.floor(prices.length / 2);
+          const median = prices.length % 2 ? prices[mid] : (prices[mid - 1] + prices[mid]) / 2;
+          stats.set(key, { median, n: g.length });
+        }
+        return stats;
+      };
+      const stats = statsOf(groups);
+      const sizedStats = statsOf(sizedGroups);
       for (const it of items) {
-        if (it.bargain_score != null) continue;
-        const st = it._modelKey ? stats.get(it._modelKey) : null;
+        // 同尺寸樣本夠多就用同尺寸行情（Speedy 20/30 差一倍），不足退回全型號
+        const st = (it._sizedKey && sizedStats.get(it._sizedKey)) ||
+                   (it._modelKey && stats.get(it._modelKey)) || null;
         const price = Number(it.price || 0);
         if (!st || price < 3000) continue;
         const discount = (st.median - price) / st.median * 100;
