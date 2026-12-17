@@ -222,7 +222,7 @@
 
   <section class="notify-panel" id="notifyPanel">
     <div class="panel-title">訂閱即時通知</div>
-    <div class="notify-help">訂閱付費頻道，商品一上架或降價就即時通知你。</div>
+    <div class="notify-help">免費圖鑑延遲 1 小時、免費頻道延遲 2 小時；訂閱付費頻道，商品一上架或降價就即時通知你。</div>
     <div class="notify-row" id="subJoinBtns"></div>
     <details class="admin-box">
       <summary>管理者：目前推播狀態</summary>
@@ -590,8 +590,9 @@
           (m) => formatTaipei24h(m)
         );
 
+        const delayNote = data.public_delay_hours > 0 ? `｜免費版延遲 ${data.public_delay_hours} 小時` : "";
         document.getElementById("metaInfo").textContent =
-          `${summary}｜共 ${allItems.length} 件（${countText}）`;
+          `${summary}｜共 ${allItems.length} 件（${countText}）${delayNote}`;
 
         const prevBrand = state.brand;
         const brands = [...new Set(allItems.map((i) => (i.brand || "").trim()).filter(Boolean))].sort();
