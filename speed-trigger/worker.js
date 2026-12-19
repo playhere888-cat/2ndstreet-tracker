@@ -1,5 +1,5 @@
 // 2ndstreet-tracker 外部觸發器（Cloudflare Workers Cron）
-// 每 5 分鐘檢查：若上一個 crawl run 已結束，就觸發新的 workflow_dispatch。
+// 每 30 分鐘檢查：若上一個 crawl run 已結束，就觸發新的 workflow_dispatch。
 // GitHub 內建排程（*/30，實際中位間隔約 114 分鐘）留作備援，不用刪。
 //
 // 需要的 secret（wrangler secret put GH_TOKEN）：
