@@ -31,6 +31,7 @@ async function maybeDispatch(env) {
   const now = new Date();
   const utcMinutes = now.getUTCHours() * 60 + now.getUTCMinutes();
   if (utcMinutes > 12 * 60) return "outside hours";
+  if (now.getUTCHours() === 1) return "skip: 09:00-09:59 沒有上新";
 
   // 上一個 run 還在跑/排隊就跳過，避免 queue 堆積（workflow 有 concurrency 保護，
   // 但堆太多會讓通知變成批次、失去即時性）
