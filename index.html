@@ -167,7 +167,7 @@
     .price.drop { color: var(--drop); }
     .old-price { font-size: .74rem; color: var(--muted); text-decoration: line-through; }
     .drop-amt { font-size: .72rem; font-weight: 700; color: var(--drop); letter-spacing: .06em; }
-    .bargain-note { font-size: .74rem; color: var(--gold); font-weight: 600; letter-spacing: .03em; }
+    .bargain-note { overflow-wrap: anywhere; font-size: .74rem; color: var(--gold); font-weight: 600; letter-spacing: .03em; }
     .yahoo-note { font-size: .72rem; color: #7c5cbf; }
     .seen-at { font-size: .7rem; color: var(--muted); letter-spacing: .06em; }
     .link-btn {
@@ -311,7 +311,7 @@
       <p>本站所載品牌名稱、商標與商品圖片，其權利均屬原權利人所有，僅供商品資訊識別之用。</p>
       <p>商品價格、庫存與品相狀態以原銷售網站之即時資訊為準；本站不保證所載資訊之即時性與正確性，實際內容如有出入，概以原網站為準。</p>
       <p>本站不販售商品、不經手任何交易，亦不保證商品之真偽與品相。購買、付款、退換貨及相關糾紛，請逕洽原銷售業者處理。</p>
-      <p>本站之「撿漏」評分與行情比較僅供參考，不構成購買建議；購買前請自行確認商品狀況與交易條件。</p>
+      <p>本站之「撿漏」評分、行情區間為同款在架價格分布估計（下架不等於成交，非成交價），僅供參考，不構成購買建議；購買前請自行確認商品狀況與交易條件。</p>
       <p>如權利人認為本站內容有侵害其權利之虞，請與本站聯繫，本站將儘速查證並移除相關內容。</p>
     </div>
   </footer>
@@ -409,7 +409,8 @@
           const prices = g.map((x) => Number(x.price)).sort((a, b) => a - b);
           const mid = Math.floor(prices.length / 2);
           const median = prices.length % 2 ? prices[mid] : (prices[mid - 1] + prices[mid]) / 2;
-          stats.set(key, { median, n: g.length });
+          const pct = (q) => prices[Math.min(prices.length - 1, Math.max(0, Math.round(q * (prices.length - 1))))];
+          stats.set(key, { median, p25: pct(0.25), p75: pct(0.75), n: g.length });
         }
         return stats;
       };
@@ -417,10 +418,10 @@
       const sizedStats = statsOf(sizedGroups);
       for (const it of items) {
         // 同尺寸樣本夠多就用同尺寸行情（Speedy 20/30 差一倍），不足退回全型號
-        const st = (it._sizedKey && sizedStats.get(it._sizedKey)) ||
-                   (it._modelKey && stats.get(it._modelKey)) || null;
+        const sizedSt = it._sizedKey ? sizedStats.get(it._sizedKey) : null;
+        const st = sizedSt || (it._modelKey && stats.get(it._modelKey)) || null;
         const price = Number(it.price || 0);
-        if (!st || price < 3000) continue;
+        if (!st || price < 3000) { it.confidence = it.confidence || "low"; continue; }
         const discount = (st.median - price) / st.median * 100;
         it.discount_pct = Math.round(discount * 10) / 10;
         it.market_median = Math.round(st.median);
@@ -429,6 +430,13 @@
         it.bargain_score = Math.max(0, Math.min(100, Math.round(
           discount >= 0 ? 50 + Math.min(discount, 60) / 60 * 45
                         : 50 + Math.max(discount, -50) / 50 * 30)));
+        // 評分 v2：區間估價＋信心（與 bargain_score.py 同公式）
+        it.est_low = Math.round(st.p25);
+        it.est_high = Math.round(st.p75);
+        let conf = st.n >= 15 ? "high" : st.n >= 8 ? "medium" : "low";
+        if (!sizedSt || (st.p75 - st.p25) / st.median > 0.8)
+          conf = { high: "medium", medium: "low", low: "low" }[conf];
+        it.confidence = conf;
       }
     }
     const isBargain = (item) => (item.discount_pct || 0) >= 40;
@@ -516,6 +524,17 @@
       const conditionRisk = /vintage|舊版|瑕疵|損傷|破損|掉色|泛黃/i.test(name);
       const bargainNote = (item.discount_pct || 0) >= 20 && item.bargain_label && item.market_median
         ? `<span class="bargain-note">${esc(item.bargain_label)} -${Math.round(item.discount_pct)}%（同款中位 NT$${Number(item.market_median).toLocaleString("en-US")}）${conditionRisk || item.discount_pct >= 65 ? "・品相請先確認" : ""}</span>` : "";
+      const confZh = { high: "高", medium: "中", low: "低" }[item.confidence] || "低";
+      const listedDays = Number.isInteger(item.listed_days) ? item.listed_days
+        : (getTimeStamp(item) ? Math.max(0, Math.floor((Date.now() - getTimeStamp(item)) / 86400000)) : null);
+      const dropPct = typeof item.drop_pct === "number" ? item.drop_pct
+        : (oldPrice ? Math.round((1 - getPrice(item) / oldPrice) * 100) : 0);
+      const v2Parts = [];
+      if (item.est_low && item.est_high)
+        v2Parts.push(`同款區間 NT$${Number(item.est_low).toLocaleString("en-US")}–${Number(item.est_high).toLocaleString("en-US")}・樣本 ${item.sample_size || 0}・信心${confZh}`);
+      if (dropPct >= 5) v2Parts.push(`自身降價 ${Math.round(dropPct)}%`);
+      if (listedDays !== null && listedDays >= 1) v2Parts.push(`上架 ${listedDays} 天`);
+      const v2Note = v2Parts.length ? `<span class="bargain-note">${esc(v2Parts.join("・"))}</span>` : "";
       const seen = formatSeen(item);
       const viaYahoo = item.buy_channel === "yahoo";
       return `
@@ -533,6 +552,7 @@
                 ${oldPrice ? `<span class="old-price">NT$${oldPrice.toLocaleString("en-US")}</span><span class="drop-amt">↓${Math.round((1 - getPrice(item) / oldPrice) * 100)}%</span>` : ""}
               </div>
               ${bargainNote}
+              ${v2Note}
               ${whyMatch(item) ? `<span class="bargain-note">${esc(whyMatch(item))}</span>` : ""}
               ${viaYahoo ? `<span class="yahoo-note">Yahoo 購物中心較便宜（官網活動價 NT$${Number(item.official_price || 0).toLocaleString("en-US")}）</span>` : ""}
               ${seen ? `<span class="seen-at">${seen}</span>` : ""}
