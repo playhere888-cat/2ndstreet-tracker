@@ -34,6 +34,14 @@ async function tg(env, method, payload) {
 const dm = (env, chatId, text) =>
   tg(env, "sendMessage", { chat_id: chatId, text, disable_web_page_preview: true }).catch(() => {});
 
+// 固定時間比對字串，避免用回應時間猜出 secret
+function safeEqual(a, b) {
+  if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
 const key = (userId) => `user:${userId}`;
 const load = async (env, userId) => {
   const raw = await env.TRIALS.get(key(userId));
@@ -194,8 +202,12 @@ export default {
     const url = new URL(request.url);
     if (request.method === "GET") return new Response("trial bot ok");
     if (url.pathname !== "/webhook") return new Response("not found", { status: 404 });
-    if (env.WEBHOOK_SECRET &&
-        request.headers.get("x-telegram-bot-api-secret-token") !== env.WEBHOOK_SECRET) {
+    // 沒設定 WEBHOOK_SECRET 時一律拒絕：否則任何人都能偽造「管理者」訊息（例如 /grant）領到付費頻道
+    if (!env.WEBHOOK_SECRET) {
+      console.log("WEBHOOK_SECRET 未設定，拒絕所有 webhook（請在 Worker 設定 secret 並重新 setWebhook）");
+      return new Response("webhook secret not configured", { status: 503 });
+    }
+    if (!safeEqual(request.headers.get("x-telegram-bot-api-secret-token") || "", env.WEBHOOK_SECRET)) {
       return new Response("forbidden", { status: 403 });
     }
     const update = await request.json().catch(() => ({}));
