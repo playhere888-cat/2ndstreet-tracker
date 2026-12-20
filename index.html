@@ -331,7 +331,21 @@
     const AUTO_REFRESH_MS = 5 * 60 * 1000;
 
     // 管理者推播狀態只在網址加上 ?admin 時顯示
-    if (/[?&#]admin\b/.test(location.search + location.hash)) document.body.classList.add("admin");
+    // 用 ?admin 開過一次，或連點標題 5 下，這台裝置之後都會記住是管理者
+    (function adminMode() {
+      const KEY = "2ndstreet-is-admin";
+      let remembered = false;
+      try { remembered = localStorage.getItem(KEY) === "1"; } catch (e) {}
+      if (/[?&#]admin\b/.test(location.search + location.hash) || remembered) document.body.classList.add("admin");
+      let taps = 0, timer = null;
+      document.querySelector(".masthead h1")?.addEventListener("click", () => {
+        taps += 1; clearTimeout(timer); timer = setTimeout(() => { taps = 0; }, 2000);
+        if (taps < 5) return;
+        taps = 0;
+        try { localStorage.setItem(KEY, "1"); } catch (e) {}
+        location.reload();
+      });
+    })();
 
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const safeUrl = (u) => (/^https?:\/\//i.test(String(u || "")) ? String(u) : "#");
@@ -855,7 +869,8 @@
       const today = tpeDay(0);
       let counted = false;
       try { counted = localStorage.getItem(DAY_KEY) === today; } catch (e) {}
-      const call = (verb, key) => fetch(`${API}/${verb}/${NS}/${key}`, { cache: "no-store" })
+      const withTimeout = (ms) => { const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal; };
+      const call = (verb, key) => fetch(`${API}/${verb}/${NS}/${key}`, { cache: "no-store", signal: withTimeout(10000) })
         .then((r) => {
           if (r.ok) return r.json();
           if (verb === "get" && r.status === 404) return { value: 0 }; // 還沒有人計數過
