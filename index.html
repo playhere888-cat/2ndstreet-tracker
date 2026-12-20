@@ -861,13 +861,18 @@
           if (verb === "get" && r.status === 404) return { value: 0 }; // 還沒有人計數過
           throw new Error(`counter ${r.status}`);
         }).then((j) => Number(j.value) || 0).catch(() => null);
+      const statEl = document.getElementById("viewStats");
+      if (isAdmin) { statEl.textContent = "👀 瀏覽人數載入中…"; statEl.classList.add("ready"); }
       const verb = skip || counted ? "get" : "hit";
       Promise.all([call(verb, `d${today}`), call(verb, "total"), isAdmin ? call("get", `d${tpeDay(1)}`) : 0])
         .then(([day, total, yday]) => {
-          if (day === null || total === null) return;
+          if (day === null || total === null) {
+            if (isAdmin) statEl.textContent = "👀 瀏覽人數暫時讀不到，稍後重新整理";
+            return;
+          }
           if (verb === "hit") { try { localStorage.setItem(DAY_KEY, today); } catch (e) {} }
           if (!isAdmin) return;
-          const el = document.getElementById("viewStats");
+          const el = statEl;
           const fmt = (n) => Number(n || 0).toLocaleString("zh-TW");
           el.textContent = `👀 今日訪客 ${fmt(day)} · 昨日 ${fmt(yday)} · 累計 ${fmt(total)} 人次`;
           el.classList.add("ready");
