@@ -16,3 +16,8 @@
 
 ## 驗證
 - 改完看連續多次實際執行與通知送達才回報恢復；分清備好／已推送／已上線。
+
+## 共通 skills（2026-12-20）
+- `skills/verify-before-claim/SKILL.md`：宣稱完成前附證據，分清備好／推送／上線。
+- `skills/systematic-debugging/SKILL.md`：先找根源附數字，不從查不到推論。
+- `skills/plan-first/SKILL.md`：多步驟先列計畫、驗證方式與紅線。
