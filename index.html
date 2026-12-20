@@ -263,6 +263,37 @@
         <option value="bargain">撿漏優先</option>
       </select>
       <input class="search-input" id="searchInput" type="search" placeholder="搜尋包款" aria-label="搜尋包款" />
+      <select class="select-control" id="catFilter" aria-label="品類">
+        <option value="">全部品類</option>
+        <option value="肩背">肩背包</option>
+        <option value="斜背">斜背包</option>
+        <option value="手提">手提包</option>
+        <option value="後背">後背包</option>
+        <option value="托特">托特包</option>
+        <option value="錢包">錢包</option>
+        <option value="手拿">手拿包</option>
+      </select>
+      <select class="select-control" id="sizeFilter" aria-label="尺寸">
+        <option value="">全部尺寸</option>
+        <option value="mini">Mini（≤20）</option>
+        <option value="small">小（21–25）</option>
+        <option value="mid">中（26–30）</option>
+        <option value="large">大（31+）</option>
+      </select>
+      <select class="select-control" id="priceFilter" aria-label="價格上限">
+        <option value="0">不限價格</option>
+        <option value="10000">NT$1 萬內</option>
+        <option value="20000">NT$2 萬內</option>
+        <option value="30000">NT$3 萬內</option>
+        <option value="50000">NT$5 萬內</option>
+      </select>
+      <select class="select-control" id="discountFilter" aria-label="最低低於行情">
+        <option value="0">不限評分</option>
+        <option value="20">低於行情 20%+</option>
+        <option value="40">🔥 低於行情 40%+</option>
+        <option value="60">低於行情 60%+</option>
+      </select>
+      <button class="tab-btn" id="myBargainBtn" type="button" title="只顯示符合我的條件的撿漏">⭐ 只看我的🔥</button>
     </div>
   </div>
 
@@ -286,7 +317,12 @@
   </footer>
 
   <script>
-    const state = { source: "all", status: "all", brand: "", sort: "default", query: "" };
+    const PREF_KEY = "2ndstreet-prefs-v1";
+    const state = { source: "all", status: "all", brand: "", sort: "default", query: "",
+                    cat: "", size: "", priceMax: 0, minDiscount: 0, myBargain: false };
+    try { Object.assign(state, JSON.parse(localStorage.getItem(PREF_KEY) || "{}")); } catch (e) {}
+    const savePrefs = () => { try { localStorage.setItem(PREF_KEY, JSON.stringify(state)); } catch (e) {} };
+    const personalActive = () => Boolean(state.cat || state.size || state.priceMax || state.minDiscount || state.myBargain);
     let allItems = [];
     let lastUpdated = "";
     const AUTO_REFRESH_MS = 5 * 60 * 1000;
@@ -497,12 +533,50 @@
                 ${oldPrice ? `<span class="old-price">NT$${oldPrice.toLocaleString("en-US")}</span><span class="drop-amt">↓${Math.round((1 - getPrice(item) / oldPrice) * 100)}%</span>` : ""}
               </div>
               ${bargainNote}
+              ${whyMatch(item) ? `<span class="bargain-note">${esc(whyMatch(item))}</span>` : ""}
               ${viaYahoo ? `<span class="yahoo-note">Yahoo 購物中心較便宜（官網活動價 NT$${Number(item.official_price || 0).toLocaleString("en-US")}）</span>` : ""}
               ${seen ? `<span class="seen-at">${seen}</span>` : ""}
               <a class="link-btn ${viaYahoo ? "yahoo" : ""}" href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">${viaYahoo ? "到 Yahoo 購物中心" : "查看商品"}</a>
             </div>
           </div>
         </article>`;
+    }
+
+    const CAT_KEYWORDS = {
+      "肩背": ["肩背", "肩包", "SHOULDER"], "斜背": ["斜背", "側背", "CROSSBODY", "MESSENGER"],
+      "手提": ["手提", "TOTE HANDLE", "HANDBAG"], "後背": ["後背", "雙肩", "BACKPACK"],
+      "托特": ["托特", "TOTE"], "錢包": ["錢包", "皮夾", "WALLET", "PURSE"],
+      "手拿": ["手拿", "晚宴", "CLUTCH", "POCHETTE"],
+    };
+    const itemSize = (item) => {
+      const m = String(item.model_key || "").match(/\|(\d{2})$/);
+      if (m) return Number(m[1]);
+      const t = String(item.name || item.title || "").toUpperCase();
+      const sm = t.match(/\b(1[5-9]|2[0-9]|3[0-9]|4[0-5])\b/);
+      return sm ? Number(sm[1]) : 0;
+    };
+    const sizeBucket = (n) => (!n ? "" : n <= 20 ? "mini" : n <= 25 ? "small" : n <= 30 ? "mid" : "large");
+    function matchPersonal(item) {
+      if (state.myBargain && !isBargain(item)) return false;
+      if (state.minDiscount && (item.discount_pct || 0) < state.minDiscount) return false;
+      if (state.priceMax && getPrice(item) > state.priceMax) return false;
+      if (state.size && sizeBucket(itemSize(item)) !== state.size) return false;
+      if (state.cat) {
+        const text = `${item.name || item.title || ""}`.toUpperCase();
+        if (!CAT_KEYWORDS[state.cat].some((k) => text.includes(k))) return false;
+      }
+      return true;
+    }
+    function whyMatch(item) {
+      if (!personalActive()) return "";
+      const parts = [];
+      if (state.brand) parts.push(state.brand);
+      if (state.cat) parts.push(state.cat);
+      const sz = itemSize(item);
+      if (state.size && sz) parts.push(`尺寸 ${sz}`);
+      if (state.priceMax) parts.push(`NT$${state.priceMax.toLocaleString("en-US")} 內`);
+      if ((item.discount_pct || 0) >= 20) parts.push(`低於行情 ${Math.round(item.discount_pct)}%`);
+      return parts.length ? `⭐ 符合你的條件：${parts.join("・")}` : "";
     }
 
     function render() {
@@ -519,6 +593,7 @@
         if (state.status === "bargain" && !isBargain(item)) return false;
         if (state.brand && (item.brand || "").trim() !== state.brand) return false;
         if (q && !`${item.brand || ""} ${item.name || item.title || ""}`.toLowerCase().includes(q)) return false;
+        if (!matchPersonal(item)) return false;
         return true;
       });
 
@@ -681,6 +756,7 @@
         group.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         state[group.dataset.filter] = btn.dataset.value;
+        savePrefs();
         shownCount = PAGE_SIZE;
         render();
       });
@@ -688,12 +764,14 @@
 
     document.getElementById("brandFilter").addEventListener("change", (e) => {
       state.brand = e.target.value;
+      savePrefs();
       shownCount = PAGE_SIZE;
       render();
     });
 
     document.getElementById("sortFilter").addEventListener("change", (e) => {
       state.sort = e.target.value;
+      savePrefs();
       shownCount = PAGE_SIZE;
       render();
     });
@@ -703,10 +781,40 @@
       clearTimeout(searchTimer);
       searchTimer = setTimeout(() => {
         state.query = e.target.value.trim();
+        savePrefs();
         shownCount = PAGE_SIZE;
         render();
       }, 200);
     });
+
+    for (const [id, key, num] of [["catFilter", "cat"], ["sizeFilter", "size"],
+                                  ["priceFilter", "priceMax", 1], ["discountFilter", "minDiscount", 1]]) {
+      const el = document.getElementById(id);
+      el.value = String(state[key] ?? (num ? 0 : ""));
+      el.addEventListener("change", (e) => {
+        state[key] = num ? Number(e.target.value) : e.target.value;
+        savePrefs();
+        shownCount = PAGE_SIZE;
+        render();
+      });
+    }
+    const myBtn = document.getElementById("myBargainBtn");
+    const paintMyBtn = () => myBtn.classList.toggle("active", state.myBargain);
+    paintMyBtn();
+    myBtn.addEventListener("click", () => {
+      state.myBargain = !state.myBargain;
+      paintMyBtn();
+      savePrefs();
+      shownCount = PAGE_SIZE;
+      render();
+    });
+    // 還原上次的來源/狀態/排序/搜尋
+    document.querySelectorAll(".tab-group[data-filter]").forEach((group) => {
+      group.querySelectorAll(".tab-btn").forEach((b) =>
+        b.classList.toggle("active", b.dataset.value === state[group.dataset.filter]));
+    });
+    document.getElementById("sortFilter").value = state.sort;
+    document.getElementById("searchInput").value = state.query;
 
     loadData(false);
     setInterval(() => { if (!document.hidden) loadData(false); }, AUTO_REFRESH_MS);
