@@ -102,6 +102,8 @@
     .sub-note { color: var(--muted); font-size: .75rem; align-self: center; }
     .admin-box { display: none; margin-top: 14px; border-top: 1px solid var(--hairline); padding-top: 10px; text-align: left; }
     body.admin .admin-box { display: block; }
+    .view-stats { display: none; margin-top: 10px; font-size: .74rem; letter-spacing: .08em; color: var(--champagne); }
+    body.admin .view-stats.ready { display: block; }
     .admin-box summary { cursor: pointer; color: var(--muted); font-size: .78rem; letter-spacing: .1em; }
 
     /* ---------- Controls ---------- */
@@ -214,6 +216,7 @@
     <h1>精品包即時圖鑑</h1>
     <div class="rule" aria-hidden="true">◆</div>
     <div class="meta" id="metaInfo">載入中…</div>
+    <div class="view-stats" id="viewStats" aria-live="polite"></div>
     <div class="title-actions">
       <button class="action-btn" id="notifyToggleBtn" type="button">訂閱通知</button>
       <button class="action-btn" id="refreshBtn" type="button">重新整理</button>
@@ -835,6 +838,40 @@
     });
     document.getElementById("sortFilter").value = state.sort;
     document.getElementById("searchInput").value = state.query;
+
+    // 瀏覽人數（Abacus 免費計數器，不需帳號）：同一個瀏覽器每天只算一次；管理者（?admin）不計入，只看數字
+    (function viewCounter() {
+      const API = "https://abacus.jasoncameron.dev";
+      const NS = "playhere888-2ndst-tracker";
+      const DAY_KEY = "2ndstreet-viewed-day";
+      const ADMIN_KEY = "2ndstreet-is-admin";
+      const isAdmin = document.body.classList.contains("admin");
+      try { if (isAdmin) localStorage.setItem(ADMIN_KEY, "1"); } catch (e) {}
+      let skip = isAdmin;
+      try { skip = skip || localStorage.getItem(ADMIN_KEY) === "1"; } catch (e) {}
+      const tpeDay = (offsetDays) => new Date(Date.now() + 8 * 3600e3 - offsetDays * 86400e3)
+        .toISOString().slice(0, 10).replace(/-/g, "");
+      const today = tpeDay(0);
+      let counted = false;
+      try { counted = localStorage.getItem(DAY_KEY) === today; } catch (e) {}
+      const call = (verb, key) => fetch(`${API}/${verb}/${NS}/${key}`, { cache: "no-store" })
+        .then((r) => {
+          if (r.ok) return r.json();
+          if (verb === "get" && r.status === 404) return { value: 0 }; // 還沒有人計數過
+          throw new Error(`counter ${r.status}`);
+        }).then((j) => Number(j.value) || 0).catch(() => null);
+      const verb = skip || counted ? "get" : "hit";
+      Promise.all([call(verb, `d${today}`), call(verb, "total"), isAdmin ? call("get", `d${tpeDay(1)}`) : 0])
+        .then(([day, total, yday]) => {
+          if (day === null || total === null) return;
+          if (verb === "hit") { try { localStorage.setItem(DAY_KEY, today); } catch (e) {} }
+          if (!isAdmin) return;
+          const el = document.getElementById("viewStats");
+          const fmt = (n) => Number(n || 0).toLocaleString("zh-TW");
+          el.textContent = `👀 今日訪客 ${fmt(day)} · 昨日 ${fmt(yday)} · 累計 ${fmt(total)} 人次`;
+          el.classList.add("ready");
+        });
+    })();
 
     loadData(false);
     setInterval(() => { if (!document.hidden) loadData(false); }, AUTO_REFRESH_MS);
