@@ -349,7 +349,8 @@
     const PAGE_SIZE = 120;
     let shownCount = PAGE_SIZE;
     const isDrop = (item) => Boolean(item.price_dropped || item.is_price_drop || item.tags?.some((t) => t === "sale" || t === "bargain-sale"));
-    const isNew = (item) => !isDrop(item) && Boolean(item.is_new || item.tags?.includes("new"));
+    // 新上架標籤只保留 NEW_DAYS（3 天）：以爬蟲算好的 is_new 為準；舊資料沒有這個欄位時才看分類
+    const isNew = (item) => !isDrop(item) && Boolean(item.is_new ?? item.tags?.includes("new"));
 
     // ---- 撿漏評分（與 core 的 bargain_score.py 同邏輯；資料已有欄位就完全用資料的）----
     const MODEL_DICT = {
