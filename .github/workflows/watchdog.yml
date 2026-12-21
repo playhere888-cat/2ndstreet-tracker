@@ -1,0 +1,78 @@
+name: 爬蟲看門狗（出錯才私訊）
+
+# 不跑爬蟲、不碰私人程式，只看執行結果與 results.json。正常時什麼都不發。
+on:
+  # 爬蟲每次跑完：抓整次失敗、逾時（工作內的檢查來不及發時由這裡補發）
+  workflow_run:
+    workflows: ["2nd STREET & ECO 精品包自動爬蟲"]
+    types: [completed]
+  # 台灣時間 11:00、15:00、19:00 檢查圖鑑是否太久沒更新（排程沒在跑也抓得到）
+  schedule:
+    - cron: '0 3,7,11 * * *'
+  workflow_dispatch:
+    inputs:
+      simulate:
+        description: '發一則模擬的失敗警報到管理者 Telegram（測試用，不爬資料、不影響真正的提醒）'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: watchdog
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    # 爬蟲成功的那幾次直接跳過，不開機器
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 檢出程式碼
+        uses: actions/checkout@v5
+
+      - name: 還原看門狗狀態
+        if: ${{ github.event_name != 'workflow_dispatch' }}
+        uses: actions/cache/restore@v4
+        with:
+          path: .watchdog
+          key: watchdog-state-${{ github.run_id }}
+          restore-keys: watchdog-state-
+
+      - name: 模擬失敗警報（測試）
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.simulate }}
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_ADMIN_CHAT_ID: ${{ secrets.TG_ADMIN_CHAT_ID }}
+        run: python3 .github/scripts/watchdog.py test
+
+      - name: 整次執行失敗或逾時
+        if: ${{ github.event_name == 'workflow_run' }}
+        env:
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          GITHUB_TOKEN: ${{ github.token }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_ADMIN_CHAT_ID: ${{ secrets.TG_ADMIN_CHAT_ID }}
+        run: python3 .github/scripts/watchdog.py run
+
+      - name: 圖鑑是否太久沒更新
+        if: ${{ github.event_name == 'schedule' }}
+        env:
+          STALE_HOURS: '3'
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/workflows/crawl.yml
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_ADMIN_CHAT_ID: ${{ secrets.TG_ADMIN_CHAT_ID }}
+        run: python3 .github/scripts/watchdog.py stale
+
+      - name: 保存看門狗狀態
+        if: ${{ always() && github.event_name != 'workflow_dispatch' && hashFiles('.watchdog/state.json') != '' }}
+        uses: actions/cache/save@v4
+        with:
+          path: .watchdog
+          key: watchdog-state-${{ github.run_id }}-${{ github.run_attempt }}
