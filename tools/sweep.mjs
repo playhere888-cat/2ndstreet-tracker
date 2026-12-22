@@ -220,15 +220,44 @@ for (const width of WIDTHS) {
   ok((await btnText('btnStatusNew')).includes(`(${R.metrics.new_count})`), `${tag} 新上架計數`, await btnText('btnStatusNew'));
   ok((await btnText('btnStatusDrop')).includes(`(${R.metrics.drop_count})`), `${tag} 已降價計數`, await btnText('btnStatusDrop'));
 
+  // 新版面:價值主張/試用入口/篩選收納/首屏
+  const tagline = await page.locator('.tagline').innerText();
+  ok(tagline.includes('三站聚合') && tagline.includes('撿漏評分'), `${tag} 價值主張`, tagline);
+  const trialTop = await page.evaluate(() => document.querySelector('.title-actions a[href="https://t.me/playhere888_trial2_bot"]')?.textContent || '');
+  ok(trialTop.includes('免費試用'), `${tag} 首屏試用入口`, trialTop);
+  const firstScreen = await page.evaluate(() => {
+    const vh = innerHeight;
+    const cards = [...document.querySelectorAll('#grid .card')].map(c => c.getBoundingClientRect());
+    const head = document.querySelector('.masthead').getBoundingClientRect().height;
+    const bar = document.querySelector('.controls-bar').getBoundingClientRect().height;
+    return { full: cards.filter(r => r.top >= 0 && r.bottom <= vh).length,
+             visible: cards.filter(r => r.top < vh && r.bottom > 0).length,
+             firstTop: Math.round(cards[0]?.top || 0), pct: Math.round((head + bar) / vh * 100) };
+  });
+  if (width === WIDTHS[0]) R.metrics.first_screen_390 = firstScreen;
+  ok(firstScreen.full >= 2, `${tag} 首屏完整看到≥2張卡`, JSON.stringify(firstScreen));
+  const adminVisible = await page.evaluate(() => getComputedStyle(document.querySelector('.admin-box')).display !== 'none' && document.body.classList.contains('admin'));
+  ok(!adminVisible, `${tag} 管理者區塊預設隱藏`);
+  if (width < 600) {
+    ok(!(await page.locator('#filterPanel').isVisible()), `${tag} 手機篩選預設收納`);
+    await page.click('#filterToggleBtn'); await page.waitForTimeout(200);
+    ok(await page.locator('#filterPanel').isVisible(), `${tag} 篩選展開`);
+    if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `filters-${width}.png`) });
+  } else {
+    ok(await page.locator('#filterPanel').isVisible(), `${tag} 桌機篩選外露`);
+  }
+
   // 逐鍵:來源分頁
   for (const s of ['2ndstreet', 'eco', 'brandoff']) {
     await page.click(`.tab-group[data-filter="source"] .tab-btn[data-value="${s}"]`);
     await page.waitForTimeout(250);
     const expect = Math.min(bySrc[s] || 0, 60);
     ok(await cards(page) === expect, `${tag} 來源分頁 ${s}`, `cards=${await cards(page)} expect=${expect}`);
-    const badges = await page.evaluate(() => [...document.querySelectorAll('#grid .card .badges .badge:first-child')].map(b => b.textContent));
+    const srcTags = await page.evaluate(() => [...document.querySelectorAll('#grid .card .source-tag')].map(b => b.textContent));
     const label = { '2ndstreet': '2ND STREET', eco: 'ECO', brandoff: 'BRAND OFF' }[s];
-    ok(badges.every(b => b === label), `${tag} 來源分頁 ${s} 卡片來源正確`);
+    ok(srcTags.length > 0 && srcTags.every(b => b === '來源 ' + label), `${tag} 來源分頁 ${s} 卡片來源正確`);
+    const imgBadges = await page.evaluate(() => [...document.querySelectorAll('#grid .card .badges .badge')].map(b => b.textContent));
+    ok(imgBadges.every(b => !/2ND STREET|BRAND OFF|^ECO$/.test(b)), `${tag} 圖片徽章只留主要標籤`);
   }
   await page.click('.tab-group[data-filter="source"] .tab-btn[data-value="all"]'); await page.waitForTimeout(250);
 
@@ -265,6 +294,8 @@ for (const width of WIDTHS) {
 
   await page.fill('#searchInput', 'zzzz不存在的包款zzzz'); await page.waitForTimeout(500);
   ok(await cards(page) === 0 && await page.locator('#emptyState').isVisible(), `${tag} 搜尋無結果顯示空狀態`);
+  await page.click('#emptyClearBtn'); await page.waitForTimeout(300);
+  ok(await cards(page) > 0, `${tag} 空狀態清除篩選回到全部`, `cards=${await cards(page)}`);
   await page.fill('#searchInput', 'CHANEL'); await page.waitForTimeout(500);
   const searchCards = await page.evaluate(() => [...document.querySelectorAll('#grid .card')].map(c => c.textContent.toUpperCase().includes('CHANEL')));
   ok(searchCards.length > 0 && searchCards.every(Boolean), `${tag} 搜尋CHANEL有結果且相關`, `cards=${searchCards.length}`);
@@ -273,7 +304,10 @@ for (const width of WIDTHS) {
   // 個人化篩選:品類/尺寸/價格/評分/只看我的
   await page.selectOption('#priceFilter', '10000'); await page.waitForTimeout(250);
   ps = await prices(); ok(ps.length > 0 && ps.every(v => v <= 10000), `${tag} 價格上限1萬`, `cards=${ps.length} max=${Math.max(...ps, 0)}`);
-  await page.selectOption('#priceFilter', '0'); await page.waitForTimeout(200);
+  ok((await page.locator('#filterCountBadge').innerText()) === '1', `${tag} 篩選徽章計數1`);
+  ok(await page.locator('#activeChips .active-chip').isVisible(), `${tag} 已選標籤列可見`);
+  await page.click('#activeChips .active-chip'); await page.waitForTimeout(250);
+  ok((await page.locator('#filterCountBadge').innerText()) === '0', `${tag} 點標籤移除篩選`);
   await page.selectOption('#discountFilter', '40'); await page.waitForTimeout(250);
   ok(await cards(page) === Math.min(R.metrics.bargains40, 60), `${tag} 評分篩選40%+`, `cards=${await cards(page)}`);
   await page.selectOption('#discountFilter', '0'); await page.waitForTimeout(200);
@@ -406,6 +440,16 @@ for (const width of WIDTHS) {
   ok(layout, '[dark] 無橫向捲動');
   if (SHOTS) await page.screenshot({ path: path.join(SHOTS, 'dark-1280.png') });
   ok(errs.filter(e => !/favicon/.test(e)).length === 0, '[dark] 無console錯誤', errs.slice(0, 2).join(' | '));
+  await ctx.close();
+}
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage();
+  await installRoutes(page);
+  await page.goto(base + '?admin', { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => document.querySelectorAll('#grid .card').length > 0, null, { timeout: 30000 });
+  await page.click('#notifyToggleBtn'); await page.waitForTimeout(200);
+  ok(await page.locator('.admin-box').isVisible(), '[admin] ?admin才顯示管理者區塊');
   await ctx.close();
 }
 {

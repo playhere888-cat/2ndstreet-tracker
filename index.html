@@ -62,13 +62,16 @@
     :focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
 
     /* ---------- Masthead ---------- */
-    .masthead { position: relative; text-align: center; padding: 38px 16px 26px; background: linear-gradient(180deg, var(--emerald) 0%, var(--emerald-deep) 100%); color: var(--sand); border-bottom: 2px solid var(--champagne); }
+    .masthead { position: relative; text-align: center; padding: 24px 16px 18px; background: linear-gradient(180deg, var(--emerald) 0%, var(--emerald-deep) 100%); color: var(--sand); border-bottom: 2px solid var(--champagne); }
     .eyebrow { font-size: .68rem; letter-spacing: .42em; text-indent: .42em; color: var(--champagne); text-transform: uppercase; }
-    h1 { margin: 10px 0 6px; font-family: var(--serif); font-size: clamp(1.9rem, 6vw, 2.7rem); font-weight: 600; letter-spacing: .14em; text-indent: .14em; }
-    .rule { display: flex; align-items: center; gap: 12px; max-width: 340px; margin: 14px auto 12px; color: var(--champagne); font-size: .6rem; }
+    h1 { margin: 6px 0 4px; font-family: var(--serif); font-size: clamp(1.9rem, 6vw, 2.7rem); font-weight: 600; letter-spacing: .14em; text-indent: .14em; }
+    .rule { display: flex; align-items: center; gap: 12px; max-width: 340px; margin: 8px auto 8px; color: var(--champagne); font-size: .6rem; }
     .rule::before, .rule::after { content: ""; flex: 1; border-top: 1px solid color-mix(in srgb, var(--champagne) 55%, transparent); }
-    .meta { font-size: .74rem; letter-spacing: .08em; color: color-mix(in srgb, var(--sand) 78%, transparent); }
-    .title-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
+    .tagline { font-size: .82rem; letter-spacing: .14em; color: var(--sand); margin-top: 2px; }
+    .meta { font-size: .72rem; margin-top: 5px; letter-spacing: .08em; color: color-mix(in srgb, var(--sand) 78%, transparent); }
+    .title-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+    .action-btn.primary { background: var(--champagne); border-color: var(--champagne); color: var(--emerald-deep); font-weight: 700; }
+    a.action-btn { text-decoration: none; display: inline-flex; align-items: center; min-height: 40px; }
     .follow-count {
       display: inline-block; min-width: 20px; padding: 1px 6px; margin-left: 6px; border-radius: 999px;
       background: var(--champagne); color: var(--emerald-deep); font-weight: 700; letter-spacing: 0;
@@ -112,16 +115,20 @@
     .follow-bar.open { display: flex; }
     .follow-bar a { color: var(--gold); }
     .follow-brand-btn {
-      background: transparent; border: none; color: var(--gold); cursor: pointer;
-      font-size: .74rem; letter-spacing: .08em; padding: 6px 4px; min-height: 36px; text-align: center;
+      position: absolute; right: 8px; bottom: 8px; z-index: 2;
+      background: color-mix(in srgb, var(--surface) 90%, transparent); border: 1px solid var(--hairline);
+      border-radius: 999px; backdrop-filter: blur(4px);
+      color: var(--gold); cursor: pointer; font-size: .68rem; letter-spacing: .04em;
+      padding: 4px 10px; min-height: 36px; white-space: nowrap;
     }
+    .follow-brand-btn:hover { border-color: var(--gold); }
     .follow-note { font-size: .74rem; color: var(--gold); font-weight: 600; letter-spacing: .03em; overflow-wrap: anywhere; }
     @media (min-width: 900px) {
       .title-actions { position: absolute; top: 34px; right: 28px; margin-top: 0; }
     }
     .action-btn {
       background: transparent; border: 1px solid color-mix(in srgb, var(--champagne) 60%, transparent); color: var(--sand); border-radius: 999px;
-      padding: 9px 16px; font-size: .78rem; letter-spacing: .12em; cursor: pointer;
+      padding: 8px 14px; font-size: .78rem; letter-spacing: .1em; cursor: pointer; min-height: 40px;
       transition: border-color .2s, color .2s, background .2s;
     }
     .action-btn:hover, .action-btn.active { border-color: var(--champagne); color: var(--champagne); }
@@ -161,14 +168,62 @@
       backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
       border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline);
     }
-    .controls {
-      max-width: 1240px; margin: 0 auto; padding: 12px 16px;
-      display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; justify-content: center;
+    .controls { max-width: 1240px; margin: 0 auto; padding: 10px 16px 12px; }
+    .status-strip {
+      display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; padding-bottom: 2px;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
     }
-    .tab-group { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    .status-strip::-webkit-scrollbar { display: none; }
+    .status-strip .tab-btn { flex: 0 0 auto; white-space: nowrap; }
+    .search-row { display: flex; gap: 10px; align-items: center; margin-top: 8px; }
+    .search-row .search-input { flex: 1 1 auto; min-width: 0; }
+    .filter-toggle {
+      flex: 0 0 auto; background: transparent; border: 1px solid var(--hairline); border-radius: 999px;
+      padding: 8px 16px; font-size: .8rem; letter-spacing: .1em; cursor: pointer; min-height: 40px;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .filter-toggle:hover, .filter-toggle.open { border-color: var(--gold); color: var(--gold); }
+    .filter-count {
+      display: none; min-width: 20px; padding: 1px 6px; border-radius: 999px;
+      background: var(--gold); color: #fff; font-weight: 700; font-size: .72rem; text-align: center;
+    }
+    .filter-count.on { display: inline-block; }
+    .filter-panel { display: none; }
+    .filter-panel.open {
+      display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center;
+      margin-top: 10px; padding-top: 12px; border-top: 1px dashed var(--hairline);
+    }
+    .active-chips { display: none; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
+    .active-chips.on { display: flex; }
+    .active-chip {
+      display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--gold); color: var(--gold);
+      border-radius: 999px; padding: 2px 4px 2px 10px; font-size: .74rem; min-height: 36px; background: transparent; cursor: pointer;
+    }
+    .clear-filters {
+      background: transparent; border: none; color: var(--muted); cursor: pointer;
+      font-size: .76rem; letter-spacing: .08em; min-height: 36px; padding: 4px 6px; text-decoration: underline;
+    }
+    .tab-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .controls .status-strip { flex-wrap: nowrap; }
+    @media (min-width: 768px) {
+      .masthead { padding: 20px 16px 16px; }
+      .controls {
+        padding: 12px 16px; display: grid; grid-template-columns: 1fr 340px;
+        column-gap: 18px; align-items: center;
+      }
+      .status-strip { justify-content: flex-start; overflow-x: visible; flex-wrap: wrap; }
+      .search-row { margin-top: 0; }
+      .filter-toggle { display: none; }
+      .filter-panel {
+        grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 12px;
+        align-items: center; justify-content: center; margin-top: 8px;
+        padding-top: 10px; border-top: 1px dashed var(--hairline);
+      }
+      .active-chips { grid-column: 1 / -1; justify-content: center; }
+    }
     .tab-btn {
       background: transparent; border: 1px solid var(--hairline); border-radius: 999px;
-      padding: 9px 12px; font-size: .78rem; letter-spacing: .06em; cursor: pointer;
+      padding: 8px 12px; font-size: .78rem; letter-spacing: .05em; cursor: pointer; min-height: 38px;
       transition: background .2s, color .2s, border-color .2s;
     }
     .tab-btn:hover { border-color: var(--gold); }
@@ -177,12 +232,12 @@
       background: transparent; border: none; border-bottom: 1px solid var(--hairline);
       border-radius: 0; padding: 10px 4px; font-size: .82rem; letter-spacing: .04em;
     }
-    .search-input { min-width: 128px; flex: 0 1 170px; }
+    .search-input { min-height: 40px; }
     .search-input::placeholder { color: color-mix(in srgb, var(--ink) 55%, transparent); letter-spacing: .1em; }
     .select-control:focus, .search-input:focus { outline: none; border-bottom-color: var(--gold); }
 
     /* ---------- Grid & cards ---------- */
-    main { max-width: 1240px; margin: 0 auto; padding: 26px 16px 10px; }
+    main { max-width: 1240px; margin: 0 auto; padding: 18px 16px 10px; min-height: 60vh; }
     .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     @media (min-width: 768px) { .grid { grid-template-columns: repeat(4, 1fr); gap: 22px; } }
     .card {
@@ -197,39 +252,52 @@
     .card:hover .thumb img { transform: scale(1.04); }
     @media (prefers-reduced-motion: reduce) { .thumb img { transition: none; } }
     .thumb img.broken { display: none; }
-    .badges { position: absolute; top: 10px; left: 10px; display: flex; gap: 5px; flex-wrap: wrap; }
+    .badges { position: absolute; top: 8px; left: 8px; display: flex; gap: 5px; flex-wrap: wrap; max-width: calc(100% - 16px); }
     .badge {
       font-size: .62rem; letter-spacing: .14em; padding: 3px 8px;
       background: color-mix(in srgb, var(--surface) 88%, transparent); color: var(--ink);
       border: 1px solid var(--hairline); backdrop-filter: blur(4px);
     }
-    .badge-bargain { background: var(--gold); border-color: var(--gold); color: #fff; font-weight: 700; }
-    .badge-drop { color: var(--drop); border-color: var(--drop); }
-    .body { padding: 14px 14px 16px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
-    .brand { font-size: .68rem; font-weight: 700; letter-spacing: .24em; color: var(--gold); text-transform: uppercase; }
+    .badge-bargain { background: var(--gold); border-color: var(--gold); color: #fff; font-weight: 700; font-size: .7rem; }
+    .badge-new { background: var(--emerald); border-color: var(--emerald); color: var(--sand); font-weight: 700; }
+    .badge-drop { color: var(--drop); border-color: color-mix(in srgb, var(--drop) 55%, transparent); font-size: .58rem; opacity: .92; }
+    .body { padding: 11px 12px 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .source-tag { font-size: .58rem; letter-spacing: .12em; color: var(--muted); white-space: nowrap; }
+    .brand { font-size: .64rem; white-space: nowrap; font-weight: 700; letter-spacing: .08em; color: var(--gold); text-transform: uppercase; }
     .name {
-      font-size: .86rem; line-height: 1.45; flex: 1;
+      font-size: .84rem; line-height: 1.4; flex: 1;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
-    .footer { border-top: 1px solid var(--hairline); padding-top: 10px; display: flex; flex-direction: column; gap: 5px; }
+    .footer { border-top: 1px solid var(--hairline); padding-top: 8px; display: flex; flex-direction: column; gap: 4px; }
     .price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
-    .price { font-family: var(--serif); font-size: 1.22rem; font-weight: 700; letter-spacing: .04em; }
+    .price { font-family: var(--serif); font-size: 1.18rem; font-weight: 700; letter-spacing: .04em; }
     .price.drop { color: var(--drop); }
     .old-price { font-size: .74rem; color: var(--muted); text-decoration: line-through; }
     .drop-amt { font-size: .72rem; font-weight: 700; color: var(--drop); letter-spacing: .06em; }
     .bargain-note { overflow-wrap: anywhere; font-size: .74rem; color: var(--gold); font-weight: 600; letter-spacing: .03em; }
+    .detail-note { overflow-wrap: anywhere; font-size: .68rem; color: var(--muted); letter-spacing: .02em; line-height: 1.5; }
     .yahoo-note { font-size: .72rem; color: #7c5cbf; }
     .seen-at { font-size: .7rem; color: var(--muted); letter-spacing: .06em; }
     .link-btn {
       margin-top: 6px; text-align: center; text-decoration: none;
       border: 1px solid var(--ink); color: var(--ink);
-      font-size: .78rem; letter-spacing: .22em; text-indent: .22em; padding: 9px 10px;
+      font-size: .78rem; letter-spacing: .22em; text-indent: .22em; padding: 8px 10px; min-height: 38px; display: flex; align-items: center; justify-content: center;
       transition: background .2s, color .2s;
     }
     .link-btn:hover { background: var(--ink); color: var(--bg); }
     .link-btn.yahoo { border-color: #7c5cbf; color: #7c5cbf; }
     .link-btn.yahoo:hover { background: #7c5cbf; color: #fff; }
+    .skeleton { aspect-ratio: 1 / 1.35; border: 1px solid var(--hairline); background: linear-gradient(160deg, var(--surface), var(--thumb-bg)); opacity: .7; }
+    .back-top {
+      position: fixed; right: 16px; bottom: 20px; z-index: 20; width: 46px; height: 46px;
+      border-radius: 999px; border: 1px solid var(--gold); background: var(--surface); color: var(--gold);
+      font-size: 1.05rem; cursor: pointer; box-shadow: 0 8px 22px rgba(13,43,35,.22);
+      opacity: 0; pointer-events: none; transition: opacity .2s;
+    }
+    .back-top.show { opacity: 1; pointer-events: auto; }
     .empty { text-align: center; padding: 70px 16px; color: var(--muted); font-family: var(--serif); font-size: 1.1rem; letter-spacing: .2em; }
+    .empty .clear-filters { display: block; margin: 14px auto 0; font-size: .85rem; color: var(--gold); }
     .more-wrap { text-align: center; padding: 34px 16px 44px; }
     .more-btn {
       background: transparent; border: 1px solid var(--hairline); border-radius: 999px;
@@ -260,6 +328,14 @@
     @media (max-width: 767px) {
       /* 篩選列在手機會折成多列，黏住會擋掉近半畫面，改為不黏 */
       .controls-bar { position: static; }
+      .masthead { padding: 18px 14px 14px; }
+      .eyebrow { font-size: .6rem; }
+      h1 { font-size: 1.72rem; }
+      .rule { display: none; }
+      .tagline { font-size: .78rem; letter-spacing: .08em; }
+      .title-actions { display: grid; grid-template-columns: 1fr 1fr; max-width: 420px; margin-left: auto; margin-right: auto; }
+      .title-actions .action-btn { justify-content: center; text-align: center; }
+      main { padding-top: 14px; }
       /* iOS Safari 對 <16px 的輸入框會自動放大整頁 */
       .select-control, .search-input, .follow-input { font-size: 16px; }
     }
@@ -270,10 +346,12 @@
     <div class="eyebrow">Maison Selection · Taipei</div>
     <h1>精品包即時圖鑑</h1>
     <div class="rule" aria-hidden="true">◆</div>
+    <div class="tagline">三站聚合・撿漏評分・免費延遲 1 小時，即時版先看</div>
     <div class="meta" id="metaInfo">載入中…</div>
     <div class="view-stats" id="viewStats" aria-live="polite"></div>
     <div class="title-actions">
-      <button class="action-btn" id="followToggleBtn" type="button">🔔 追蹤上新<span class="follow-count zero" id="followCountBadge">0</span></button>
+      <button class="action-btn primary" id="followToggleBtn" type="button">🔔 追蹤上新<span class="follow-count zero" id="followCountBadge">0</span></button>
+      <a class="action-btn" href="https://t.me/playhere888_trial2_bot" target="_blank" rel="noopener noreferrer">免費試用 2 天即時推播</a>
       <button class="action-btn" id="notifyToggleBtn" type="button">訂閱通知</button>
       <button class="action-btn" id="refreshBtn" type="button">重新整理</button>
     </div>
@@ -332,60 +410,66 @@
 
   <div class="controls-bar">
     <div class="controls">
-      <div class="tab-group" data-filter="source">
-        <button class="tab-btn active" data-value="all">全部</button>
-        <button class="tab-btn" data-value="2ndstreet">2nd STREET</button>
-        <button class="tab-btn" data-value="eco">ECO</button>
-        <button class="tab-btn" data-value="brandoff">BRAND OFF</button>
-      </div>
-      <div class="tab-group" data-filter="status">
-        <button class="tab-btn active" data-value="all" id="btnStatusAll">全部狀態</button>
-        <button class="tab-btn" data-value="new" id="btnStatusNew">新上架</button>
-        <button class="tab-btn" data-value="drop" id="btnStatusDrop">已降價</button>
-        <button class="tab-btn" data-value="bargain" id="btnStatusBargain">🔥 撿漏</button>
-        <button class="tab-btn" data-value="follow" id="btnStatusFollow">🔔 追蹤上新</button>
-      </div>
-      <select class="select-control" id="brandFilter" aria-label="品牌">
-        <option value="">全部品牌</option>
-      </select>
-      <select class="select-control" id="sortFilter" aria-label="排序">
-        <option value="default">最新上架優先</option>
-        <option value="price_asc">金額由低到高</option>
-        <option value="price_desc">金額由高到低</option>
-        <option value="bargain">撿漏優先</option>
-      </select>
+      <div class="tab-group status-strip" data-filter="status">
+              <button class="tab-btn active" data-value="all" id="btnStatusAll">全部狀態</button>
+              <button class="tab-btn" data-value="new" id="btnStatusNew">新上架</button>
+              <button class="tab-btn" data-value="drop" id="btnStatusDrop">已降價</button>
+              <button class="tab-btn" data-value="bargain" id="btnStatusBargain">🔥 撿漏</button>
+              <button class="tab-btn" data-value="follow" id="btnStatusFollow">🔔 追蹤上新</button>
+            </div>
+      <div class="search-row">
       <input class="search-input" id="searchInput" type="search" placeholder="搜尋包款" aria-label="搜尋包款" />
+        <button class="filter-toggle" id="filterToggleBtn" type="button" aria-expanded="false">篩選<span class="filter-count" id="filterCountBadge">0</span></button>
+      </div>
+      <div class="active-chips" id="activeChips"></div>
+      <div class="filter-panel" id="filterPanel">
+      <div class="tab-group" data-filter="source">
+              <button class="tab-btn active" data-value="all">全部</button>
+              <button class="tab-btn" data-value="2ndstreet">2nd STREET</button>
+              <button class="tab-btn" data-value="eco">ECO</button>
+              <button class="tab-btn" data-value="brandoff">BRAND OFF</button>
+            </div>
+      <select class="select-control" id="brandFilter" aria-label="品牌">
+              <option value="">全部品牌</option>
+            </select>
+      <select class="select-control" id="sortFilter" aria-label="排序">
+              <option value="default">最新上架優先</option>
+              <option value="price_asc">金額由低到高</option>
+              <option value="price_desc">金額由高到低</option>
+              <option value="bargain">撿漏優先</option>
+            </select>
       <select class="select-control" id="catFilter" aria-label="品類">
-        <option value="">全部品類</option>
-        <option value="肩背">肩背包</option>
-        <option value="斜背">斜背包</option>
-        <option value="手提">手提包</option>
-        <option value="後背">後背包</option>
-        <option value="托特">托特包</option>
-        <option value="錢包">錢包</option>
-        <option value="手拿">手拿包</option>
-      </select>
+              <option value="">全部品類</option>
+              <option value="肩背">肩背包</option>
+              <option value="斜背">斜背包</option>
+              <option value="手提">手提包</option>
+              <option value="後背">後背包</option>
+              <option value="托特">托特包</option>
+              <option value="錢包">錢包</option>
+              <option value="手拿">手拿包</option>
+            </select>
       <select class="select-control" id="sizeFilter" aria-label="尺寸">
-        <option value="">全部尺寸</option>
-        <option value="mini">Mini（≤20）</option>
-        <option value="small">小（21–25）</option>
-        <option value="mid">中（26–30）</option>
-        <option value="large">大（31+）</option>
-      </select>
+              <option value="">全部尺寸</option>
+              <option value="mini">Mini（≤20）</option>
+              <option value="small">小（21–25）</option>
+              <option value="mid">中（26–30）</option>
+              <option value="large">大（31+）</option>
+            </select>
       <select class="select-control" id="priceFilter" aria-label="價格上限">
-        <option value="0">不限價格</option>
-        <option value="10000">NT$1 萬內</option>
-        <option value="20000">NT$2 萬內</option>
-        <option value="30000">NT$3 萬內</option>
-        <option value="50000">NT$5 萬內</option>
-      </select>
+              <option value="0">不限價格</option>
+              <option value="10000">NT$1 萬內</option>
+              <option value="20000">NT$2 萬內</option>
+              <option value="30000">NT$3 萬內</option>
+              <option value="50000">NT$5 萬內</option>
+            </select>
       <select class="select-control" id="discountFilter" aria-label="最低低於行情">
-        <option value="0">不限評分</option>
-        <option value="20">低於行情 20%+</option>
-        <option value="40">🔥 低於行情 40%+</option>
-        <option value="60">低於行情 60%+</option>
-      </select>
+              <option value="0">不限評分</option>
+              <option value="20">低於行情 20%+</option>
+              <option value="40">🔥 低於行情 40%+</option>
+              <option value="60">低於行情 60%+</option>
+            </select>
       <button class="tab-btn" id="myBargainBtn" type="button" title="只顯示符合我的條件的撿漏">⭐ 只看我的🔥</button>
+      </div>
     </div>
   </div>
 
@@ -397,10 +481,12 @@
   </div>
 
   <main>
-    <div class="grid" id="grid"></div>
-    <div class="empty" id="emptyState" style="display: none;">沒有符合條件的包款</div>
+    <div class="grid" id="grid" aria-busy="true"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+    <div class="empty" id="emptyState" style="display: none;"><span id="emptyText">沒有符合條件的包款</span><button class="clear-filters" id="emptyClearBtn" type="button">清除篩選看全部</button></div>
     <div class="more-wrap" id="moreWrap" style="display: none;"><button class="more-btn" id="moreBtn" type="button">顯示更多</button></div>
   </main>
+
+  <button class="back-top" id="backTopBtn" type="button" aria-label="回到頂部">↑</button>
 
   <footer class="site-foot">
     <div class="foot-sources">2nd Street · Eco Ring · Brand Off</div>
@@ -433,22 +519,8 @@
     let lastUpdated = "";
     const AUTO_REFRESH_MS = 5 * 60 * 1000;
 
-    // 管理者推播狀態只在網址加上 ?admin 時顯示
-    // 用 ?admin 開過一次，或連點標題 5 下，這台裝置之後都會記住是管理者
-    (function adminMode() {
-      const KEY = "2ndstreet-is-admin";
-      let remembered = false;
-      try { remembered = localStorage.getItem(KEY) === "1"; } catch (e) {}
-      if (/[?&#]admin\b/.test(location.search + location.hash) || remembered) document.body.classList.add("admin");
-      let taps = 0, timer = null;
-      document.querySelector(".masthead h1")?.addEventListener("click", () => {
-        taps += 1; clearTimeout(timer); timer = setTimeout(() => { taps = 0; }, 2000);
-        if (taps < 5) return;
-        taps = 0;
-        try { localStorage.setItem(KEY, "1"); } catch (e) {}
-        location.reload();
-      });
-    })();
+    // 管理者推播狀態只有網址帶 ?admin 時才顯示，一般使用者看不到工程後台
+    if (/[?&#]admin\b/.test(location.search + location.hash)) document.body.classList.add("admin");
 
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const safeUrl = (u) => (/^https?:\/\//i.test(String(u || "")) ? String(u) : "#");
@@ -755,7 +827,7 @@
         v2Parts.push(`同款區間 NT$${Number(item.est_low).toLocaleString("en-US")}–${Number(item.est_high).toLocaleString("en-US")}・樣本 ${item.sample_size || 0}・信心${confZh}`);
       if (dropPct >= 5) v2Parts.push(`自身降價 ${Math.round(dropPct)}%`);
       if (listedDays !== null && listedDays >= 1) v2Parts.push(`上架 ${listedDays} 天`);
-      const v2Note = v2Parts.length ? `<span class="bargain-note">${esc(v2Parts.join("・"))}</span>` : "";
+      const v2Note = v2Parts.length ? `<span class="detail-note">${esc(v2Parts.join("・"))}</span>` : "";
       const seen = formatSeen(item);
       const why = whyMatch(item);
       const followHits = state.status === "follow" ? followMatches(item) : [];
@@ -768,7 +840,8 @@
         <article class="card" data-ts="${getTimeStamp(item)}">
           <div class="thumb">
             ${img ? `<img src="${esc(img)}" alt="${esc(name)}" loading="lazy" decoding="async" onerror="this.classList.add('broken')" />` : ""}
-            <div class="badges"><span class="badge">${src.label}</span>${statusBadge}${bargainBadge}</div>
+            <div class="badges">${bargainBadge}${statusBadge}</div>
+            ${brandName ? `<button class="follow-brand-btn" type="button" data-follow-brand="${esc(brandName)}" title="${brandFollowed ? "取消追蹤" : "追蹤"} ${esc(brandName)} 上新">${brandFollowed ? "✓ 已追蹤" : "＋追蹤上新"}</button>` : ""}
           </div>
           <div class="body">
             <div class="brand">${esc(item.brand || "其他")}</div>
@@ -783,9 +856,8 @@
               ${followNote}
               ${why ? `<span class="bargain-note">${esc(why)}</span>` : ""}
               ${viaYahoo ? `<span class="yahoo-note">Yahoo 購物中心較便宜（官網活動價 NT$${Number(item.official_price || 0).toLocaleString("en-US")}）</span>` : ""}
-              ${seen ? `<span class="seen-at">${seen}</span>` : ""}
+              <span class="seen-at">${seen ? `${seen}・` : ""}<span class="source-tag">來源 ${src.label}</span></span>
               <a class="link-btn ${viaYahoo ? "yahoo" : ""}" href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">${viaYahoo ? "到 Yahoo 購物中心" : "查看商品"}</a>
-              ${brandName ? `<button class="follow-brand-btn" type="button" data-follow-brand="${esc(brandName)}">${brandFollowed ? `✓ 已追蹤 ${esc(brandName)} 上新` : `＋ 追蹤 ${esc(brandName)} 上新`}</button>` : ""}
             </div>
           </div>
         </article>`;
@@ -828,8 +900,64 @@
       return parts.length ? `⭐ 符合你的條件：${parts.join("・")}` : "";
     }
 
+    // ---- 篩選收納：已選條件徽章＋標籤列（手機收起也看得到選了什麼）----
+    const FILTER_LABELS = {
+      source: () => state.source !== "all" ? ["source", `來源 ${SOURCE_INFO[state.source].label}`] : null,
+      brand: () => state.brand ? ["brand", state.brand] : null,
+      cat: () => state.cat ? ["cat", `${state.cat}包`] : null,
+      size: () => state.size ? ["size", { mini: "Mini", small: "小尺寸", mid: "中尺寸", large: "大尺寸" }[state.size]] : null,
+      priceMax: () => state.priceMax ? ["priceMax", `NT$${state.priceMax / 10000} 萬內`] : null,
+      minDiscount: () => state.minDiscount ? ["minDiscount", `低於行情 ${state.minDiscount}%+`] : null,
+      myBargain: () => state.myBargain ? ["myBargain", "⭐ 只看我的🔥"] : null,
+      query: () => state.query ? ["query", `搜尋「${state.query}」`] : null,
+    };
+    const activeFilters = () => Object.values(FILTER_LABELS).map((f) => f()).filter(Boolean);
+    function paintFilterState() {
+      const act = activeFilters();
+      const badge = document.getElementById("filterCountBadge");
+      badge.textContent = String(act.length);
+      badge.classList.toggle("on", act.length > 0);
+      const box = document.getElementById("activeChips");
+      box.classList.toggle("on", act.length > 0);
+      box.innerHTML = act.map(([k, label]) =>
+        `<button class="active-chip" type="button" data-clear-filter="${k}" aria-label="移除篩選 ${esc(label)}">${esc(label)} ✕</button>`).join("")
+        + (act.length ? '<button class="clear-filters" id="clearAllFiltersBtn" type="button">清除全部</button>' : "");
+    }
+    function clearFilter(key) {
+      if (key === "source") state.source = "all";
+      else if (key === "myBargain") { state.myBargain = false; paintMyBtn(); }
+      else if (key === "priceMax" || key === "minDiscount") state[key] = 0;
+      else state[key] = "";
+      syncFilterControls();
+      savePrefs();
+      shownCount = PAGE_SIZE;
+      render();
+    }
+    function clearAllFilters() {
+      Object.assign(state, { source: "all", status: "all", brand: "", query: "", cat: "", size: "", priceMax: 0, minDiscount: 0, myBargain: false });
+      paintMyBtn();
+      syncFilterControls();
+      savePrefs();
+      shownCount = PAGE_SIZE;
+      render();
+    }
+    function syncFilterControls() {
+      document.querySelectorAll(".tab-group[data-filter]").forEach((group) => {
+        group.querySelectorAll(".tab-btn").forEach((b) =>
+          b.classList.toggle("active", b.dataset.value === state[group.dataset.filter]));
+      });
+      document.getElementById("brandFilter").value = state.brand;
+      document.getElementById("catFilter").value = state.cat;
+      document.getElementById("sizeFilter").value = state.size;
+      document.getElementById("priceFilter").value = String(state.priceMax);
+      document.getElementById("discountFilter").value = String(state.minDiscount);
+      document.getElementById("searchInput").value = state.query;
+    }
+
     function render() {
       const grid = document.getElementById("grid");
+      grid.removeAttribute("aria-busy");
+      paintFilterState();
       const empty = document.getElementById("emptyState");
       const q = state.query.toLowerCase();
 
@@ -865,7 +993,7 @@
       const moreWrap = document.getElementById("moreWrap");
       if (!list.length) {
         grid.innerHTML = "";
-        empty.textContent = state.status === "follow"
+        document.getElementById("emptyText").textContent = state.status === "follow"
           ? (hasFollows() ? "追蹤條件暫無新上架 — 有新貨會出現在這裡（免費版延遲 1 小時）"
                           : "還沒追蹤 — 點上方「🔔 追蹤上新」選品牌或輸入關鍵字開始")
           : "沒有符合條件的包款";
@@ -904,7 +1032,7 @@
         lastUpdated = updated;
         allItems = Array.isArray(data.items) ? data.items : [];
         computeBargainScores(allItems);
-        document.getElementById("emptyState").textContent = "沒有符合條件的包款";
+        document.getElementById("emptyText").textContent = "沒有符合條件的包款";
         renderNotify(data.notify);
 
         const counts = { "2ndstreet": 0, eco: 0, brandoff: 0 };
@@ -921,8 +1049,14 @@
         );
 
         const delayNote = data.public_delay_hours > 0 ? `｜<span class="nowrap">免費版延遲 ${data.public_delay_hours} 小時</span>` : "";
+        const upd = summary.match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2})/);
+        const updText = upd ? `更新 ${upd[2]}/${upd[3]} ${upd[4]}` : esc(summary);
         document.getElementById("metaInfo").innerHTML =
-          `${esc(summary)}｜共 ${allItems.length} 件（${esc(countText)}）${delayNote}`;
+          `共 ${allItems.length} 件｜${updText}${delayNote}`;
+        document.querySelectorAll('.tab-group[data-filter="source"] .tab-btn').forEach((b) => {
+          const k = b.dataset.value;
+          b.textContent = k === "all" ? `全部 (${allItems.length})` : `${SOURCE_INFO[k].label} (${counts[k]})`;
+        });
 
         const prevBrand = state.brand;
         const brands = [...new Set(allItems.map((i) => (i.brand || "").trim()).filter(Boolean))].sort();
@@ -949,7 +1083,7 @@
         console.error("results.json 載入失敗", err);
         if (allItems.length) return; // 已有資料時保留畫面，下次再試
         document.getElementById("metaInfo").textContent = "資料載入失敗";
-        document.getElementById("emptyState").textContent = "無法讀取 results.json";
+        document.getElementById("emptyText").textContent = "無法讀取 results.json";
         document.getElementById("emptyState").style.display = "block";
       } finally {
         loadInFlight = false;
@@ -1134,6 +1268,23 @@
       shownCount = PAGE_SIZE;
       render();
     });
+    document.getElementById("filterToggleBtn").addEventListener("click", () => {
+      const panel = document.getElementById("filterPanel");
+      const open = panel.classList.toggle("open");
+      const btn = document.getElementById("filterToggleBtn");
+      btn.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", String(open));
+      btn.firstChild.textContent = open ? "收起篩選" : "篩選";
+    });
+    document.getElementById("activeChips").addEventListener("click", (e) => {
+      if (e.target.closest("#clearAllFiltersBtn")) { clearAllFilters(); return; }
+      const chip = e.target.closest("[data-clear-filter]");
+      if (chip) clearFilter(chip.dataset.clearFilter);
+    });
+    document.getElementById("emptyClearBtn").addEventListener("click", clearAllFilters);
+    const backTopBtn = document.getElementById("backTopBtn");
+    addEventListener("scroll", () => backTopBtn.classList.toggle("show", scrollY > 700), { passive: true });
+    backTopBtn.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
     // 還原上次的來源/狀態/排序/搜尋
     document.querySelectorAll(".tab-group[data-filter]").forEach((group) => {
       group.querySelectorAll(".tab-btn").forEach((b) =>
