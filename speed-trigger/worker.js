@@ -42,8 +42,14 @@ async function maybeDispatch(env) {
   if (last && (last.status === "in_progress" || last.status === "queued")) {
     return `skip: run ${last.id} is ${last.status}`;
   }
-  // 距上次啟動不到 4 分鐘也跳過，防重複觸發
-  if (last && Date.now() - new Date(last.created_at).getTime() < 4 * 60 * 1000) {
+  // 距上次啟動不到 60 秒才跳過（防同一分鐘重複觸發）。
+  // 原本 4 分鐘會遺失整輪：GitHub 內建排程常延遲到整點前 1~3 分鐘才啟動
+  // （2026-12-20 實測 13:27、15:27、17:59），那個遲到 run 被爬蟲的
+  // 「距上次掃描太近」擋下只跑 30 秒，這裡再因「剛有 run」不補觸發，
+  // 該時段就沒人掃（當天 3 輪變成 60 分鐘一輪）。60 秒只擋真正的重複觸發，
+  // 遲到排程的 run 建立已超過 60 秒時照常補觸發；爬蟲端另有掃描間隔閘門
+  // 防止同一時段重複掃描。
+  if (last && Date.now() - new Date(last.created_at).getTime() < 60 * 1000) {
     return "skip: last run too recent";
   }
 

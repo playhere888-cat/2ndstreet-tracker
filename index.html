@@ -17,6 +17,7 @@
   <meta name="twitter:title" content="精品包即時圖鑑｜新上架・降價・撿漏即時推播" />
   <meta name="twitter:description" content="2nd STREET、ECO Ring、BRAND OFF 精品包即時圖鑑：新上架、降價與低於行情的撿漏包款，即時更新。" />
   <meta name="twitter:image" content="https://playhere888-cat.github.io/2ndstreet-tracker/og-image.png" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d2b23'/%3E%3Cpath d='M32 12 L48 32 L32 52 L16 32 Z' fill='%23d3af6a'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
@@ -73,7 +74,7 @@
     }
     .action-btn {
       background: transparent; border: 1px solid color-mix(in srgb, var(--champagne) 60%, transparent); color: var(--sand); border-radius: 999px;
-      padding: 7px 16px; font-size: .78rem; letter-spacing: .12em; cursor: pointer;
+      padding: 9px 16px; font-size: .78rem; letter-spacing: .12em; cursor: pointer;
       transition: border-color .2s, color .2s, background .2s;
     }
     .action-btn:hover, .action-btn.active { border-color: var(--champagne); color: var(--champagne); }
@@ -102,6 +103,8 @@
     .sub-note { color: var(--muted); font-size: .75rem; align-self: center; }
     .admin-box { display: none; margin-top: 14px; border-top: 1px solid var(--hairline); padding-top: 10px; text-align: left; }
     body.admin .admin-box { display: block; }
+    .view-stats { display: none; margin-top: 10px; font-size: .74rem; letter-spacing: .08em; color: var(--champagne); }
+    body.admin .view-stats.ready { display: block; }
     .admin-box summary { cursor: pointer; color: var(--muted); font-size: .78rem; letter-spacing: .1em; }
 
     /* ---------- Controls ---------- */
@@ -118,14 +121,14 @@
     .tab-group { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
     .tab-btn {
       background: transparent; border: 1px solid var(--hairline); border-radius: 999px;
-      padding: 6px 11px; font-size: .78rem; letter-spacing: .06em; cursor: pointer;
+      padding: 9px 12px; font-size: .78rem; letter-spacing: .06em; cursor: pointer;
       transition: background .2s, color .2s, border-color .2s;
     }
     .tab-btn:hover { border-color: var(--gold); }
     .tab-btn.active { background: var(--ink); border-color: var(--ink); color: var(--bg); }
     .select-control, .search-input {
       background: transparent; border: none; border-bottom: 1px solid var(--hairline);
-      border-radius: 0; padding: 7px 4px; font-size: .82rem; letter-spacing: .04em;
+      border-radius: 0; padding: 10px 4px; font-size: .82rem; letter-spacing: .04em;
     }
     .search-input { min-width: 128px; flex: 0 1 170px; }
     .search-input::placeholder { color: color-mix(in srgb, var(--ink) 55%, transparent); letter-spacing: .1em; }
@@ -206,6 +209,13 @@
       font-size: .74rem; letter-spacing: .3em; text-indent: .3em; color: var(--champagne);
     }
     .legal-note p { margin: 0 0 6px; }
+    .meta .nowrap { white-space: nowrap; }
+    @media (max-width: 767px) {
+      /* 篩選列在手機會折成多列，黏住會擋掉近半畫面，改為不黏 */
+      .controls-bar { position: static; }
+      /* iOS Safari 對 <16px 的輸入框會自動放大整頁 */
+      .select-control, .search-input { font-size: 16px; }
+    }
   </style>
 </head>
 <body>
@@ -214,6 +224,7 @@
     <h1>精品包即時圖鑑</h1>
     <div class="rule" aria-hidden="true">◆</div>
     <div class="meta" id="metaInfo">載入中…</div>
+    <div class="view-stats" id="viewStats" aria-live="polite"></div>
     <div class="title-actions">
       <button class="action-btn" id="notifyToggleBtn" type="button">訂閱通知</button>
       <button class="action-btn" id="refreshBtn" type="button">重新整理</button>
@@ -321,6 +332,13 @@
     const state = { source: "all", status: "all", brand: "", sort: "default", query: "",
                     cat: "", size: "", priceMax: 0, minDiscount: 0, myBargain: false };
     try { Object.assign(state, JSON.parse(localStorage.getItem(PREF_KEY) || "{}")); } catch (e) {}
+    if (!["all", "2ndstreet", "eco", "brandoff"].includes(state.source)) state.source = "all";
+    if (!["all", "new", "drop", "bargain"].includes(state.status)) state.status = "all";
+    if (!["default", "price_asc", "price_desc", "bargain"].includes(state.sort)) state.sort = "default";
+    state.priceMax = Number(state.priceMax) || 0;
+    state.minDiscount = Number(state.minDiscount) || 0;
+    state.myBargain = Boolean(state.myBargain);
+    for (const k of ["brand", "query", "cat", "size"]) if (typeof state[k] !== "string") state[k] = "";
     const savePrefs = () => { try { localStorage.setItem(PREF_KEY, JSON.stringify(state)); } catch (e) {} };
     const personalActive = () => Boolean(state.cat || state.size || state.priceMax || state.minDiscount || state.myBargain);
     let allItems = [];
@@ -328,7 +346,21 @@
     const AUTO_REFRESH_MS = 5 * 60 * 1000;
 
     // 管理者推播狀態只在網址加上 ?admin 時顯示
-    if (/[?&#]admin\b/.test(location.search + location.hash)) document.body.classList.add("admin");
+    // 用 ?admin 開過一次，或連點標題 5 下，這台裝置之後都會記住是管理者
+    (function adminMode() {
+      const KEY = "2ndstreet-is-admin";
+      let remembered = false;
+      try { remembered = localStorage.getItem(KEY) === "1"; } catch (e) {}
+      if (/[?&#]admin\b/.test(location.search + location.hash) || remembered) document.body.classList.add("admin");
+      let taps = 0, timer = null;
+      document.querySelector(".masthead h1")?.addEventListener("click", () => {
+        taps += 1; clearTimeout(timer); timer = setTimeout(() => { taps = 0; }, 2000);
+        if (taps < 5) return;
+        taps = 0;
+        try { localStorage.setItem(KEY, "1"); } catch (e) {}
+        location.reload();
+      });
+    })();
 
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const safeUrl = (u) => (/^https?:\/\//i.test(String(u || "")) ? String(u) : "#");
@@ -346,7 +378,8 @@
     const PAGE_SIZE = 120;
     let shownCount = PAGE_SIZE;
     const isDrop = (item) => Boolean(item.price_dropped || item.is_price_drop || item.tags?.some((t) => t === "sale" || t === "bargain-sale"));
-    const isNew = (item) => !isDrop(item) && Boolean(item.is_new || item.tags?.includes("new"));
+    // 新上架標籤只保留 NEW_DAYS（3 天）：以爬蟲算好的 is_new 為準；舊資料沒有這個欄位時才看分類
+    const isNew = (item) => !isDrop(item) && Boolean(item.is_new ?? item.tags?.includes("new"));
 
     // ---- 撿漏評分（與 core 的 bargain_score.py 同邏輯；資料已有欄位就完全用資料的）----
     const MODEL_DICT = {
@@ -536,6 +569,7 @@
       if (listedDays !== null && listedDays >= 1) v2Parts.push(`上架 ${listedDays} 天`);
       const v2Note = v2Parts.length ? `<span class="bargain-note">${esc(v2Parts.join("・"))}</span>` : "";
       const seen = formatSeen(item);
+      const why = whyMatch(item);
       const viaYahoo = item.buy_channel === "yahoo";
       return `
         <article class="card">
@@ -553,7 +587,7 @@
               </div>
               ${bargainNote}
               ${v2Note}
-              ${whyMatch(item) ? `<span class="bargain-note">${esc(whyMatch(item))}</span>` : ""}
+              ${why ? `<span class="bargain-note">${esc(why)}</span>` : ""}
               ${viaYahoo ? `<span class="yahoo-note">Yahoo 購物中心較便宜（官網活動價 NT$${Number(item.official_price || 0).toLocaleString("en-US")}）</span>` : ""}
               ${seen ? `<span class="seen-at">${seen}</span>` : ""}
               <a class="link-btn ${viaYahoo ? "yahoo" : ""}" href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">${viaYahoo ? "到 Yahoo 購物中心" : "查看商品"}</a>
@@ -685,9 +719,9 @@
           (m) => formatTaipei24h(m)
         );
 
-        const delayNote = data.public_delay_hours > 0 ? `｜免費版延遲 ${data.public_delay_hours} 小時` : "";
-        document.getElementById("metaInfo").textContent =
-          `${summary}｜共 ${allItems.length} 件（${countText}）${delayNote}`;
+        const delayNote = data.public_delay_hours > 0 ? `｜<span class="nowrap">免費版延遲 ${data.public_delay_hours} 小時</span>` : "";
+        document.getElementById("metaInfo").innerHTML =
+          `${esc(summary)}｜共 ${allItems.length} 件（${esc(countText)}）${delayNote}`;
 
         const prevBrand = state.brand;
         const brands = [...new Set(allItems.map((i) => (i.brand || "").trim()).filter(Boolean))].sort();
@@ -745,7 +779,7 @@
         return;
       }
       if (notify.settings_url) {
-        document.getElementById("notifySettingsLink").href = notify.settings_url;
+        document.getElementById("notifySettingsLink").href = safeUrl(notify.settings_url);
       }
       box.innerHTML = notify.channels.map((c) => {
         let cls = "off";
@@ -835,6 +869,46 @@
     });
     document.getElementById("sortFilter").value = state.sort;
     document.getElementById("searchInput").value = state.query;
+
+    // 瀏覽人數（Abacus 免費計數器，不需帳號）：同一個瀏覽器每天只算一次；管理者（?admin）不計入，只看數字
+    (function viewCounter() {
+      const API = "https://abacus.jasoncameron.dev";
+      const NS = "playhere888-2ndst-tracker";
+      const DAY_KEY = "2ndstreet-viewed-day";
+      const ADMIN_KEY = "2ndstreet-is-admin";
+      const isAdmin = document.body.classList.contains("admin");
+      try { if (isAdmin) localStorage.setItem(ADMIN_KEY, "1"); } catch (e) {}
+      let skip = isAdmin;
+      try { skip = skip || localStorage.getItem(ADMIN_KEY) === "1"; } catch (e) {}
+      const tpeDay = (offsetDays) => new Date(Date.now() + 8 * 3600e3 - offsetDays * 86400e3)
+        .toISOString().slice(0, 10).replace(/-/g, "");
+      const today = tpeDay(0);
+      let counted = false;
+      try { counted = localStorage.getItem(DAY_KEY) === today; } catch (e) {}
+      const withTimeout = (ms) => { const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal; };
+      const call = (verb, key) => fetch(`${API}/${verb}/${NS}/${key}`, { cache: "no-store", signal: withTimeout(10000) })
+        .then((r) => {
+          if (r.ok) return r.json();
+          if (verb === "get" && r.status === 404) return { value: 0 }; // 還沒有人計數過
+          throw new Error(`counter ${r.status}`);
+        }).then((j) => Number(j.value) || 0).catch(() => null);
+      const statEl = document.getElementById("viewStats");
+      if (isAdmin) { statEl.textContent = "👀 瀏覽人數載入中…"; statEl.classList.add("ready"); }
+      const verb = skip || counted ? "get" : "hit";
+      Promise.all([call(verb, `d${today}`), call(verb, "total"), isAdmin ? call("get", `d${tpeDay(1)}`) : 0])
+        .then(([day, total, yday]) => {
+          if (day === null || total === null) {
+            if (isAdmin) statEl.textContent = "👀 瀏覽人數暫時讀不到，稍後重新整理";
+            return;
+          }
+          if (verb === "hit") { try { localStorage.setItem(DAY_KEY, today); } catch (e) {} }
+          if (!isAdmin) return;
+          const el = statEl;
+          const fmt = (n) => Number(n || 0).toLocaleString("zh-TW");
+          el.textContent = `👀 今日訪客 ${fmt(day)} · 昨日 ${fmt(yday)} · 累計 ${fmt(total)} 人次`;
+          el.classList.add("ready");
+        });
+    })();
 
     loadData(false);
     setInterval(() => { if (!document.hidden) loadData(false); }, AUTO_REFRESH_MS);

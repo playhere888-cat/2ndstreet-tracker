@@ -39,6 +39,7 @@ jobs:
 
       # 爬蟲主程式放在私人專案，執行時用唯讀金鑰暫時取得（不會存進這個公開專案）
       - name: 取得爬蟲主程式（私人專案）
+        id: core
         uses: actions/checkout@v5
         with:
           repository: playhere888-cat/2ndstreet-tracker-core
@@ -52,13 +53,16 @@ jobs:
           python-version: '3.10'
 
       - name: 安裝依賴套件
+        id: deps
         run: |
           python -m pip install --upgrade pip
           pip install playwright
           playwright install chromium
 
       - name: 發送測試推播
+        id: testtg
         if: ${{ inputs.test_notify }}
+        shell: bash
         env:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
@@ -68,7 +72,8 @@ jobs:
           PUBLIC_DELAY_HOURS: ${{ vars.PUBLIC_DELAY_HOURS }}
           FREE_TG_DELAY_HOURS: ${{ vars.FREE_TG_DELAY_HOURS }}
         run: |
-          python core/crawler.py --test-tg
+          mkdir -p "$RUNNER_TEMP/crawl-logs"
+          python -u core/crawler.py --test-tg 2>&1 | tee "$RUNNER_TEMP/crawl-logs/testtg.log"
 
       # 即時資料放在 Actions cache（不公開）；公開 repo 只放延遲後的 results.json
       - name: 還原內部即時資料
@@ -80,6 +85,8 @@ jobs:
           restore-keys: crawler-db-
 
       - name: 執行爬蟲並更新資料（暫緩推播）
+        id: crawl
+        shell: bash
         if: ${{ !inputs.test_notify && !(inputs.daily_report || github.event.schedule == '55 12 * * *') }}
         env:
           PUBLIC_DELAY_HOURS: ${{ vars.PUBLIC_DELAY_HOURS }}
@@ -89,10 +96,12 @@ jobs:
           DC_CONFIGURED: ${{ secrets.DC_WEBHOOK_URL != '' }}
           FORCE_RUN: ${{ inputs.force_run }}
         run: |
+          # 執行紀錄另存一份給最後的看門狗檢查（只在這台執行機上，不會提交）
+          mkdir -p "$RUNNER_TEMP/crawl-logs"
           if [ "$FORCE_RUN" = "true" ]; then
-            python core/crawler.py --no-notify --force-time --force-full-scan
+            python -u core/crawler.py --no-notify --force-time --force-full-scan 2>&1 | tee "$RUNNER_TEMP/crawl-logs/crawl.log"
           else
-            python core/crawler.py --no-notify
+            python -u core/crawler.py --no-notify 2>&1 | tee "$RUNNER_TEMP/crawl-logs/crawl.log"
           fi
 
       - name: 保存內部即時資料
@@ -103,6 +112,7 @@ jobs:
           key: crawler-db-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: 提交並推送更新資料
+        id: push
         if: ${{ !inputs.test_notify && !(inputs.daily_report || github.event.schedule == '55 12 * * *') }}
         run: |
           git config --global user.name "github-actions[bot]"
@@ -128,6 +138,8 @@ jobs:
       # 待推播暫存檔只有爬蟲正常跑完才會產生，所以爬蟲失敗時這步會自動略過。
       - name: 發送 Telegram / Discord 推播通知
         if: ${{ !cancelled() && !inputs.test_notify && !(inputs.daily_report || github.event.schedule == '55 12 * * *') }}
+        id: notify
+        shell: bash
         env:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
@@ -139,12 +151,46 @@ jobs:
           DC_WEBHOOK_URL: ${{ secrets.DC_WEBHOOK_URL }}
           NOTIFY_CHANNELS: ${{ vars.NOTIFY_CHANNELS }}
         run: |
-          python core/crawler.py --notify-only
+          mkdir -p "$RUNNER_TEMP/crawl-logs"
+          python -u core/crawler.py --notify-only 2>&1 | tee "$RUNNER_TEMP/crawl-logs/notify.log"
 
       - name: 每日上新報告（私訊管理者）
+        id: report
+        shell: bash
         if: ${{ !inputs.test_notify && (inputs.daily_report || github.event.schedule == '55 12 * * *') }}
         env:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_ADMIN_CHAT_ID: ${{ secrets.TG_ADMIN_CHAT_ID }}
         run: |
-          python core/crawler.py --daily-report
+          mkdir -p "$RUNNER_TEMP/crawl-logs"
+          python -u core/crawler.py --daily-report 2>&1 | tee "$RUNNER_TEMP/crawl-logs/report.log"
+
+      # ---- 看門狗：只有出問題時才私訊管理者，正常執行什麼都不發 ----
+      - name: 還原看門狗狀態
+        if: always()
+        uses: actions/cache/restore@v4
+        with:
+          path: .watchdog
+          key: watchdog-state-${{ github.run_id }}
+          restore-keys: watchdog-state-
+
+      - name: 看門狗檢查（出錯才推 Telegram）
+        if: always()
+        continue-on-error: true
+        env:
+          STEPS_JSON: ${{ toJSON(steps) }}
+          JOB_STATUS: ${{ job.status }}
+          WATCHDOG_STATE: .watchdog/state.json
+          WATCHDOG_LOG_DIR: ${{ runner.temp }}/crawl-logs
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_ADMIN_CHAT_ID: ${{ secrets.TG_ADMIN_CHAT_ID }}
+          DC_WEBHOOK_URL: ${{ secrets.DC_WEBHOOK_URL }}
+        run: python3 .github/scripts/watchdog.py job
+
+      - name: 保存看門狗狀態
+        if: always() && hashFiles('.watchdog/state.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .watchdog
+          key: watchdog-state-${{ github.run_id }}-${{ github.run_attempt }}
