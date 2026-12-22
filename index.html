@@ -124,7 +124,11 @@
     .follow-brand-btn:hover { border-color: var(--gold); }
     .follow-note { font-size: .74rem; color: var(--gold); font-weight: 600; letter-spacing: .03em; overflow-wrap: anywhere; }
     @media (min-width: 900px) {
-      .title-actions { position: absolute; top: 34px; right: 28px; margin-top: 0; }
+      .title-actions {
+        position: absolute; top: 22px; right: 24px; margin-top: 0;
+        display: grid; grid-template-columns: 1fr 1fr; width: 378px;
+      }
+      .title-actions .action-btn { justify-content: center; text-align: center; white-space: nowrap; }
     }
     .action-btn {
       background: transparent; border: 1px solid color-mix(in srgb, var(--champagne) 60%, transparent); color: var(--sand); border-radius: 999px;
