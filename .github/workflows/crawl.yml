@@ -124,14 +124,22 @@ jobs:
           fi
           if ! git diff --quiet || ! git diff --staged --quiet; then
             git commit -m "auto: 自動更新商品圖鑑 (08:00-20:00 每30分鐘)"
-            git pull --rebase --autostash origin main
-            git push
+            # 推送撞到別人的提交時重試 3 次；全部失敗就讓這步變紅（下一步推播仍會照送）
+            for i in 1 2 3; do
+              if git pull --rebase --autostash origin main && git push; then exit 0; fi
+              git rebase --abort 2>/dev/null || true
+              sleep $((i * 5))
+            done
+            echo "::error::圖鑑資料推送失敗（已重試 3 次），付費推播仍會照常發送"
+            exit 1
           fi
 
+      # 推送失敗也要推播：內部資料已記成「已通知」並存進 cache，這裡不送的話這批商品永遠不會補推。
+      # 待推播暫存檔只有爬蟲正常跑完才會產生，所以爬蟲失敗時這步會自動略過。
       - name: 發送 Telegram / Discord 推播通知
+        if: ${{ !cancelled() && !inputs.test_notify && !(inputs.daily_report || github.event.schedule == '55 12 * * *') }}
         id: notify
         shell: bash
-        if: ${{ !inputs.test_notify && !(inputs.daily_report || github.event.schedule == '55 12 * * *') }}
         env:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
