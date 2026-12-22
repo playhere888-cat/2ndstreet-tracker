@@ -316,10 +316,23 @@
       color: color-mix(in srgb, var(--sand) 82%, transparent);
     }
     .legal-note .legal-title {
-      display: block; text-align: center; margin-bottom: 8px;
+      display: block; text-align: center; margin: 20px 0 8px;
       font-size: .74rem; letter-spacing: .3em; text-indent: .3em; color: var(--champagne);
     }
+    .legal-note .legal-title:first-child { margin-top: 0; }
     .legal-note p { margin: 0 0 6px; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 12px 0 4px; }
+    .contact-link {
+      display: inline-flex; align-items: center; min-height: 40px; padding: 8px 18px;
+      border: 1px solid color-mix(in srgb, var(--champagne) 65%, transparent); border-radius: 999px;
+      color: var(--sand); text-decoration: none; font-size: .8rem; letter-spacing: .04em;
+      word-break: break-all; text-align: center;
+    }
+    .contact-link:hover { border-color: var(--champagne); color: var(--champagne); }
+    .foot-copy {
+      margin-top: 22px; text-align: center; font-size: .7rem; letter-spacing: .12em;
+      color: color-mix(in srgb, var(--sand) 65%, transparent);
+    }
     .meta .nowrap { white-space: nowrap; }
     @media (max-width: 767px) {
       /* 篩選列在手機會折成多列，黏住會擋掉近半畫面，改為不黏 */
@@ -487,14 +500,23 @@
   <footer class="site-foot">
     <div class="foot-sources">2nd Street · Eco Ring · Brand Off</div>
     <div class="legal-note">
+      <span class="legal-title">著作權聲明</span>
+      <p>© 2026 精品包即時圖鑑。本站原創內容，包括版面設計、「撿漏」評分邏輯、文字說明與圖鑑整理，其著作權歸本站所有；未經本站事前書面授權，不得重製、轉載、散布或作商業使用。</p>
+      <p>本站所載商品圖片、品牌名稱與商標、商品資訊，其著作權與商標權均歸各原權利人所有，包括 2nd STREET、ECO Ring、BRAND OFF 及各精品品牌。本站僅為資訊整理與導流，並標示資訊來源，不主張上開內容之任何權利。</p>
+      <p>權利人通知下架：如權利人認為本站內容有侵害其著作權、商標權或其他權利之虞，請透過下方聯絡方式通知本站，並提供權利證明與爭議內容位置；本站接獲通知後將儘速查證，並移除或停止連結相關內容。</p>
       <span class="legal-title">免責聲明</span>
       <p>本站為第三方資訊整理工具，非 2nd STREET、ECO Ring、BRAND OFF 及各精品品牌之官方網站，與上述業者及品牌之間亦無合作、代理或授權關係。</p>
-      <p>本站所載品牌名稱、商標與商品圖片，其權利均屬原權利人所有，僅供商品資訊識別之用。</p>
       <p>商品價格、庫存與品相狀態以原銷售網站之即時資訊為準；本站不保證所載資訊之即時性與正確性，實際內容如有出入，概以原網站為準。</p>
       <p>本站不販售商品、不經手任何交易，亦不保證商品之真偽與品相。購買、付款、退換貨及相關糾紛，請逕洽原銷售業者處理。</p>
       <p>本站之「撿漏」評分、行情區間為同款在架價格分布估計（下架不等於成交，非成交價），僅供參考，不構成購買建議；購買前請自行確認商品狀況與交易條件。</p>
-      <p>如權利人認為本站內容有侵害其權利之虞，請與本站聯繫，本站將儘速查證並移除相關內容。</p>
+      <span class="legal-title">聯絡方式</span>
+      <p>權利人通知、資料更正或訂閱問題，請透過下列方式聯絡本站：</p>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:muse-84tc@muse.ai">✉ muse-84tc@muse.ai</a>
+        <a class="contact-link" href="https://t.me/playhere888_trial2_bot" target="_blank" rel="noopener">Telegram 試用／客服機器人</a>
+      </div>
     </div>
+    <div class="foot-copy">© 2026 精品包即時圖鑑 · 版權所有</div>
   </footer>
 
   <script>

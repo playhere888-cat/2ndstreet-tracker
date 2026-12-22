@@ -172,6 +172,22 @@ for (const width of WIDTHS) {
   }
   const legal = await page.locator('.legal-note p').count();
   ok(legal >= 6, `${tag} 免責聲明6點`, `p=${legal}`);
+  const footLegal = await page.evaluate(() => {
+    const foot = document.querySelector('footer.site-foot');
+    const text = foot ? foot.textContent : '';
+    const mail = foot ? foot.querySelector('a[href="mailto:muse-84tc@muse.ai"]') : null;
+    const tg = foot ? foot.querySelector('a[href="https://t.me/playhere888_trial2_bot"]') : null;
+    return {
+      copyright: text.includes('著作權聲明') && text.includes('© 2026') && text.includes('未經本站事前書面授權'),
+      takedown: text.includes('權利人通知下架') && text.includes('儘速查證'),
+      disclaimer: text.includes('免責聲明') && text.includes('聯絡方式'),
+      mail: !!mail, tg: !!tg,
+      mailH: mail ? Math.round(mail.getBoundingClientRect().height) : 0,
+      tgH: tg ? Math.round(tg.getBoundingClientRect().height) : 0,
+    };
+  });
+  ok(footLegal.copyright && footLegal.takedown && footLegal.disclaimer, `${tag} 頁尾著作權/下架/免責/聯絡段落`, JSON.stringify(footLegal));
+  ok(footLegal.mail && footLegal.tg && footLegal.mailH >= 36 && footLegal.tgH >= 36, `${tag} 頁尾聯絡連結可點(mailto+TG)`, JSON.stringify(footLegal));
   const og = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('meta[property^="og:"],meta[name^="twitter:"]')].map(m => [m.getAttribute('property') || m.getAttribute('name'), m.content])));
   ok(!!(og['og:title'] && og['og:description'] && og['og:image'] && og['twitter:card']), `${tag} OG標籤完整`, JSON.stringify(Object.keys(og)));
   const favicon = await page.evaluate(() => !!document.querySelector('link[rel~="icon"]'));
