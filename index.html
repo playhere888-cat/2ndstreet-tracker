@@ -114,14 +114,6 @@
     }
     .follow-bar.open { display: flex; }
     .follow-bar a { color: var(--gold); }
-    .follow-brand-btn {
-      position: absolute; right: 8px; bottom: 8px; z-index: 2;
-      background: color-mix(in srgb, var(--surface) 90%, transparent); border: 1px solid var(--hairline);
-      border-radius: 999px; backdrop-filter: blur(4px);
-      color: var(--gold); cursor: pointer; font-size: .68rem; letter-spacing: .04em;
-      padding: 4px 10px; min-height: 36px; white-space: nowrap;
-    }
-    .follow-brand-btn:hover { border-color: var(--gold); }
     .follow-note { font-size: .74rem; color: var(--gold); font-weight: 600; letter-spacing: .03em; overflow-wrap: anywhere; }
     @media (min-width: 900px) {
       .title-actions {
@@ -837,15 +829,12 @@
       const followHits = state.status === "follow" ? followMatches(item) : [];
       const followNote = followHits.length
         ? `<span class="follow-note">🔔 追蹤：${esc(followHits.join("・"))}・${esc(relativeSeen(item))}</span>` : "";
-      const brandName = String(item.brand || "").trim();
-      const brandFollowed = brandName && follow.brands.some((b) => b.toLowerCase() === brandName.toLowerCase());
       const viaYahoo = item.buy_channel === "yahoo";
       return `
         <article class="card" data-ts="${getTimeStamp(item)}">
           <div class="thumb">
             ${img ? `<img src="${esc(img)}" alt="${esc(name)}" loading="lazy" decoding="async" onerror="this.classList.add('broken')" />` : ""}
             <div class="badges">${bargainBadge}${statusBadge}</div>
-            ${brandName ? `<button class="follow-brand-btn" type="button" data-follow-brand="${esc(brandName)}" title="${brandFollowed ? "取消追蹤" : "追蹤"} ${esc(brandName)} 上新">${brandFollowed ? "✓ 已追蹤" : "＋追蹤上新"}</button>` : ""}
           </div>
           <div class="body">
             <div class="brand">${esc(item.brand || "其他")}</div>
@@ -1191,19 +1180,6 @@
     document.getElementById("followBarManageBtn").addEventListener("click", () => {
       openFollowPanel(true);
       document.getElementById("followPanel").scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-    document.getElementById("grid").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-follow-brand]");
-      if (!btn) return;
-      const brand = btn.dataset.followBrand;
-      if (follow.brands.some((b) => b.toLowerCase() === brand.toLowerCase())) {
-        follow.brands = follow.brands.filter((b) => b.toLowerCase() !== brand.toLowerCase());
-        saveFollow();
-        shownCount = PAGE_SIZE;
-        render();
-      } else {
-        addFollow("brands", brand);
-      }
     });
 
     document.getElementById("refreshBtn").addEventListener("click", () => loadData(true));

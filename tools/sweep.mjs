@@ -411,13 +411,12 @@ for (const width of WIDTHS) {
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(1200);
   ok((await page.locator('#followCountBadge').innerText()) === '0', '[follow] 已看狀態重新整理後保留');
-  // 卡片一鍵追蹤品牌
+  // 卡片上已無「＋追蹤上新」藥丸標籤（2026-12-22 使用者要求刪除，追蹤改由面板操作）
   await page.click('#btnStatusAll'); await page.waitForTimeout(300);
-  const cardBrand = await page.evaluate(() => document.querySelector('#grid [data-follow-brand]')?.dataset.followBrand || '');
-  await page.evaluate(() => document.querySelector('#grid [data-follow-brand]')?.click());
-  await page.waitForTimeout(300);
+  const pillCount = await page.evaluate(() => document.querySelectorAll('#grid [data-follow-brand], #grid .follow-brand-btn').length);
+  ok(pillCount === 0, '[follow] 卡片無追蹤藥丸標籤', `count=${pillCount}`);
   const storedBrands = await page.evaluate(() => JSON.parse(localStorage.getItem('2ndstreet-follow-v1')).brands);
-  ok(storedBrands.includes(cardBrand), '[follow] 卡片一鍵追蹤品牌', cardBrand);
+  ok(storedBrands.length > 0, '[follow] 面板追蹤品牌仍保存', storedBrands.join(','));
   ok(errs.filter(e => !/favicon/.test(e)).length === 0, '[follow] 無console錯誤', errs.slice(0, 2).join(' | '));
   await ctx.close();
   // localStorage 壞資料不崩
