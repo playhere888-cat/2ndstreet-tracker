@@ -68,7 +68,54 @@
     .rule { display: flex; align-items: center; gap: 12px; max-width: 340px; margin: 14px auto 12px; color: var(--champagne); font-size: .6rem; }
     .rule::before, .rule::after { content: ""; flex: 1; border-top: 1px solid color-mix(in srgb, var(--champagne) 55%, transparent); }
     .meta { font-size: .74rem; letter-spacing: .08em; color: color-mix(in srgb, var(--sand) 78%, transparent); }
-    .title-actions { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
+    .title-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
+    .follow-count {
+      display: inline-block; min-width: 20px; padding: 1px 6px; margin-left: 6px; border-radius: 999px;
+      background: var(--champagne); color: var(--emerald-deep); font-weight: 700; letter-spacing: 0;
+    }
+    .follow-count.zero { opacity: .45; }
+
+    /* ---------- Follow (追蹤上新) ---------- */
+    .follow-panel {
+      display: none; max-width: 760px; margin: 4px auto 18px; padding: 18px 20px;
+      background: var(--surface); border: 1px solid var(--hairline); text-align: center;
+    }
+    .follow-panel.open { display: block; }
+    .follow-panel .panel-title { font-family: var(--serif); font-size: 1.15rem; letter-spacing: .18em; }
+    .follow-help { color: var(--muted); font-size: .8rem; line-height: 1.7; margin-top: 6px; }
+    .follow-add-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; margin-top: 10px; }
+    .follow-input {
+      background: transparent; border: none; border-bottom: 1px solid var(--hairline);
+      border-radius: 0; padding: 10px 4px; font-size: .82rem; min-width: 150px; flex: 0 1 200px;
+    }
+    .follow-input:focus { outline: none; border-bottom-color: var(--gold); }
+    .follow-add-btn, .follow-view-btn, .follow-seen-btn {
+      background: transparent; border: 1px solid var(--gold); color: var(--gold); border-radius: 999px;
+      padding: 9px 16px; font-size: .78rem; letter-spacing: .1em; cursor: pointer; min-height: 36px;
+    }
+    .follow-view-btn { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+    .follow-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
+    .follow-chip {
+      display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--gold);
+      color: var(--gold); border-radius: 999px; padding: 4px 6px 4px 12px; font-size: .78rem; min-height: 36px;
+    }
+    .follow-chip button {
+      background: transparent; border: none; color: inherit; cursor: pointer;
+      min-width: 36px; min-height: 36px; font-size: .9rem; padding: 0;
+    }
+    .follow-empty { color: var(--muted); font-size: .82rem; line-height: 1.7; margin-top: 12px; }
+    .follow-bar {
+      display: none; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: center;
+      max-width: 1240px; margin: 0 auto; padding: 14px 16px 0; text-align: center;
+      font-size: .8rem; color: var(--muted); line-height: 1.6;
+    }
+    .follow-bar.open { display: flex; }
+    .follow-bar a { color: var(--gold); }
+    .follow-brand-btn {
+      background: transparent; border: none; color: var(--gold); cursor: pointer;
+      font-size: .74rem; letter-spacing: .08em; padding: 6px 4px; min-height: 36px; text-align: center;
+    }
+    .follow-note { font-size: .74rem; color: var(--gold); font-weight: 600; letter-spacing: .03em; overflow-wrap: anywhere; }
     @media (min-width: 900px) {
       .title-actions { position: absolute; top: 34px; right: 28px; margin-top: 0; }
     }
@@ -214,7 +261,7 @@
       /* 篩選列在手機會折成多列，黏住會擋掉近半畫面，改為不黏 */
       .controls-bar { position: static; }
       /* iOS Safari 對 <16px 的輸入框會自動放大整頁 */
-      .select-control, .search-input { font-size: 16px; }
+      .select-control, .search-input, .follow-input { font-size: 16px; }
     }
   </style>
 </head>
@@ -226,6 +273,7 @@
     <div class="meta" id="metaInfo">載入中…</div>
     <div class="view-stats" id="viewStats" aria-live="polite"></div>
     <div class="title-actions">
+      <button class="action-btn" id="followToggleBtn" type="button">🔔 追蹤上新<span class="follow-count zero" id="followCountBadge">0</span></button>
       <button class="action-btn" id="notifyToggleBtn" type="button">訂閱通知</button>
       <button class="action-btn" id="refreshBtn" type="button">重新整理</button>
     </div>
@@ -250,6 +298,38 @@
     </details>
   </section>
 
+  <section class="follow-panel" id="followPanel">
+    <div class="panel-title">我的追蹤上新</div>
+    <div class="follow-help" id="followHelp">追蹤品牌或關鍵字，回來時只看上次造訪後的新上架。<span id="followDelayText">免費版延遲 1 小時，即時上新推播在訂閱頻道。</span></div>
+    <div class="follow-add-row">
+      <select class="select-control" id="followBrandSelect" aria-label="追蹤品牌">
+        <option value="">選擇品牌</option>
+      </select>
+      <button class="follow-add-btn" id="followAddBrandBtn" type="button">＋追蹤品牌</button>
+    </div>
+    <div class="follow-add-row">
+      <input class="follow-input" id="followKeywordInput" type="search" placeholder="關鍵字，如 Speedy" aria-label="追蹤關鍵字" />
+      <button class="follow-add-btn" id="followAddKeywordBtn" type="button">＋追蹤關鍵字</button>
+    </div>
+    <div class="follow-add-row">
+      <select class="select-control" id="followSourceSelect" aria-label="追蹤來源">
+        <option value="">選擇來源</option>
+        <option value="2ndstreet">2nd STREET</option>
+        <option value="eco">ECO</option>
+        <option value="brandoff">BRAND OFF</option>
+      </select>
+      <button class="follow-add-btn" id="followAddSourceBtn" type="button">＋追蹤來源</button>
+    </div>
+    <div class="follow-chips" id="followChips"></div>
+    <div class="follow-empty" id="followEmpty">還沒追蹤任何品牌或關鍵字 — 選一個品牌、或輸入型號關鍵字開始追蹤上新。</div>
+    <div class="follow-add-row">
+      <button class="follow-view-btn" id="followViewBtn" type="button">查看追蹤上新（0）</button>
+      <button class="follow-seen-btn" id="followSeenBtn" type="button">標記已看</button>
+      <a class="join-btn" href="https://t.me/playhere888_trial2_bot" target="_blank" rel="noopener noreferrer">免費試用 2 天即時推播 →</a>
+    </div>
+    <div class="follow-help" id="followBaselineText"></div>
+  </section>
+
   <div class="controls-bar">
     <div class="controls">
       <div class="tab-group" data-filter="source">
@@ -263,6 +343,7 @@
         <button class="tab-btn" data-value="new" id="btnStatusNew">新上架</button>
         <button class="tab-btn" data-value="drop" id="btnStatusDrop">已降價</button>
         <button class="tab-btn" data-value="bargain" id="btnStatusBargain">🔥 撿漏</button>
+        <button class="tab-btn" data-value="follow" id="btnStatusFollow">🔔 追蹤上新</button>
       </div>
       <select class="select-control" id="brandFilter" aria-label="品牌">
         <option value="">全部品牌</option>
@@ -308,6 +389,13 @@
     </div>
   </div>
 
+  <div class="follow-bar" id="followBar">
+    <span id="followBarText"></span>
+    <button class="follow-seen-btn" id="followBarSeenBtn" type="button">標記已看</button>
+    <button class="follow-add-btn" id="followBarManageBtn" type="button">管理追蹤</button>
+    <a href="https://t.me/playhere888_trial2_bot" target="_blank" rel="noopener noreferrer">免費試用 2 天即時推播 →</a>
+  </div>
+
   <main>
     <div class="grid" id="grid"></div>
     <div class="empty" id="emptyState" style="display: none;">沒有符合條件的包款</div>
@@ -333,7 +421,7 @@
                     cat: "", size: "", priceMax: 0, minDiscount: 0, myBargain: false };
     try { Object.assign(state, JSON.parse(localStorage.getItem(PREF_KEY) || "{}")); } catch (e) {}
     if (!["all", "2ndstreet", "eco", "brandoff"].includes(state.source)) state.source = "all";
-    if (!["all", "new", "drop", "bargain"].includes(state.status)) state.status = "all";
+    if (!["all", "new", "drop", "bargain", "follow"].includes(state.status)) state.status = "all";
     if (!["default", "price_asc", "price_desc", "bargain"].includes(state.sort)) state.sort = "default";
     state.priceMax = Number(state.priceMax) || 0;
     state.minDiscount = Number(state.minDiscount) || 0;
@@ -375,7 +463,7 @@
       return (s === "eco" || s === "ecoring" || s === "eco-ring" || item.tags?.includes("eco")) ? "eco" : "2ndstreet";
     };
     // 商品很多時分批顯示，避免一次產生上千張卡片讓手機變慢
-    const PAGE_SIZE = 120;
+    const PAGE_SIZE = 60;
     let shownCount = PAGE_SIZE;
     const isDrop = (item) => Boolean(item.price_dropped || item.is_price_drop || item.tags?.some((t) => t === "sale" || t === "bargain-sale"));
     // 新上架標籤只保留 NEW_DAYS（3 天）：以爬蟲算好的 is_new 為準；舊資料沒有這個欄位時才看分類
@@ -523,6 +611,105 @@
       return m ? `首次掃到 ${m[1]}/${m[2]} ${m[3]}:${m[4]}` : "";
     }
 
+    // ---- 追蹤上新（localStorage，不用帳號；只用公開延遲資料）----
+    const FOLLOW_KEY = "2ndstreet-follow-v1";
+    const cleanFollowList = (v) => [...new Set((Array.isArray(v) ? v : [])
+      .filter((x) => typeof x === "string").map((x) => x.trim()).filter(Boolean))].slice(0, 50);
+    const follow = { brands: [], keywords: [], sources: [], baselineAt: 0, seen: {}, firstVisit: false };
+    try {
+      const raw = JSON.parse(localStorage.getItem(FOLLOW_KEY) || "null");
+      if (raw && typeof raw === "object") {
+        follow.brands = cleanFollowList(raw.brands);
+        follow.keywords = cleanFollowList(raw.keywords);
+        follow.sources = cleanFollowList(raw.sources).filter((s) => ["2ndstreet", "eco", "brandoff"].includes(s));
+        follow.baselineAt = Number(raw.baselineAt) || 0;
+        if (raw.seen && typeof raw.seen === "object" && !Array.isArray(raw.seen)) {
+          for (const [id, ts] of Object.entries(raw.seen)) if (Number(ts) > 0) follow.seen[id] = Number(ts);
+        }
+      }
+    } catch (e) {}
+    if (!follow.baselineAt) { // 首次造訪：以最近 24 小時新上架為基準
+      follow.baselineAt = Date.now() - 24 * 3600e3;
+      follow.firstVisit = true;
+    }
+    const saveFollow = () => { try { localStorage.setItem(FOLLOW_KEY, JSON.stringify(follow)); } catch (e) {} };
+    if (follow.firstVisit) saveFollow();
+    const hasFollows = () => Boolean(follow.brands.length || follow.keywords.length || follow.sources.length);
+    function followMatches(item) {
+      const hits = [];
+      const brand = String(item.brand || "").trim();
+      if (brand && follow.brands.some((b) => b.toLowerCase() === brand.toLowerCase())) hits.push(`品牌 ${brand}`);
+      if (follow.keywords.length) {
+        const text = `${brand} ${item.name || item.title || ""} ${item.model_key || ""}`.toLowerCase();
+        for (const k of follow.keywords) if (text.includes(k.toLowerCase())) hits.push(`關鍵字 ${k}`);
+      }
+      const src = getSource(item);
+      if (follow.sources.includes(src)) hits.push(`來源 ${SOURCE_INFO[src].label}`);
+      return hits;
+    }
+    const isFollowNew = (item) => {
+      const ts = getTimeStamp(item);
+      return ts > follow.baselineAt && !follow.seen[item.id] && followMatches(item).length > 0;
+    };
+    const followNewItems = () => allItems.filter(isFollowNew)
+      .sort((a, b) => getTimeStamp(b) - getTimeStamp(a));
+    function relativeSeen(item) {
+      const ts = getTimeStamp(item);
+      if (!ts) return "";
+      const mins = Math.floor((Date.now() - ts) / 60000);
+      if (mins < 60) return mins <= 1 ? "剛上架" : `${mins} 分鐘前上架`;
+      if (mins < 1440) return `${Math.floor(mins / 60)} 小時前上架`;
+      return `${Math.floor(mins / 1440)} 天前上架`;
+    }
+    function paintFollow() {
+      const n = hasFollows() ? followNewItems().length : 0;
+      const badge = document.getElementById("followCountBadge");
+      badge.textContent = String(n);
+      badge.classList.toggle("zero", n === 0);
+      document.getElementById("btnStatusFollow").textContent = `🔔 追蹤上新 (${n})`;
+      document.getElementById("followViewBtn").textContent = `查看追蹤上新（${n}）`;
+      const chip = (kind, label, value) =>
+        `<span class="follow-chip">${esc(label)}<button type="button" data-follow-remove="${kind}" data-value="${esc(value)}" aria-label="刪除追蹤 ${esc(label)}">✕</button></span>`;
+      document.getElementById("followChips").innerHTML = [
+        ...follow.brands.map((b) => chip("brands", `品牌 ${b}`, b)),
+        ...follow.keywords.map((k) => chip("keywords", `關鍵字 ${k}`, k)),
+        ...follow.sources.map((s) => chip("sources", `來源 ${SOURCE_INFO[s].label}`, s)),
+      ].join("");
+      document.getElementById("followEmpty").style.display = hasFollows() ? "none" : "block";
+      const baseText = follow.firstVisit
+        ? "首次造訪：顯示最近 24 小時內符合追蹤的新上架。"
+        : `顯示 ${formatTaipei24h(new Date(follow.baselineAt).toISOString()).slice(5, 16)} 之後符合追蹤、且還沒看過的新上架。`;
+      document.getElementById("followBaselineText").textContent = baseText;
+      const bar = document.getElementById("followBar");
+      bar.classList.toggle("open", state.status === "follow");
+      document.getElementById("followBarText").textContent =
+        `🔔 追蹤上新 ${n} 件・${baseText} 免費版延遲 1 小時，即時上新推播在訂閱頻道。`;
+      return n;
+    }
+    function markFollowSeen() {
+      for (const item of followNewItems()) follow.seen[item.id] = getTimeStamp(item);
+      // 基準最多往前推到 48 小時前，避免延遲公開的商品被基準時間漏掉；已看清單負責去重
+      follow.baselineAt = Math.max(follow.baselineAt, Date.now() - 48 * 3600e3);
+      follow.firstVisit = false;
+      for (const [id, ts] of Object.entries(follow.seen)) if (ts <= follow.baselineAt) delete follow.seen[id];
+      const ids = Object.entries(follow.seen).sort((a, b) => b[1] - a[1]).slice(0, 1000);
+      follow.seen = Object.fromEntries(ids);
+      saveFollow();
+      shownCount = PAGE_SIZE;
+      render();
+    }
+    function addFollow(kind, value) {
+      const v = String(value || "").trim();
+      if (!v) return false;
+      if (!follow[kind].some((x) => x.toLowerCase() === v.toLowerCase())) {
+        follow[kind] = cleanFollowList([...follow[kind], v]);
+        saveFollow();
+      }
+      shownCount = PAGE_SIZE;
+      render();
+      return true;
+    }
+
     function updateStatusCounts() {
       const sourceFiltered = allItems.filter((i) => state.source === "all" || getSource(i) === state.source);
       const totalCount = sourceFiltered.length;
@@ -534,6 +721,7 @@
       document.getElementById("btnStatusDrop").textContent = `已降價 (${dropCount})`;
       const bargainCount = sourceFiltered.filter((i) => isBargain(i)).length;
       document.getElementById("btnStatusBargain").textContent = `🔥 撿漏 (${bargainCount})`;
+      paintFollow();
     }
 
     function defaultPriorityRank(item) {
@@ -570,9 +758,14 @@
       const v2Note = v2Parts.length ? `<span class="bargain-note">${esc(v2Parts.join("・"))}</span>` : "";
       const seen = formatSeen(item);
       const why = whyMatch(item);
+      const followHits = state.status === "follow" ? followMatches(item) : [];
+      const followNote = followHits.length
+        ? `<span class="follow-note">🔔 追蹤：${esc(followHits.join("・"))}・${esc(relativeSeen(item))}</span>` : "";
+      const brandName = String(item.brand || "").trim();
+      const brandFollowed = brandName && follow.brands.some((b) => b.toLowerCase() === brandName.toLowerCase());
       const viaYahoo = item.buy_channel === "yahoo";
       return `
-        <article class="card">
+        <article class="card" data-ts="${getTimeStamp(item)}">
           <div class="thumb">
             ${img ? `<img src="${esc(img)}" alt="${esc(name)}" loading="lazy" decoding="async" onerror="this.classList.add('broken')" />` : ""}
             <div class="badges"><span class="badge">${src.label}</span>${statusBadge}${bargainBadge}</div>
@@ -587,10 +780,12 @@
               </div>
               ${bargainNote}
               ${v2Note}
+              ${followNote}
               ${why ? `<span class="bargain-note">${esc(why)}</span>` : ""}
               ${viaYahoo ? `<span class="yahoo-note">Yahoo 購物中心較便宜（官網活動價 NT$${Number(item.official_price || 0).toLocaleString("en-US")}）</span>` : ""}
               ${seen ? `<span class="seen-at">${seen}</span>` : ""}
               <a class="link-btn ${viaYahoo ? "yahoo" : ""}" href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">${viaYahoo ? "到 Yahoo 購物中心" : "查看商品"}</a>
+              ${brandName ? `<button class="follow-brand-btn" type="button" data-follow-brand="${esc(brandName)}">${brandFollowed ? `✓ 已追蹤 ${esc(brandName)} 上新` : `＋ 追蹤 ${esc(brandName)} 上新`}</button>` : ""}
             </div>
           </div>
         </article>`;
@@ -640,7 +835,7 @@
 
       updateStatusCounts();
 
-      const list = allItems.filter((item) => {
+      const list = state.status === "follow" ? followNewItems() : allItems.filter((item) => {
         if (state.source !== "all" && getSource(item) !== state.source) return false;
         if (state.status === "drop" && !isDrop(item)) return false;
         if (state.status === "new" && !isNew(item)) return false;
@@ -651,7 +846,9 @@
         return true;
       });
 
-      if (state.sort === "default") {
+      if (state.status === "follow") {
+        list.sort((a, b) => getTimeStamp(b) - getTimeStamp(a));
+      } else if (state.sort === "default") {
         list.sort((a, b) => {
           const rankDiff = defaultPriorityRank(a) - defaultPriorityRank(b);
           if (rankDiff !== 0) return rankDiff;
@@ -668,6 +865,10 @@
       const moreWrap = document.getElementById("moreWrap");
       if (!list.length) {
         grid.innerHTML = "";
+        empty.textContent = state.status === "follow"
+          ? (hasFollows() ? "追蹤條件暫無新上架 — 有新貨會出現在這裡（免費版延遲 1 小時）"
+                          : "還沒追蹤 — 點上方「🔔 追蹤上新」選品牌或輸入關鍵字開始")
+          : "沒有符合條件的包款";
         empty.style.display = "block";
         moreWrap.style.display = "none";
         return;
@@ -733,6 +934,15 @@
         } else {
           state.brand = "";
         }
+        const followBrandEl = document.getElementById("followBrandSelect");
+        const prevFollowBrand = followBrandEl.value;
+        followBrandEl.innerHTML =
+          '<option value="">選擇品牌</option>' + brands.map((b) => `<option value="${esc(b)}">${esc(b)}</option>`).join("");
+        if (prevFollowBrand && brands.includes(prevFollowBrand)) followBrandEl.value = prevFollowBrand;
+        if (data.public_delay_hours > 0) {
+          document.getElementById("followDelayText").textContent =
+            `免費版延遲 ${data.public_delay_hours} 小時，即時上新推播在訂閱頻道。`;
+        }
 
         render();
       } catch (err) {
@@ -794,6 +1004,68 @@
       const panel = document.getElementById("notifyPanel");
       const isOpen = panel.classList.toggle("open");
       document.getElementById("notifyToggleBtn").classList.toggle("active", isOpen);
+    });
+
+    const setStatusTab = (value) => {
+      state.status = value;
+      document.querySelectorAll('.tab-group[data-filter="status"] .tab-btn').forEach((b) =>
+        b.classList.toggle("active", b.dataset.value === value));
+      savePrefs();
+      shownCount = PAGE_SIZE;
+      render();
+    };
+    const openFollowPanel = (open) => {
+      const panel = document.getElementById("followPanel");
+      const isOpen = open === undefined ? panel.classList.toggle("open") : (panel.classList.toggle("open", open), open);
+      document.getElementById("followToggleBtn").classList.toggle("active", isOpen);
+      return isOpen;
+    };
+    document.getElementById("followToggleBtn").addEventListener("click", () => openFollowPanel());
+    document.getElementById("followAddBrandBtn").addEventListener("click", () => {
+      if (addFollow("brands", document.getElementById("followBrandSelect").value)) setStatusTab("follow");
+    });
+    const addKeyword = () => {
+      const input = document.getElementById("followKeywordInput");
+      if (addFollow("keywords", input.value)) { input.value = ""; setStatusTab("follow"); }
+    };
+    document.getElementById("followAddKeywordBtn").addEventListener("click", addKeyword);
+    document.getElementById("followKeywordInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); addKeyword(); }
+    });
+    document.getElementById("followAddSourceBtn").addEventListener("click", () => {
+      if (addFollow("sources", document.getElementById("followSourceSelect").value)) setStatusTab("follow");
+    });
+    document.getElementById("followChips").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-follow-remove]");
+      if (!btn) return;
+      const kind = btn.dataset.followRemove;
+      follow[kind] = follow[kind].filter((x) => x !== btn.dataset.value);
+      saveFollow();
+      shownCount = PAGE_SIZE;
+      render();
+    });
+    document.getElementById("followViewBtn").addEventListener("click", () => {
+      setStatusTab("follow");
+      document.getElementById("grid").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    document.getElementById("followSeenBtn").addEventListener("click", markFollowSeen);
+    document.getElementById("followBarSeenBtn").addEventListener("click", markFollowSeen);
+    document.getElementById("followBarManageBtn").addEventListener("click", () => {
+      openFollowPanel(true);
+      document.getElementById("followPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    document.getElementById("grid").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-follow-brand]");
+      if (!btn) return;
+      const brand = btn.dataset.followBrand;
+      if (follow.brands.some((b) => b.toLowerCase() === brand.toLowerCase())) {
+        follow.brands = follow.brands.filter((b) => b.toLowerCase() !== brand.toLowerCase());
+        saveFollow();
+        shownCount = PAGE_SIZE;
+        render();
+      } else {
+        addFollow("brands", brand);
+      }
     });
 
     document.getElementById("refreshBtn").addEventListener("click", () => loadData(true));

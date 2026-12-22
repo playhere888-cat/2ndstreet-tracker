@@ -137,7 +137,7 @@ async function newPage(width, opts = {}) {
   page.on('requestfailed', r => failed.push(r.url().slice(0, 120) + ' ' + (r.failure()?.errorText || '')));
   page.on('response', r => { if (r.status() >= 400) failed.push(r.status() + ' ' + r.url().slice(0, 120)); });
   await installRoutes(page);
-  await page.addInitScript(() => { try { localStorage.removeItem('2ndstreet-prefs-v1'); } catch {} });
+  await page.addInitScript(() => { try { localStorage.removeItem('2ndstreet-prefs-v1'); localStorage.removeItem('2ndstreet-follow-v1'); } catch {} });
   return { ctx, page, errs, failed };
 }
 const cards = page => page.locator('#grid .card').count();
@@ -224,7 +224,7 @@ for (const width of WIDTHS) {
   for (const s of ['2ndstreet', 'eco', 'brandoff']) {
     await page.click(`.tab-group[data-filter="source"] .tab-btn[data-value="${s}"]`);
     await page.waitForTimeout(250);
-    const expect = Math.min(bySrc[s] || 0, 120);
+    const expect = Math.min(bySrc[s] || 0, 60);
     ok(await cards(page) === expect, `${tag} 來源分頁 ${s}`, `cards=${await cards(page)} expect=${expect}`);
     const badges = await page.evaluate(() => [...document.querySelectorAll('#grid .card .badges .badge:first-child')].map(b => b.textContent));
     const label = { '2ndstreet': '2ND STREET', eco: 'ECO', brandoff: 'BRAND OFF' }[s];
@@ -236,7 +236,7 @@ for (const width of WIDTHS) {
   for (const [v, n] of [['new', R.metrics.new_count], ['drop', R.metrics.drop_count], ['bargain', R.metrics.bargains40]]) {
     await page.click(`.tab-group[data-filter="status"] .tab-btn[data-value="${v}"]`);
     await page.waitForTimeout(250);
-    ok(await cards(page) === Math.min(n, 120), `${tag} 狀態分頁 ${v}`, `cards=${await cards(page)} expect=${Math.min(n, 120)}`);
+    ok(await cards(page) === Math.min(n, 60), `${tag} 狀態分頁 ${v}`, `cards=${await cards(page)} expect=${Math.min(n, 60)}`);
     if (v === 'bargain') {
       const pcts = await page.evaluate(() => [...document.querySelectorAll('#grid .badge-bargain')].map(b => parseInt(b.textContent.replace(/[^\d]/g, ''))));
       ok(pcts.length === await cards(page) && pcts.every(p => p >= 40), `${tag} 撿漏卡皆有≥40%徽章`, `badges=${pcts.length}`);
@@ -275,7 +275,7 @@ for (const width of WIDTHS) {
   ps = await prices(); ok(ps.length > 0 && ps.every(v => v <= 10000), `${tag} 價格上限1萬`, `cards=${ps.length} max=${Math.max(...ps, 0)}`);
   await page.selectOption('#priceFilter', '0'); await page.waitForTimeout(200);
   await page.selectOption('#discountFilter', '40'); await page.waitForTimeout(250);
-  ok(await cards(page) === Math.min(R.metrics.bargains40, 120), `${tag} 評分篩選40%+`, `cards=${await cards(page)}`);
+  ok(await cards(page) === Math.min(R.metrics.bargains40, 60), `${tag} 評分篩選40%+`, `cards=${await cards(page)}`);
   await page.selectOption('#discountFilter', '0'); await page.waitForTimeout(200);
   for (const [id, val] of [['#catFilter', '肩背'], ['#sizeFilter', 'small']]) {
     await page.selectOption(id, val); await page.waitForTimeout(250);
@@ -285,7 +285,7 @@ for (const width of WIDTHS) {
     await page.selectOption(id, ''); await page.waitForTimeout(200);
   }
   await page.click('#myBargainBtn'); await page.waitForTimeout(250);
-  ok(await cards(page) === Math.min(R.metrics.bargains40, 120), `${tag} ⭐只看我的🔥`, `cards=${await cards(page)}`);
+  ok(await cards(page) === Math.min(R.metrics.bargains40, 60), `${tag} ⭐只看我的🔥`, `cards=${await cards(page)}`);
   ok(await page.evaluate(() => document.getElementById('myBargainBtn').classList.contains('active')), `${tag} ⭐按鈕active狀態`);
   await page.click('#myBargainBtn'); await page.waitForTimeout(250);
 
@@ -318,6 +318,82 @@ for (const width of WIDTHS) {
   if (realFailed.length) warn(`${tag} 失敗請求`, realFailed.slice(0, 5).join(' | '));
   if (width === WIDTHS[0]) { R.metrics.controls = await page.evaluate(() => document.querySelectorAll('button,select,input,a[href]').length); }
   await ctx.close();
+}
+
+// 追蹤上新（手機寬度全流程）
+{
+  const tsOf = it => { const t = String(it.first_seen || '').trim().replace(' ', 'T');
+    const d = new Date(/[zZ]|[+-]\d{2}:\d{2}$/.test(t) ? t : `${t}+08:00`); return isNaN(d) ? 0 : d.getTime(); };
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage();
+  const errs = [];
+  page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+  page.on('pageerror', e => errs.push('pageerror: ' + e.message));
+  await installRoutes(page);
+  await load(page);
+  ok((await page.locator('#followCountBadge').innerText()) === '0', '[follow] 初始徽章0');
+  await page.click('#followToggleBtn'); await page.waitForTimeout(200);
+  ok(await page.locator('#followPanel').isVisible(), '[follow] 面板開啟');
+  ok(await page.locator('#followEmpty').isVisible(), '[follow] 無追蹤顯示引導');
+  const help = await page.locator('#followHelp').innerText();
+  ok(help.includes('免費版延遲 1 小時'), '[follow] 誠實延遲文案', help.slice(0, 60));
+  const trialHref = await page.evaluate(() => document.querySelector('#followPanel a.join-btn')?.href || '');
+  ok(trialHref === 'https://t.me/playhere888_trial2_bot', '[follow] 試用入口連結', trialHref);
+  const baseline = await page.evaluate(() => JSON.parse(localStorage.getItem('2ndstreet-follow-v1')).baselineAt);
+  ok(Math.abs(Date.now() - 24 * 3600e3 - baseline) < 120000, '[follow] 首次基準=最近24小時');
+  // 關鍵字追蹤（含空白/大小寫）
+  await page.fill('#followKeywordInput', ' chanel ');
+  await page.click('#followAddKeywordBtn'); await page.waitForTimeout(300);
+  const expectKw = items.filter(i => tsOf(i) > baseline &&
+    `${i.brand || ''} ${i.name || i.title || ''} ${i.model_key || ''}`.toLowerCase().includes('chanel')).length;
+  ok((await page.locator('#followCountBadge').innerText()) === String(expectKw), '[follow] 關鍵字徽章與實算一致', `badge=${await page.locator('#followCountBadge').innerText()} expect=${expectKw}`);
+  ok(await cards(page) === Math.min(expectKw, 60), '[follow] 追蹤區只顯示符合上新', `cards=${await cards(page)}`);
+  const notes = await page.evaluate(() => [...document.querySelectorAll('#grid .follow-note')].map(n => n.textContent));
+  ok(notes.length === await cards(page) && notes.every(n => n.includes('關鍵字') && /上架/.test(n)), '[follow] 卡片標示條件與上架時間', notes[0] || '');
+  const tss = await page.evaluate(() => [...document.querySelectorAll('#grid .card')].map(c => Number(c.dataset.ts)));
+  ok(tss.every((v, i) => i === 0 || tss[i - 1] >= v), '[follow] 上架時間新到舊');
+  if (SHOTS) { await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(300);
+    await page.screenshot({ path: path.join(SHOTS, 'follow-390.png') }); }
+  // 刪追蹤
+  await page.click('#followChips [data-follow-remove="keywords"]'); await page.waitForTimeout(300);
+  ok((await page.locator('#followCountBadge').innerText()) === '0', '[follow] 刪關鍵字後徽章0');
+  ok(await page.locator('#emptyState').isVisible(), '[follow] 無追蹤空狀態引導');
+  // 品牌追蹤 + 重新整理持久化
+  const recentByBrand = {};
+  items.filter(i => tsOf(i) > baseline).forEach(i => { const b = (i.brand || '').trim(); if (b) recentByBrand[b] = (recentByBrand[b] || 0) + 1; });
+  const followBrand = Object.entries(recentByBrand).sort((a, b) => b[1] - a[1])[0][0];
+  await page.selectOption('#followBrandSelect', followBrand);
+  await page.click('#followAddBrandBtn'); await page.waitForTimeout(300);
+  const expectBrand = recentByBrand[followBrand];
+  ok((await page.locator('#followCountBadge').innerText()) === String(expectBrand), '[follow] 品牌徽章與實算一致', `${followBrand} expect=${expectBrand}`);
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => document.querySelectorAll('#grid .card').length > 0, null, { timeout: 30000 });
+  await page.waitForTimeout(400);
+  ok((await page.locator('#followCountBadge').innerText()) === String(expectBrand), '[follow] 重新整理後追蹤與徽章還在');
+  // 標記已看
+  ok(await page.locator('#followBar').isVisible(), '[follow] 追蹤列顯示');
+  await page.click('#followBarSeenBtn'); await page.waitForTimeout(300);
+  ok((await page.locator('#followCountBadge').innerText()) === '0', '[follow] 標記已看後徽章0');
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(1200);
+  ok((await page.locator('#followCountBadge').innerText()) === '0', '[follow] 已看狀態重新整理後保留');
+  // 卡片一鍵追蹤品牌
+  await page.click('#btnStatusAll'); await page.waitForTimeout(300);
+  const cardBrand = await page.evaluate(() => document.querySelector('#grid [data-follow-brand]')?.dataset.followBrand || '');
+  await page.evaluate(() => document.querySelector('#grid [data-follow-brand]')?.click());
+  await page.waitForTimeout(300);
+  const storedBrands = await page.evaluate(() => JSON.parse(localStorage.getItem('2ndstreet-follow-v1')).brands);
+  ok(storedBrands.includes(cardBrand), '[follow] 卡片一鍵追蹤品牌', cardBrand);
+  ok(errs.filter(e => !/favicon/.test(e)).length === 0, '[follow] 無console錯誤', errs.slice(0, 2).join(' | '));
+  await ctx.close();
+  // localStorage 壞資料不崩
+  const ctx2 = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page2 = await ctx2.newPage();
+  await installRoutes(page2);
+  await page2.addInitScript(() => { try { localStorage.setItem('2ndstreet-follow-v1', '{壞資料'); } catch {} });
+  await load(page2);
+  ok(await cards(page2) > 0 && (await page2.locator('#followCountBadge').innerText()) === '0', '[follow] 壞資料不崩、徽章0');
+  await ctx2.close();
 }
 
 // 深色模式 + 偏好還原（桌機寬度）
